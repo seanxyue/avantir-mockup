@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <title>Avantir Wellness (design preview)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -8207,7 +8207,7 @@ class Component extends DCLogic {
         if (this._nvPrevDesc == null) this._nvPrevDesc = meta.getAttribute('content') || '';
         meta.setAttribute('content', 'NovoTHOR® whole-body red light therapy in Katong, Singapore. Non-invasive red and near-infrared photobiomodulation in 20-minute sessions at Avantir Wellness.');
         if (!document.getElementById('nv-faq-ld')) {
-          const s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'nv-faq-ld';
+          const s = document.createElement('script'); s.type = 'application/x-preview-ld+json'; s.id = 'nv-faq-ld';
           s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage',
             mainEntity: this._nvFaqs().map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
           head.appendChild(s);
@@ -9201,7 +9201,7 @@ class Component extends DCLogic {
           m.setAttribute('content', d.seoDesc);
         }
         if (!document.getElementById('sp-faq-ld')) {
-          const s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'sp-faq-ld';
+          const s = document.createElement('script'); s.type = 'application/x-preview-ld+json'; s.id = 'sp-faq-ld';
           s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
           document.head.appendChild(s);
         }
@@ -9276,7 +9276,7 @@ class Component extends DCLogic {
         if (this._hbPrevDesc == null) this._hbPrevDesc = meta.getAttribute('content') || '';
         meta.setAttribute('content', 'HBOT in Singapore at Avantir Wellness, Katong: relax in a 1.5 ATA soft-shell hyperbaric chamber while breathing oxygen-enriched air. Screening first; wellness-focused sessions.');
         if (!document.getElementById('hb-faq-ld')) {
-          const s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'hb-faq-ld';
+          const s = document.createElement('script'); s.type = 'application/x-preview-ld+json'; s.id = 'hb-faq-ld';
           s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: this._hbFaqs().map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
           head.appendChild(s);
         }
