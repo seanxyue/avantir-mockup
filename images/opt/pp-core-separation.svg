@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="640" height="480" fill="#f8f3f1"/>
+  <defs>
+    <g id="band">
+      <rect x="0" y="0" width="58" height="250" rx="24" fill="#fceeee" stroke="#1a1a2e" stroke-width="3"/>
+      <path d="M6 70 H52 M6 130 H52 M6 190 H52" stroke="#e2c8cf" stroke-width="2"/>
+    </g>
+  </defs>
+  <!-- deep layer band -->
+  <rect x="64" y="200" width="512" height="70" rx="35" fill="#d5004f" opacity="0.10"/>
+  <!-- typical -->
+  <use href="#band" x="122" y="96"/>
+  <use href="#band" x="190" y="96"/>
+  <path d="M186 104 V 338" stroke="#d5004f" stroke-width="3"/>
+  <!-- separation -->
+  <use href="#band" x="392" y="96"/>
+  <use href="#band" x="490" y="96"/>
+  <rect x="452" y="104" width="36" height="234" rx="10" fill="#fff" stroke="#d5004f" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M456 222 h28 M456 222 l7 -6 M456 222 l7 6 M484 222 l-7 -6 M484 222 l-7 6" stroke="#d5004f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- titles -->
+  <g font-weight="600" fill="#1a1a2e" text-anchor="middle">
+    <text x="185" y="72" font-size="16">Before pregnancy</text>
+    <text x="470" y="72" font-size="16">Abdominal separation</text>
+  </g>
+  <g font-size="13" fill="#5f6470" text-anchor="middle">
+    <text x="185" y="374">Muscles close to the midline</text>
+    <text x="470" y="374">The midline tissue stretches and</text>
+    <text x="470" y="392">the muscles move apart</text>
+  </g>
+  <rect x="40" y="420" width="14" height="14" rx="4" fill="#d5004f" opacity="0.25"/>
+  <text x="62" y="432" font-size="13" fill="#5f6470">Deep core layer (transversus abdominis), the focus of breathing and activation work</text>
+</svg>

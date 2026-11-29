@@ -1,0 +1,25 @@
+/* Avantir Wellness — Radii, shadows, motion
+   Buttons are gently rounded RECTANGLES (6px) — never pills.
+   Pills (999px) are reserved for chips / eyebrow tags. */
+
+:root {
+  /* Border radius */
+  --radius-chip: 999px;   /* chips, eyebrow tags, avatar */
+  --radius-button: 6px;   /* CTAs — gently rounded rectangles, NOT pills */
+  --radius-input: 8px;
+  --radius-card: 16px;
+  --radius-card-lg: 24px; /* dual-color benefit cards, hero panels, image frames */
+  --radius-image: 24px;
+
+  /* Shadows — soft, navy-tinted, low spread */
+  --shadow-card: rgba(26,26,46,0.06) 0px 4px 16px 0px;
+  --shadow-xl: rgba(26,26,46,0.08) 0px 8px 24px 0px, rgba(26,26,46,0.04) 0px 2px 4px 0px;
+  --shadow-modal: rgba(26,26,46,0.16) 0px 24px 64px 0px, rgba(26,26,46,0.08) 0px 4px 12px 0px;
+  --shadow-focus: 0 0 0 3px rgba(215,52,88,0.12); /* rose focus ring */
+
+  /* Motion — quick, gentle, no bounce */
+  --ease-standard: cubic-bezier(.2,.7,.2,1); /* @kind other */
+  --dur-fast: .12s; /* @kind other */
+  --dur-base: .2s; /* @kind other */
+  --dur-slow: .9s; /* @kind other */
+}

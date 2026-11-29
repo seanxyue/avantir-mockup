@@ -1,0 +1,61 @@
+/* Avantir Wellness — Color tokens
+   -----------------------------------------------------------------
+   Core accent + neutrals follow brand.md (the stated design authority),
+   which corrects the earlier prototypes:
+     rose  #d73458  (NOT the prototype's #d5004f)
+     hairline #e6e6e6 (NOT #e8dfdf)
+   The extended warm palette (coral, periwinkle, powder, cream, lavender)
+   is retained from the design reference because it describes the real
+   live site. See readme.md > VISUAL FOUNDATIONS for the authority notes:
+   rose is used SPARINGLY; purple GRADIENTS are discouraged by design-law
+   (the lavender wave footer is a flagged legacy signature). */
+
+:root {
+  /* ---- Base palette ---- */
+  --rose: #d73458;          /* signature accent — heading emphasis, primary CTA, active states */
+  --rose-light: #fe6894;    /* hover / lighter accent moment */
+  --rose-mid: #ee5892;      /* between the two roses; gradient midpoints only */
+  --coral: #ff5e8b;         /* vibrant accent — bottom half of the signature dual-color card */
+  --periwinkle: #7c7ff1;    /* top half of the dual-color card; solid split, never a gradient */
+  --violet: #7851c8;        /* rare secondary accent (brand.md). Do NOT drift toward AI purple */
+  --lavender: #b0a6d9;      /* footer wave top stop (legacy signature — see notes) */
+  --lavender-mid: #c8bce0;  /* footer wave mid stop */
+  --lilac: #d9cfe9;         /* footer wave bottom stop, very soft tints */
+
+  --powder: #fceeee;        /* soft pink emphasis-band background */
+  --cream: #f8f3f1;         /* subtle off-white alt background */
+  --white: #ffffff;         /* dominant page background, card surface */
+
+  --navy: #1a1a2e;          /* primary body text + sub-headings (near-black, violet tint) */
+  --slate: #6d7280;         /* secondary / descriptive text */
+  --pale: #9aa0a8;          /* captions, fine print, muted labels */
+  --hairline: #e6e6e6;      /* 1px dividers, borders, card edges */
+
+  --mint: #5fbf94;          /* semantic positive — review stars, success */
+
+  /* ---- Semantic aliases ---- */
+  --accent: var(--rose);
+  --accent-hover: #b8003f;          /* darkened rose for CTA hover */
+  --accent-soft: var(--powder);     /* tinted accent surface (icon chips, hover fills) */
+
+  --text-strong: var(--navy);
+  --text-body: var(--navy);
+  --text-muted: var(--slate);
+  --text-faint: var(--pale);
+  --text-on-accent: var(--white);
+  --link: var(--rose);
+  --link-hover: var(--accent-hover);
+
+  --surface-page: var(--white);
+  --surface-card: var(--white);
+  --surface-alt: var(--cream);
+  --surface-emphasis: var(--powder);
+  --border-hairline: var(--hairline);
+
+  --success: var(--mint);
+
+  /* ---- Signature gradients (use sparingly; see design-law notes) ---- */
+  --gradient-sunset-card: linear-gradient(180deg, #7c7ff1 0%, #7c7ff1 50%, #ff5e8b 50%, #ff5e8b 100%); /* @kind color */
+  --gradient-lavender-wave: linear-gradient(180deg, #b0a6d9 0%, #c8bce0 50%, #d9cfe9 100%); /* @kind color */
+  --gradient-blush-dawn: radial-gradient(80% 65% at 50% 30%, rgba(252,238,238,1) 0%, rgba(255,255,255,0) 100%); /* @kind color */
+}

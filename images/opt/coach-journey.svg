@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="640" height="512" fill="#f8f3f1"/>
+  <text x="320" y="56" text-anchor="middle" font-size="12" fill="#8a8f99" letter-spacing="1.5">YOUR STORY, AS A CONVERSATION</text>
+  <path d="M60 300 C 120 300, 130 220, 190 220 S 260 300, 320 300 S 390 220, 450 220 S 520 300, 580 300" fill="none" stroke="#e2d6d1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M320 300 C 380 300, 390 220, 450 220 S 520 300, 580 300" fill="none" stroke="#d5004f" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <circle cx="60" cy="300" r="11" fill="#fff" stroke="#1a1a2e" stroke-width="3"/>
+    <circle cx="190" cy="220" r="11" fill="#fff" stroke="#1a1a2e" stroke-width="3"/>
+    <circle cx="320" cy="300" r="11" fill="#fff" stroke="#1a1a2e" stroke-width="3"/>
+    <circle cx="450" cy="220" r="11" fill="#d5004f"/>
+    <circle cx="580" cy="300" r="11" fill="#d5004f"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#1a1a2e" text-anchor="middle">
+    <text x="72" y="348">Life</text><text x="72" y="366">experiences</text>
+    <text x="190" y="176">Changes in</text><text x="190" y="194">routines</text>
+    <text x="320" y="348">Current</text><text x="320" y="366">challenges</text>
+    <text x="450" y="176" fill="#d5004f">Personal</text><text x="450" y="194" fill="#d5004f">goals</text>
+    <text x="568" y="348" fill="#d5004f">Next</text><text x="568" y="366" fill="#d5004f">steps</text>
+  </g>
+  <g font-size="12" fill="#8a8f99" text-anchor="middle" letter-spacing="1.2">
+    <text x="190" y="440">LOOKING BACK</text>
+    <text x="450" y="440">MOVING FORWARD</text>
+  </g>
+  <path d="M90 420 H 290 M350 420 H 550" stroke="#e2d6d1" stroke-width="1.5"/>
+  <text x="320" y="482" text-anchor="middle" font-size="12.5" fill="#5f6470">A reflection tool for coaching, not a medical assessment.</text>
+</svg>

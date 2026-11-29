@@ -1,0 +1,41 @@
+/* Avantir Wellness — Typography scale
+   Headings: Poppins, UPPERCASE, tight tracking, with a single rose emphasis word.
+   Body: Nunito. Sizes/line-heights sampled from the design reference + live theme
+   (the signature section heading is 30px/48px uppercase). */
+
+:root {
+  /* Font sizes */
+  --text-caption: 12px;
+  --text-eyebrow: 14px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-body-lg: 18px;
+  --text-subheading: 20px;
+  --text-heading: 28px;
+  --text-heading-lg: 36px;
+  --text-display: 48px;
+  --text-display-xl: 60px;
+
+  /* Line heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.2;
+  --leading-heading: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-body: 1.65;
+
+  /* Letter spacing */
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.02em;
+  --tracking-subheading: -0.01em;
+  --tracking-flat: 0;
+  --tracking-cta: 0.05em;      /* uppercase primary CTA */
+  --tracking-eyebrow: 0.1em;   /* uppercase eyebrow / tags */
+  --tracking-wide: 0.18em;     /* small uppercase hints */
+
+  /* Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}

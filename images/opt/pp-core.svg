@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="640" height="520" fill="#f8f3f1"/>
+  <!-- canister interior -->
+  <path d="M200 170 C 230 112, 410 112, 440 170 L 440 372 C 410 438, 230 438, 200 372 Z" fill="#fceeee"/>
+  <!-- breath arrows -->
+  <g stroke="#c9bdb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 196 V 248"/><path d="M310 238 l10 10 10-10"/>
+    <path d="M320 296 V 348"/><path d="M310 338 l10 10 10-10"/>
+  </g>
+  <text x="320" y="282" text-anchor="middle" font-size="13" fill="#8a8f99">breathe in</text>
+  <!-- diaphragm -->
+  <path d="M200 170 C 230 112, 410 112, 440 170" fill="none" stroke="#1a1a2e" stroke-width="12" stroke-linecap="round"/>
+  <!-- back muscles (right) -->
+  <path d="M440 170 L 440 372" fill="none" stroke="#1a1a2e" stroke-width="12" stroke-linecap="round"/>
+  <!-- deep abdominals (left, front) -->
+  <path d="M200 170 L 200 372" fill="none" stroke="#d5004f" stroke-width="12" stroke-linecap="round"/>
+  <!-- pelvic floor -->
+  <path d="M200 372 C 230 438, 410 438, 440 372" fill="none" stroke="#d5004f" stroke-width="12" stroke-linecap="round"/>
+  <!-- labels -->
+  <g font-size="15" font-weight="600" fill="#1a1a2e">
+    <text x="320" y="92" text-anchor="middle">Diaphragm</text>
+    <text x="470" y="262">Back</text><text x="470" y="282">muscles</text>
+    <text x="170" y="252" text-anchor="end">Deep</text><text x="170" y="272" text-anchor="end">abdominal</text><text x="170" y="292" text-anchor="end">muscles</text>
+    <text x="320" y="462" text-anchor="middle">Pelvic floor</text>
+  </g>
+  <g font-size="12" fill="#8a8f99" letter-spacing="1.5">
+    <text x="176" y="392" text-anchor="end">FRONT</text>
+    <text x="464" y="392">BACK</text>
+  </g>
+  <!-- legend -->
+  <circle cx="186" cy="496" r="6" fill="#d5004f"/>
+  <text x="200" y="501" font-size="13" fill="#5f6470">Often stretched or weakened by pregnancy and birth</text>
+</svg>

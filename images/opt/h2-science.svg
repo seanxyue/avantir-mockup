@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif">
+  <rect width="640" height="512" fill="#f8f3f1"/>
+  <text x="320" y="52" text-anchor="middle" font-size="12" fill="#8a8f99" letter-spacing="1.5">HOW RESEARCHERS STUDY MOLECULAR HYDROGEN</text>
+  <!-- 1 molecule -->
+  <g>
+    <circle cx="86" cy="236" r="30" fill="#fff" stroke="#1a1a2e" stroke-width="3"/>
+    <circle cx="136" cy="236" r="30" fill="#fff" stroke="#1a1a2e" stroke-width="3"/>
+    <text x="86" y="242" text-anchor="middle" font-size="18" font-weight="600" fill="#1a1a2e">H</text>
+    <text x="136" y="242" text-anchor="middle" font-size="18" font-weight="600" fill="#1a1a2e">H</text>
+    <text x="111" y="308" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a2e">H₂</text>
+    <text x="111" y="328" text-anchor="middle" font-size="12.5" fill="#5f6470">The smallest</text>
+    <text x="111" y="344" text-anchor="middle" font-size="12.5" fill="#5f6470">molecule</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#c9bdb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 226 C 205 200, 214 182, 232 176"/><path d="M224 170 l9 6 -8 7"/>
+    <path d="M178 246 C 205 272, 214 290, 232 296"/><path d="M225 289 l8 7 -9 6"/>
+    <path d="M362 176 C 384 182, 396 206, 408 222"/><path d="M398 220 l10 2 0 -10"/>
+    <path d="M362 296 C 384 290, 396 266, 408 250"/><path d="M398 252 l10 -2 0 10"/>
+  </g>
+  <!-- routes -->
+  <g>
+    <rect x="240" y="144" width="114" height="64" rx="14" fill="#fff" stroke="#ece1dc"/>
+    <path d="M262 168 c6 -6 14 -6 20 0 M262 178 c6 -6 14 -6 20 0 M262 188 c6 -6 14 -6 20 0" stroke="#d5004f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="294" y="172" font-size="13" font-weight="600" fill="#1a1a2e">Breathed</text>
+    <text x="294" y="189" font-size="13" font-weight="600" fill="#1a1a2e">in</text>
+    <rect x="240" y="264" width="114" height="64" rx="14" fill="#fff" stroke="#ece1dc"/>
+    <path d="M262 282 l4 32 h12 l4 -32 z" fill="none" stroke="#d5004f" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M264 296 h16" stroke="#d5004f" stroke-width="1.6"/>
+    <text x="294" y="292" font-size="13" font-weight="600" fill="#1a1a2e">Drunk in</text>
+    <text x="294" y="309" font-size="13" font-weight="600" fill="#1a1a2e">water</text>
+  </g>
+  <!-- cell -->
+  <g>
+    <ellipse cx="500" cy="236" rx="84" ry="72" fill="#fceeee" stroke="#1a1a2e" stroke-width="3"/>
+    <circle cx="486" cy="226" r="22" fill="#fff" stroke="#e7a9bc" stroke-width="2"/>
+    <ellipse cx="532" cy="262" rx="18" ry="9" fill="#fff" stroke="#e7a9bc" stroke-width="2" transform="rotate(-20 532 262)"/>
+    <ellipse cx="462" cy="270" rx="14" ry="7" fill="#fff" stroke="#e7a9bc" stroke-width="2" transform="rotate(15 462 270)"/>
+    <ellipse cx="540" cy="204" rx="12" ry="6" fill="#fff" stroke="#e7a9bc" stroke-width="2" transform="rotate(30 540 204)"/>
+    <text x="500" y="334" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a2e">Cells</text>
+  </g>
+  <!-- being studied -->
+  <text x="320" y="392" text-anchor="middle" font-size="12.5" fill="#8a8f99">Processes being studied</text>
+  <g font-size="13" font-weight="600" fill="#1a1a2e" text-anchor="middle">
+    <rect x="60" y="408" width="150" height="38" rx="19" fill="#fff" stroke="#d5004f" stroke-width="1.5"/>
+    <text x="135" y="432">Oxidative stress</text>
+    <rect x="226" y="408" width="150" height="38" rx="19" fill="#fff" stroke="#d5004f" stroke-width="1.5"/>
+    <text x="301" y="432">Cell signalling</text>
+    <rect x="392" y="408" width="188" height="38" rx="19" fill="#fff" stroke="#d5004f" stroke-width="1.5"/>
+    <text x="486" y="432">Inflammation pathways</text>
+  </g>
+  <text x="320" y="482" text-anchor="middle" font-size="12.5" fill="#5f6470">Research is ongoing. Effects in people are still being established.</text>
+</svg>

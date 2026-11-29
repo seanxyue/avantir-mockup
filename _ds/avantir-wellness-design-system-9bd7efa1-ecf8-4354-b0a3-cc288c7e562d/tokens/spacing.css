@@ -1,0 +1,26 @@
+/* Avantir Wellness — Spacing & layout
+   Base unit 4px, comfortable density. */
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --section-gap: 96px;          /* desktop vertical rhythm */
+  --section-gap-compact: 64px;  /* mobile */
+  --card-padding: 24px;
+  --element-gap: 12px;
+}

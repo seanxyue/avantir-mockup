@@ -1,0 +1,15 @@
+/* Avantir Wellness — Webfonts
+   Display: Poppins (uppercase, tight headings). Body: Nunito (warm humanist sans).
+   brand.md bans Inter/Roboto/Arial as defaults; the parent WordPress theme's exact
+   stack is not in the provided sources, so Poppins + Nunito (both named in the
+   design reference) are the documented choice. Loaded from Google Fonts CDN. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+
+:root {
+  --font-display: 'Poppins', 'Montserrat', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: 'Nunito', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Semantic aliases */
+  --font-heading: var(--font-display);
+  --font-eyebrow: var(--font-display);
+  --font-ui: var(--font-display); /* buttons, labels, nav */
+}
