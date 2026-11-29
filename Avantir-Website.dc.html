@@ -9382,7 +9382,6 @@ class Component extends DCLogic {
   //   #services #shop #blog #faq #contact-page #coaching   the header links' own targets
   //   #/<live-site-slug>/                                    a treatment page, e.g. #/hydrogen-therapy/
   //   #/service/<key>/                                       a treatment page the slug table below doesn't know yet
-  var NAV = ['services', 'shop', 'blog', 'faq', 'contact-page', 'coaching'];
   var PAGE = { home: '', svc: '#services', shop: '#shop', blog: '#blog', contact: '#contact-page',
     novothor: '#/red-light-therapy-singapore/', eczema: '#/red-light-therapy-for-eczema-singapore/', hbot: '#/hbot-in-singapore/' };
   var SLUG = { starformer: 'starformer-singapore-muscle-pelvic-floor-strengthening', postpartum: 'postpartum-recovery-therapy-at-avantir-wellness',
@@ -9415,26 +9414,31 @@ class Component extends DCLogic {
     a.addEventListener('click', function (e) { if (!e.defaultPrevented) e.preventDefault(); });
     document.body.appendChild(a); a.click(); a.remove();
   }
+  // Header links the design handles itself, as [page, anchor]; "coaching" (About) is a section on the homepage.
+  var NAVPAGE = { services: ['svc'], faq: ['svc', 'faq'], shop: ['shop'], blog: ['blog'], 'contact-page': ['contact'], coaching: ['home', 'coaching'] };
   function open() {
     var h = here(), L = logic(), m;
-    if ((m = h.match(/^#\/service\/([\w-]+)\/?$/))) { if (L) L._goPage('svcpage', null, { spKey: m[1] }); return; }
+    if (!L) return;
+    if ((m = h.match(/^#\/service\/([\w-]+)\/?$/))) return L._goPage('svcpage', null, { spKey: m[1] });
     if ((m = h.match(/^#\/([\w-]+)\/?$/))) {
       var url = 'https://www.avantirwellness.com/' + m[1] + '/';
-      var go = L && typeof L._svcGoFor === 'function' ? L._svcGoFor(url) : null;
-      if (go) go(); else clickLink(url);   // an unknown slug stays where it is
+      var go = typeof L._svcGoFor === 'function' ? L._svcGoFor(url) : null;
+      if (go) go(); else if (typeof L._svcGoFor !== 'function') clickLink(url);   // an unknown slug stays where it is
       return;
     }
     var id = h.slice(1);
-    if (NAV.indexOf(id) >= 0) {
-      var nav = document.querySelector('header a[href="#' + id + '"]') || document.querySelector('a[href="#' + id + '"]');
-      if (nav) nav.click();
+    if (NAVPAGE[id]) {
+      if (typeof L._goPage === 'function') L._goPage(NAVPAGE[id][0], NAVPAGE[id][1]);
+      else { var nav = document.querySelector('header a[href="#' + id + '"]'); if (nav) nav.click(); }
       return;
     }
-    if (h === '' && L && L.state.page !== 'home') L._goPage('home');
+    if (h === '' && L.state.page !== 'home') L._goPage('home');
   }
+  // Wait until the design has started (its page logic exists), not just until its HTML is on the page: links clicked
+  // before then do nothing or throw ("goServices is not defined" on a slow connection).
   function ready(fn, tries) {
-    if (logic() || document.querySelector('header a[href="#services"]')) return setTimeout(fn, 60);
-    if ((tries || 0) < 150) setTimeout(function () { ready(fn, (tries || 0) + 1); }, 100);
+    if (logic()) return setTimeout(fn, 150);
+    if ((tries || 0) < 200) setTimeout(function () { ready(fn, (tries || 0) + 1); }, 100);
   }
   window.addEventListener('click', function () { [80, 450, 1200].forEach(function (ms) { setTimeout(sync, ms); }); }, true);
   window.addEventListener('popstate', function () { open(); });
