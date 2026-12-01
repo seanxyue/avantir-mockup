@@ -2878,6 +2878,37 @@ section.sec-join { padding-top:0 !important; }
 @media (max-width:820px) {
   #pg-eczema section.benefits + section.experience, #pg-hbot section.hb-warm + section.hb-sec-tight { padding-top:52px !important; }
 }
+/* 30 Nov 2026: new 'Who uses' (NovoTHOR, Eczema) and Research (HBOT) sections.
+   Cards copy HBOT's 'Who uses' look; HBOT research copies NovoTHOR's research layout. */
+#pg-novothor .nv-who-head, #pg-eczema .ez-who-head { max-width:760px; }
+#pg-novothor .nv-people, #pg-eczema .ez-people { list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); grid-auto-rows:1fr; gap:14px; }
+#pg-novothor .nv-person, #pg-eczema .ez-person { display:flex; flex-direction:row; align-items:flex-start; gap:16px; padding:22px 22px 24px; background:#fff; border:1px solid #e6e6e6; border-radius:16px; transition:border-color .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s cubic-bezier(.2,.7,.2,1); }
+#pg-novothor .nv-person:hover, #pg-eczema .ez-person:hover { border-color:#d9d2cc; box-shadow:0 10px 26px rgba(26,26,46,0.06); }
+#pg-novothor .nv-person-ic, #pg-eczema .ez-person-ic { flex-shrink:0; width:38px; height:38px; border-radius:10px; background:#fceeee; color:#d5004f; display:flex; align-items:center; justify-content:center; }
+#pg-novothor .nv-person .nv-h3, #pg-eczema .ez-person .h3 { margin:6px 0 0; font-size:18px; }
+#pg-novothor .nv-person p, #pg-eczema .ez-person p { margin:8px 0 0; font-size:15px; line-height:1.55; color:#3a3d47; }
+#pg-eczema .ez-who-note { margin:22px 0 0; font-size:13.5px; line-height:1.55; color:#3a3d47; }
+#pg-eczema section.ez-who { padding-top:72px !important; padding-bottom:72px !important; }
+@media (max-width:820px) { #pg-eczema section.ez-who { padding-top:52px !important; padding-bottom:52px !important; } }
+@media (max-width:767px) {
+  #pg-novothor .nv-who-head, #pg-eczema .ez-who-head { text-align:center; margin-left:auto; margin-right:auto; }
+  #pg-eczema .ez-who-note { text-align:center; }
+}
+@media (max-width:640px) {
+  #pg-novothor .nv-people, #pg-eczema .ez-people { grid-template-columns:1fr; grid-auto-rows:auto; gap:10px; margin-top:28px; }
+  #pg-novothor .nv-person, #pg-eczema .ez-person { align-items:center; gap:14px; padding:16px 18px; }
+  #pg-novothor .nv-person .nv-h3, #pg-eczema .ez-person .h3 { margin:0; font-size:17px; }
+  #pg-novothor .nv-person p, #pg-eczema .ez-person p { margin-top:4px; font-size:14.5px; }
+}
+@media (min-width:901px) {
+  #pg-hbot .hb-res-grid { grid-template-columns:minmax(0,1fr); gap:44px; }
+  #pg-hbot .hb-res-grid > div:first-child { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:64px; align-items:end; }
+  #pg-hbot .hb-res-grid > div:first-child .hb-h2 { grid-column:1; grid-row:1 / span 2; margin:0; align-self:start; }
+  #pg-hbot .hb-res-grid > div:first-child .hb-p { grid-column:2; grid-row:1; margin-top:0; }
+  #pg-hbot .hb-refs { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; align-items:stretch; }
+  #pg-hbot .hb-refs > .hb-ref { display:flex; flex-direction:column; }
+  #pg-hbot .hb-refs > .hb-ref .hb-src { margin-top:auto; padding-top:16px; align-self:flex-start; }
+}
 /* Homepage */
 @media (min-width:1025px) {
   #pg-home section > .msec { padding-top:72px !important; padding-bottom:72px !important; }
@@ -3220,6 +3251,20 @@ section.sec-join { padding-top:0 !important; }
   #pg-eczema #ezBenTrack > *.is-active, #pg-eczema #ezRefTrack > *.is-active, #pg-novothor #nvBenTrack > *.is-active, #pg-hbot #hbBenTrack > *.is-active, #pg-eczema #ezBenTrack:not(:has(> .is-active)) > :first-child, #pg-eczema #ezRefTrack:not(:has(> .is-active)) > :first-child, #pg-novothor #nvBenTrack:not(:has(> .is-active)) > :first-child, #pg-hbot #hbBenTrack:not(:has(> .is-active)) > :first-child { transform:none !important; opacity:1 !important; }
 }
 @media (max-width:640px) and (prefers-reduced-motion: reduce) { #pg-eczema #ezBenTrack > *, #pg-eczema #ezRefTrack > *, #pg-novothor #nvBenTrack > *, #pg-hbot #hbBenTrack > * { transition:none !important; } }
+
+/* HBOT + NovoTHOR research cards: swipe on mobile, same centred style as the other research rows (no arrows) */
+@media (max-width:640px) {
+  #pg-novothor .nv-res-grid > *, #pg-hbot .hb-res-grid > * { min-width:0; }
+  #pg-novothor #nvRefTrack, #pg-hbot #hbRefTrack { display:flex; flex-direction:row; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -20px; padding:6px 52px 12px; scroll-padding:0 52px; align-items:stretch; }
+  #pg-novothor #nvRefTrack::-webkit-scrollbar, #pg-hbot #hbRefTrack::-webkit-scrollbar { display:none; }
+  #pg-novothor #nvRefTrack > .nv-ref, #pg-hbot #hbRefTrack > .hb-ref { flex:0 0 calc(100vw - 104px); box-sizing:border-box; min-width:0; display:flex; flex-direction:column; scroll-snap-align:center; transform:scale(0.9); opacity:0.8; transition:transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s cubic-bezier(.2,.7,.2,1), border-color .2s; }
+  #pg-novothor #nvRefTrack > .nv-ref.is-active, #pg-hbot #hbRefTrack > .hb-ref.is-active, #pg-novothor #nvRefTrack:not(:has(> .is-active)) > :first-child, #pg-hbot #hbRefTrack:not(:has(> .is-active)) > :first-child { transform:none; opacity:1; }
+  #pg-novothor #nvRefTrack > .nv-ref .nv-src, #pg-hbot #hbRefTrack > .hb-ref .hb-src { margin-top:auto !important; padding-top:16px; }
+  #pg-hbot #hbRefTrack > .hb-ref { text-align:center; }
+  #pg-hbot #hbRefTrack .hb-ref-meta { justify-content:center; }
+  #pg-hbot #hbRefTrack .hb-src { align-self:center; }
+}
+@media (max-width:640px) and (prefers-reduced-motion: reduce) { #pg-novothor #nvRefTrack > .nv-ref, #pg-hbot #hbRefTrack > .hb-ref { transition:none; } }
 
 /* service pages, mobile: benefit cards swipe one at a time (centred, smaller neighbours) with dots below */
 #pg-svcpage .sp-dots { display:none; }
@@ -3647,7 +3692,9 @@ section.sec-join { padding-top:0 !important; }
 #pg-svcpage .sp-ico-cal{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%225%22%20width%3D%2217%22%20height%3D%2215.5%22%20rx%3D%222.5%22/%3E%3Cpath%20d%3D%22M3.5%209.5h17M8%203v4M16%203v4%22/%3E%3Cpath%20d%3D%22M9%2015l2%202%204-4%22/%3E%3C/svg%3E"); }
 /* HBOT who-uses: 2x2 grid on desktop, CTA below; mobile swipe with dots */
 #pg-hbot .hb-who .hb-people { grid-template-columns:repeat(2, minmax(0,1fr)) !important; }
-#pg-hbot .hb-who-cta { display:flex; justify-content:center; }
+#pg-hbot .hb-who-cta { display:none !important; }
+#pg-hbot section[aria-labelledby="hb-who-h"] { padding-top:72px !important; padding-bottom:24px !important; }
+@media (max-width:640px) { #pg-hbot section[aria-labelledby="hb-who-h"] { padding-top:52px !important; padding-bottom:12px !important; } }
 #pg-hbot .hb-who-cta .hb-btn { margin-top:0 !important; }
 #pg-hbot .hb-who-dots { display:none; }
 @media (max-width:767px) { #pg-hbot .hb-who-head { text-align:center; justify-content:center; } }
@@ -3728,6 +3775,145 @@ section.sec-join { padding-top:0 !important; }
 @keyframes hbzDrift { 0%,100% { transform:translate(0,0); } 33% { transform:translate(4px,-5px); } 66% { transform:translate(-4px,4px); } }
 @media (prefers-reduced-motion:reduce){ .hbz *{ animation:none !important; } }
 @media (max-width:640px){ #pg-hbot .hb-diagram-v2 { padding:14px 8px; } .hbz text[font-size="16"], .hbz g[font-size="16"] text { font-size:21px; } .hbz g[font-size="14"] text, .hbz text[font-size="14"] { font-size:17px; } }
+/* service pages: "how a session works" = icon timeline (horizontal on desktop, vertical on mobile), like HBOT/NovoTHOR */
+#pg-svcpage #sp-steps .sp-steps { display:grid !important; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)) !important; gap:16px !important; margin-top:48px !important; position:relative; overflow:visible !important; padding:0 !important; }
+#pg-svcpage #sp-steps .sp-steps::before { content:""; position:absolute; left:22px; right:22px; top:22px; height:1px; background:linear-gradient(90deg, #f1d6dd, #e6e6e6); }
+#pg-svcpage #sp-steps .sp-step { position:relative; border:0 !important; padding:0 !important; background:none !important; transform:none !important; opacity:1 !important; }
+#pg-svcpage #sp-steps .sp-step-ic { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:#fff; border:1.5px solid #d5004f; box-sizing:border-box; }
+#pg-svcpage #sp-steps .sp-step-ic::before { content:""; width:20px; height:20px; background:#d5004f; -webkit-mask:var(--ico) center / contain no-repeat; mask:var(--ico) center / contain no-repeat; }
+#pg-svcpage #sp-steps .sp-step-n { margin:20px 0 0 !important; font-size:12px !important; letter-spacing:0.12em; color:#3a3d47 !important; }
+#pg-svcpage #sp-steps .sp-step .sp-h3 { margin-top:6px !important; }
+#pg-svcpage #sp-steps h3.sp-h3:not(#_t1):not(#_t2) { font-size:17px !important; line-height:1.3 !important; }
+#pg-svcpage #sp-steps .sp-step p { font-size:14.5px; line-height:1.6; margin:8px 0 0; }
+@media (max-width:1024px) { #pg-svcpage #sp-steps .sp-steps { grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)) !important; row-gap:36px !important; } #pg-svcpage #sp-steps .sp-steps::before { display:none; } }
+@media (max-width:640px) {
+  #pg-svcpage #sp-steps .sp-steps { grid-template-columns:1fr !important; gap:0 !important; margin:32px 0 0 !important; }
+  #pg-svcpage #sp-steps .sp-step { display:grid !important; grid-template-columns:44px minmax(0,1fr); column-gap:16px; padding-bottom:26px !important; text-align:left; }
+  #pg-svcpage #sp-steps .sp-step::before { content:""; position:absolute; left:21px; top:48px; bottom:4px; width:1px; background:#efdfe3; }
+  #pg-svcpage #sp-steps .sp-step:last-child::before { display:none; }
+  #pg-svcpage #sp-steps .sp-step-ic { grid-row:span 4; }
+  #pg-svcpage #sp-steps .sp-step-n { margin-top:2px !important; }
+  #pg-svcpage #sp-steps .sp-step:last-child { border-bottom:0 !important; padding-bottom:0 !important; }
+  #pg-svcpage #sp-steps .sp-dots { display:none !important; }
+}
+#pg-svcpage .sp-ico-st-chat{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.5%2012a8.5%208.5%200%200%201-12.3%207.6L3.5%2021l1.4-4.5A8.5%208.5%200%201%201%2020.5%2012z%22/%3E%3C/svg%3E"); }
+#pg-svcpage .sp-ico-st-clip{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228%22%20y%3D%222.5%22%20width%3D%228%22%20height%3D%224%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M16%204.5h2a2%202%200%200%201%202%202v13a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2v-13a2%202%200%200%201%202-2h2%22/%3E%3Cpath%20d%3D%22M9%2012h6M9%2016h4%22/%3E%3C/svg%3E"); }
+#pg-svcpage .sp-ico-st-bed{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2020v-8a2%202%200%200%201%202-2h16a2%202%200%200%201%202%202v8%22/%3E%3Cpath%20d%3D%22M4%2010V6a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v4%22/%3E%3Cpath%20d%3D%22M2%2017h20%22/%3E%3C/svg%3E"); }
+#pg-svcpage .sp-ico-st-play{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M10%208.5l5%203.5-5%203.5z%22/%3E%3C/svg%3E"); }
+#pg-svcpage .sp-ico-st-arrow{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22/%3E%3Cpath%20d%3D%22m12%205%207%207-7%207%22/%3E%3C/svg%3E"); }
+#pg-svcpage .sp-ico-st-options{ --ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h9M4%2017h5%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%227%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2217%22%20r%3D%223%22/%3E%3C/svg%3E"); }
+/* science illustrations: shared */
+svg.sci-anim { display:block; width:100%; height:auto; }
+@media (max-width:640px) {
+  svg.sci-anim g[font-size="21"] text { font-size:27px; } svg.sci-anim g[font-size="17"] text, svg.sci-anim text[font-size="19"] { font-size:24px; }
+  svg.sci-anim g[font-size="19"] text { font-size:25px; } svg.sci-anim g[font-size="16"] text { font-size:22px; }
+  #pg-svcpage .sp-h2fig svg.h2-anim g[font-size="21"] text { font-size:25px; }
+}
+/* service pages: "Before your first session" = heading + photo, ticked card (HBOT layout) */
+#pg-svcpage .sp-first { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
+#pg-svcpage .sp-first .sp-h2 { margin:0 0 28px; }
+#pg-svcpage .sp-first-img { position:relative; aspect-ratio:16 / 10; border-radius:24px; overflow:hidden; background:#e9e2de; }
+#pg-svcpage .sp-first-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+#pg-svcpage .sp-first-card { background:#fff; border:1px solid #ece1dc; border-radius:24px; padding:36px 36px 30px; }
+#pg-svcpage .sp-first-card .sp-p { margin:0 0 4px; }
+#pg-svcpage .sp-first-card .sp-list { margin:18px 0 0; }
+#pg-svcpage .sp-first-card .sp-list:first-child { margin-top:0; }
+#pg-svcpage .sp-first-card .sp-list:first-child li:first-child { border-top:0; padding-top:4px !important; }
+#pg-svcpage .sp-first-card .sp-list:first-child li:first-child::before { top:10px !important; }
+#pg-svcpage .sp-first-card .sp-list li { padding:14px 0 14px 30px !important; border-top:1px solid #f1e8e3; margin:0 !important; }
+#pg-svcpage .sp-first-card .sp-list li::before { top:20px !important; }
+#pg-svcpage .sp-who > .sp-who-col:only-child { grid-column:1 / -1; max-width:760px; }
+@media (max-width:900px) { #pg-svcpage .sp-first { grid-template-columns:1fr; gap:24px; } #pg-svcpage .sp-first .sp-h2 { text-align:center; margin-bottom:22px; } }
+@media (max-width:640px) { #pg-svcpage .sp-first-card { padding:26px 22px 20px; border-radius:20px; } #pg-svcpage .sp-first-img { border-radius:20px; } }
+/* HBOT who-uses on mobile: 2x2 grid (overrides the earlier swipe row) */
+@media (max-width:640px) {
+  #pg-hbot #hbWhoTrack { display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)) !important; grid-auto-rows:auto !important; gap:10px !important; overflow:visible !important; margin:0 !important; padding:0 !important; }
+  #pg-hbot #hbWhoTrack > .hb-person { flex:none !important; width:auto !important; transform:none !important; opacity:1 !important; padding:18px 14px !important; gap:10px !important; }
+  #pg-hbot #hbWhoTrack h3.hb-h3:not(#_t1):not(#_t2) { font-size:16px !important; line-height:1.3 !important; }
+  #pg-hbot #hbWhoTrack p { font-size:13.5px !important; line-height:1.5 !important; margin-top:4px !important; }
+  #pg-hbot .hb-who-dots { display:none !important; }
+}
+/* service pages: benefit cards with an image slot on top (NovoTHOR format) */
+#pg-svcpage .sp-ben.sp-ben-v2 { padding:0 !important; overflow:hidden; display:flex; flex-direction:column; background:#fff; border:1px solid #efe4e0; border-radius:16px; }
+#pg-svcpage .sp-ben-media, #pg-svcpage .sp-ben-body { width:100%; box-sizing:border-box; align-self:stretch; }
+#pg-svcpage .sp-ben-media { position:relative; aspect-ratio:16 / 10; overflow:hidden; background:linear-gradient(135deg, #fbeff1 0%, #f6e4e2 100%); }
+#pg-svcpage .sp-ben-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+#pg-svcpage .sp-ben-v2:hover .sp-ben-media img { transform:scale(1.04); }
+#pg-svcpage .sp-ben-ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(70% 70% at 50% 45%, rgba(255,255,255,0.75), rgba(255,255,255,0) 70%); }
+#pg-svcpage .sp-ben-ph .sp-num, #pg-svcpage .sp-ben-ph .sp-ben-ic { margin:0 !important; width:72px !important; height:72px !important; border-radius:50% !important; background:#fff !important; border:0 !important; box-shadow:0 10px 24px -14px rgba(213,0,79,0.45); color:#d5004f; display:flex !important; align-items:center; justify-content:center; font-size:18px; }
+#pg-svcpage .sp-ben-ph .sp-ben-ic svg { width:30px !important; height:30px !important; }
+#pg-svcpage .sp-ben-ph .sp-num.sp-ico::before { width:32px !important; height:32px !important; }
+#pg-svcpage .sp-ben-body { padding:22px 24px 26px; }
+#pg-svcpage .sp-ben-body .sp-h3 { margin-top:0 !important; }
+#pg-svcpage .sp-ben-body p { margin:10px 0 0; font-size:15px; line-height:1.6; color:var(--sp-muted); }
+@media (max-width:640px) { #pg-svcpage .sp-ben.sp-ben-v2 { text-align:left !important; } #pg-svcpage .sp-ben-body { padding:20px 20px 22px; } #pg-svcpage .sp-ben-body h3.sp-h3:not(#_t1):not(#_t2) { font-size:19px !important; } }
+@media (max-width:640px) {
+  #pg-svcpage #spBenTrack:has(.sp-ben-v2), #pg-svcpage[data-tidy="1"] #spBenTrack:has(.sp-ben-v2) { display:flex !important; gap:6px !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:28px -20px 0 !important; padding:6px 52px 8px !important; scroll-padding:0 52px !important; align-items:stretch; grid-template-columns:none !important; }
+  #pg-svcpage #spBenTrack > .sp-ben.sp-ben-v2, #pg-svcpage[data-tidy="1"] #spBenTrack > .sp-ben.sp-ben-v2 { display:flex !important; flex-direction:column !important; flex:0 0 calc(100vw - 104px) !important; box-sizing:border-box; min-width:0; scroll-snap-align:center; padding:0 !important; transform:scale(0.92) !important; opacity:0.75 !important; transition:transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s cubic-bezier(.2,.7,.2,1) !important; }
+  #pg-svcpage #spBenTrack > .sp-ben.sp-ben-v2.is-active, #pg-svcpage #spBenTrack:not(:has(> .is-active)) > .sp-ben.sp-ben-v2:first-child { transform:none !important; opacity:1 !important; }
+  #pg-svcpage #spBenTrack .sp-ben-v2 .sp-ben-body h3.sp-h3, #pg-svcpage #spBenTrack .sp-ben-v2 .sp-ben-body p { grid-column:auto !important; }
+  #pg-svcpage section[aria-labelledby="sp-ben-h"] .sp-dots { display:flex !important; }
+}
+/* "Who uses" audience cards: 2x2 grid on mobile too (like HBOT) */
+@media (max-width:640px) {
+  #pg-svcpage #spAudTrack { display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:10px !important; overflow:visible !important; margin:24px 0 0 !important; padding:0 !important; scroll-snap-type:none !important; }
+  #pg-svcpage #spAudTrack > .sp-aud-card { flex:none !important; width:auto !important; transform:none !important; opacity:1 !important; flex-direction:column !important; align-items:center !important; text-align:center !important; gap:10px !important; padding:18px 14px !important; }
+  #pg-svcpage #spAudTrack h3.sp-h3:not(#_t1):not(#_t2) { font-size:15.5px !important; line-height:1.35 !important; }
+  #pg-svcpage #spAudTrack p { font-size:13.5px !important; line-height:1.5 !important; margin-top:4px !important; }
+  #pg-svcpage #spAudDots { display:none !important; }
+}
+#pg-svcpage .sp-aud-card p:empty { display:none; }
+/* NovoTHOR + Eczema "Who uses": 2x2 on mobile too */
+@media (max-width:640px) {
+  #pg-novothor .nv-people, #pg-eczema .ez-people { grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:10px !important; }
+  #pg-novothor .nv-person, #pg-eczema .ez-person { flex-direction:column !important; align-items:center !important; text-align:center !important; gap:10px !important; padding:18px 14px !important; }
+  #pg-novothor .nv-person h3:not(#_t1):not(#_t2), #pg-eczema .ez-person h3:not(#_t1):not(#_t2) { font-size:16px !important; line-height:1.3 !important; margin:0 !important; }
+  #pg-novothor .nv-person p, #pg-eczema .ez-person p { font-size:13.5px !important; line-height:1.5 !important; }
+}
+/* benefits stack on mobile only where a service opts out (benSwipe:false); default is swipe */
+@media (max-width:640px) {
+  #pg-svcpage #spBenTrack[data-swipe="0"], #pg-svcpage[data-tidy="1"] #spBenTrack[data-swipe="0"] { display:grid !important; grid-template-columns:1fr !important; gap:14px !important; overflow:visible !important; scroll-snap-type:none !important; margin:24px 0 0 !important; padding:0 !important; -webkit-mask-image:none !important; mask-image:none !important; }
+  #pg-svcpage #spBenTrack[data-swipe="0"] > *:not(#_x):not(#_y) { flex:none !important; width:auto !important; max-width:none !important; transform:none !important; opacity:1 !important; }
+  #pg-svcpage section:has(#spBenTrack[data-swipe="0"]) #spBenDots { display:none !important; }
+  #pg-eczema .ben-arrow, #pg-novothor .nv-row-arrow, #pg-hbot .hb-row-arrow { display:none !important; }
+  #pg-svcpage .sp-ben-v2 .sp-ben-media { aspect-ratio:16 / 8 !important; }
+}
+/* HBOT, NovoTHOR, Eczema: benefits swipe dots (mobile only) */
+.bx-dots { display:none; }
+@media (max-width:640px) {
+  #pg-hbot .bx-dots, #pg-novothor .bx-dots, #pg-eczema .bx-dots { display:flex; justify-content:center; gap:8px; margin:16px 0 0; }
+  .bx-dot { width:8px; height:8px; border-radius:999px; background:#d9cdc8; transition:width .3s cubic-bezier(.2,.7,.2,1), background .3s; }
+  .bx-dot.on, .bx-dots:not(:has(.on)) .bx-dot:first-child { width:22px; background:#d5004f; }
+}
+@media (max-width:640px) and (prefers-reduced-motion: reduce) { .bx-dot { transition:none; } }
+/* all service pages: benefits swipe on mobile */
+@media (max-width:640px) {
+  #pg-svcpage #spBenTrack[data-swipe="1"]:not(#_x):not(#_y) { display:flex !important; gap:6px !important; overflow-x:auto !important; scroll-snap-type:x mandatory !important; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:24px -20px 0 !important; padding:6px 40px 8px !important; scroll-padding:0 40px !important; align-items:stretch; grid-template-columns:none !important; }
+  #pg-svcpage #spBenTrack[data-swipe="1"]::-webkit-scrollbar { display:none; }
+  #pg-svcpage #spBenTrack[data-swipe="1"] > .sp-ben:not(#_x):not(#_y) { display:flex !important; flex-direction:column !important; flex:0 0 calc(100vw - 80px) !important; box-sizing:border-box; min-width:0; scroll-snap-align:center; transform:scale(0.94) !important; opacity:0.6 !important; transition:transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s cubic-bezier(.2,.7,.2,1) !important; }
+  #pg-svcpage #spBenTrack[data-swipe="1"] > .sp-ben.is-active:not(#_x):not(#_y), #pg-svcpage #spBenTrack[data-swipe="1"]:not(:has(> .is-active)) > .sp-ben:first-child:not(#_x):not(#_y) { transform:none !important; opacity:1 !important; }
+  #pg-svcpage #spBenTrack[data-swipe="1"] .sp-ben-v2 .sp-ben-media:not(#_x) { aspect-ratio:3 / 2 !important; }
+  #pg-svcpage section:has(#spBenTrack[data-swipe="1"]) #spBenDots:not(#_x):not(#_y) { display:flex !important; justify-content:center; margin-top:16px; }
+}
+/* StarFormer: hairline above "How magnetic stimulation works", and below (not above) "Two approaches" */
+#pg-svcpage .sp-about-inner { border-bottom:0 !important; }
+#pg-svcpage section#sp-why.sp-why-sf > .sp-wrap { position:relative; padding-top:64px; }
+#pg-svcpage section#sp-why.sp-why-sf > .sp-wrap::before { content:""; position:absolute; top:0; left:24px; right:24px; height:1px; background:#e2d6d1; }
+#pg-svcpage section#sp-duo.sp-duo-sf > .sp-wrap { padding-top:0; padding-bottom:64px; }
+#pg-svcpage section#sp-duo.sp-duo-sf > .sp-wrap::before { top:auto; bottom:0; }
+@media (max-width:820px) { #pg-svcpage section#sp-why.sp-why-sf > .sp-wrap { padding-top:44px; } #pg-svcpage section#sp-why.sp-why-sf > .sp-wrap::before { left:20px; right:20px; } #pg-svcpage section#sp-duo.sp-duo-sf > .sp-wrap { padding-top:0; padding-bottom:44px; } }
+/* service benefits: plain image frames (no icon placeholder), HBOT-style proportions */
+#pg-svcpage .sp-ben-v2 .sp-ben-media { aspect-ratio:3 / 2 !important; background:#efe8e3 !important; }
+#pg-svcpage .sp-ben-v2 .sp-ben-ph { display:none !important; }
+@media (min-width:1025px) { #pg-svcpage .sp-ben-grid:has(.sp-ben-v2), #pg-svcpage .sp-ben-grid[data-cols]:has(.sp-ben-v2) { grid-template-columns:repeat(3, minmax(0,1fr)) !important; gap:20px !important; } }
+@media (min-width:1025px) { #pg-svcpage .sp-ben-grid:has(.sp-ben-v2):has(> .sp-ben:nth-child(4):last-child) { grid-template-columns:repeat(4, minmax(0,1fr)) !important; } #pg-svcpage .sp-ben-grid:has(.sp-ben-v2):has(> .sp-ben:nth-child(2):last-child) { grid-template-columns:repeat(2, minmax(0,1fr)) !important; } }
+@media (min-width:641px) and (max-width:1024px) { #pg-svcpage .sp-ben-grid:has(.sp-ben-v2) { grid-template-columns:repeat(2, minmax(0,1fr)) !important; } }
+#pg-svcpage .sp-ben-v2 .sp-ben-body { padding:24px 24px 26px; }
+@media (max-width:640px) { #pg-svcpage .sp-ben-v2 .sp-ben-media { aspect-ratio:3 / 2 !important; } }
+@media (max-width:900px) { #pg-svcpage .sp-feat-media:has(> img) { aspect-ratio:4 / 3 !important; } }
+#pg-svcpage .sp-feat-over { position:absolute; inset:auto 0 0 0; z-index:1; display:flex; flex-direction:column; padding:80px 30px 26px; background:linear-gradient(180deg, rgba(26,26,46,0) 0%, rgba(26,26,46,0.55) 45%, rgba(26,26,46,0.88) 100%); }
+#pg-svcpage .sp-feat-over .sp-feat-word { font-size:clamp(30px,3.4vw,46px); }
+@media (max-width:640px) { #pg-svcpage .sp-feat-over { padding:56px 18px 16px; } #pg-svcpage .sp-feat-over .sp-feat-word { font-size:28px; } #pg-svcpage .sp-feat-over .sp-feat-brand, #pg-svcpage .sp-feat-over .sp-feat-sub { font-size:13px; } }
 </style>
 </helmet>
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div id="pg-home">
@@ -5514,22 +5700,32 @@ section.sec-join { padding-top:0 !important; }
         <img src="images/opt/novothor-open-1400.jpg" srcset="images/opt/novothor-open-760.jpg 760w, images/opt/novothor-open-1400.jpg 1400w" sizes="(max-width: 820px) 100vw, 50vw" width="1400" height="862" alt="An open NovoTHOR pod glowing with red light panels" loading="lazy" decoding="async">
       </div>
       <figure class="sci-diagram" style="margin-bottom:0">
-        <svg viewBox="0 0 420 150" width="100%" role="img" aria-labelledby="dg-t">
-          <title id="dg-t">Simplified diagram: red light reaches the outer layers of skin, near-infrared light reaches a little deeper, and no ultraviolet light is used</title>
-          <rect x="0" y="54" width="420" height="22" fill="#f6e3dc"></rect>
-          <rect x="0" y="76" width="420" height="44" fill="#fbefe9"></rect>
-          <rect x="0" y="120" width="420" height="30" fill="#fdf7f4"></rect>
-          <line x1="0" y1="54" x2="420" y2="54" stroke="#e8cfc4"></line>
-          <text x="410" y="69" text-anchor="end" font-family="Nunito, sans-serif" font-size="11" fill="#6d5a52">Epidermis</text>
-          <text x="410" y="101" text-anchor="end" font-family="Nunito, sans-serif" font-size="11" fill="#6d5a52">Dermis</text>
-          <g stroke="#d5004f" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M70 12 L70 82"></path><path d="M64 76 L70 84 L76 76"></path></g>
-          <text x="84" y="26" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#1a1a2e">Red</text>
-          <g stroke="#7a1f3d" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M180 12 L180 116"></path><path d="M174 110 L180 118 L186 110"></path></g>
-          <text x="194" y="26" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#1a1a2e">Near-infrared</text>
-          <g stroke="#9aa0a8" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="3 4"><path d="M318 12 L318 44"></path></g>
-          <g stroke="#9aa0a8" stroke-width="2" stroke-linecap="round"><path d="M310 36 L326 52"></path><path d="M326 36 L310 52"></path></g>
-          <text x="332" y="26" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#3a3d47">UV: not used</text>
-        </svg>
+        <svg class="sci-anim" viewBox="0 0 640 300" width="100%" role="img" aria-labelledby="ezd-t" font-family="Poppins, sans-serif">
+<title id="ezd-t">Simplified diagram: red light reaches the outer layers of skin, near-infrared light reaches a little deeper, and no ultraviolet light is used</title>
+<defs>
+  <linearGradient id="ezd-red" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="196"><stop offset="0" stop-color="#e2557e"/><stop offset=".8" stop-color="#e2557e" stop-opacity=".7"/><stop offset="1" stop-color="#e2557e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ezd-nir" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="272"><stop offset="0" stop-color="#8a2246"/><stop offset=".85" stop-color="#8a2246" stop-opacity=".6"/><stop offset="1" stop-color="#8a2246" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ezd-gR" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="196"><stop offset="0" stop-color="#f7b9c9" stop-opacity=".5"/><stop offset="1" stop-color="#f7b9c9" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ezd-gN" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="272"><stop offset="0" stop-color="#d9a6bb" stop-opacity=".45"/><stop offset="1" stop-color="#d9a6bb" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M0 132 C 100 124, 200 138, 320 130 S 520 124, 640 134 V172 H0 Z" fill="#f4d3c8"/>
+<rect x="0" y="172" width="640" height="64" fill="#fae6dc"/>
+<rect x="0" y="236" width="640" height="64" fill="#fdf2ec"/>
+<path d="M30 200 q20 -10 40 0 t40 0 M520 214 q20 -10 40 0 t40 0 M60 268 h60 M540 270 h60" stroke="#ecc9bd" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="88" y="40" width="80" height="156" fill="url(#ezd-gR)"/>
+<rect x="272" y="40" width="84" height="232" fill="url(#ezd-gN)"/>
+<g stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 22" fill="none">
+  <path d="M104 40 V196" stroke="url(#ezd-red)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M128 40 V196" stroke="url(#ezd-red)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M152 40 V196" stroke="url(#ezd-red)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M290 40 V272" stroke="url(#ezd-nir)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M314 40 V272" stroke="url(#ezd-nir)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M338 40 V272" stroke="url(#ezd-nir)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+</g>
+<g stroke="#a7acb3" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M470 40 V96" stroke-dasharray="4 6"/><path d="M458 92 L482 116 M482 92 L458 116"/></g>
+<g font-size="19" font-weight="600" fill="#1a1a2e"><text x="128" y="26" text-anchor="middle">Red</text><text x="314" y="26" text-anchor="middle">Near-infrared</text><text x="470" y="26" text-anchor="middle" fill="#6b6e78">UV: not used</text></g>
+<g font-size="16" fill="#6d5a52" text-anchor="end"><text x="628" y="160">Epidermis</text><text x="628" y="210">Dermis</text><text x="628" y="290">Deeper tissue</text></g>
+</svg>
         <figcaption>Simplified illustration. Near-infrared light generally reaches further into tissue than visible red light.</figcaption>
       </figure>
     </div>
@@ -5587,11 +5783,29 @@ section.sec-join { padding-top:0 !important; }
     </div>
       <button type="button" class="ben-arrow ben-next" id="ezBenNext" aria-label="Next card" onClick="{{ ezBenNext }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
     </div>
+    <div class="bx-dots" id="ezBenDots" aria-hidden="true"><span class="bx-dot"></span><span class="bx-dot"></span><span class="bx-dot"></span></div>
     <p class="caveat ez-reveal">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
       <span>Research specific to eczema remains limited. Individual results vary, and red light therapy is not a substitute for prescribed eczema care.</span>
     </p>
     <div class="ben-cta ez-reveal"><a class="btn btn-book" href="#book-discovery">Book Now</a></div>
+  </div>
+</section>
+
+<!-- ═════ 4b · WHO USES IT ═════ -->
+<section class="ez-who" aria-labelledby="ez-who-h">
+  <div class="wrap">
+    <div class="ez-who-head ez-reveal">
+      <h2 id="ez-who-h" class="h2">Who uses NovoTHOR® <span class="accent">for their skin.</span></h2>
+      <p class="p">People with eczema-prone skin come to us for different reasons. These are some of the people who often try it.</p>
+    </div>
+    <ul class="ez-people ez-reveal" aria-label="Who comes to us">
+      <li class="ez-person"><span class="ez-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg></span><div><h3 class="h3">Adults with eczema-prone skin</h3><p>Looking for a gentle, non-invasive addition to their usual skin care.</p></div></li>
+      <li class="ez-person"><span class="ez-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></svg></span><div><h3 class="h3">Already seeing a doctor</h3><p>Adding a calm wellness session alongside the plan from their doctor or dermatologist.</p></div></li>
+      <li class="ez-person"><span class="ez-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span><div><h3 class="h3">Sensitive-skin routines</h3><p>Wanting a comfortable option with nothing applied to the skin.</p></div></li>
+      <li class="ez-person"><span class="ez-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><div><h3 class="h3">Short on time</h3><p>Twenty minutes in the pod that fits around work and family.</p></div></li>
+    </ul>
+    <p class="ez-who-note ez-reveal">NovoTHOR® isn’t a replacement for medical care. Keep using any treatment your doctor has prescribed.</p>
   </div>
 </section>
 
@@ -5948,38 +6162,69 @@ section.sec-join { padding-top:0 !important; }
       </div>
     </div>
     <figure class="nv-diagram nv-reveal">
-      <svg viewBox="0 0 520 420" width="100%" role="img" aria-labelledby="nv-dg-t">
-        <title id="nv-dg-t">Simplified diagram: red and near-infrared light reaches the skin and underlying tissue, where it interacts with components inside cells such as mitochondria</title>
-        <!-- stage labels -->
-        <text x="40" y="34" font-family="Poppins, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#d5004f">01&#160;&#160;LIGHT</text>
-        <text x="40" y="168" font-family="Poppins, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#d5004f">02&#160;&#160;SKIN &amp; TISSUE</text>
-        <text x="40" y="318" font-family="Poppins, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#d5004f">03&#160;&#160;CELL</text>
-        <!-- light bars -->
-        <g class="nv-rays">
-          <rect x="190" y="22" width="120" height="10" rx="5" fill="#d5004f"></rect>
-          <rect x="330" y="22" width="120" height="10" rx="5" fill="#7a1f3d"></rect>
-          <text x="250" y="54" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#3a3d47">Red</text>
-          <text x="390" y="54" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#3a3d47">Near-infrared</text>
-          <g stroke="#d5004f" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"><path d="M220 66 V160"></path><path d="M250 66 V160"></path><path d="M280 66 V160"></path></g>
-          <g stroke="#7a1f3d" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"><path d="M360 66 V232"></path><path d="M390 66 V232"></path><path d="M420 66 V232"></path></g>
-        </g>
-        <!-- tissue layers -->
-        <rect x="170" y="150" width="300" height="26" rx="6" fill="#f6e3dc"></rect>
-        <rect x="170" y="180" width="300" height="56" rx="6" fill="#fbefe9"></rect>
-        <text x="40" y="188" font-family="Nunito, sans-serif" font-size="12" fill="#3a3d47">Skin</text>
-        <text x="40" y="212" font-family="Nunito, sans-serif" font-size="12" fill="#3a3d47">Underlying tissue</text>
-        <!-- connector -->
-        <path d="M320 240 C 320 262, 300 270, 300 290" stroke="#c9bdb6" stroke-width="1.5" fill="none" stroke-dasharray="3 4"></path>
-        <!-- cell -->
-        <ellipse cx="300" cy="352" rx="150" ry="52" fill="#fff" stroke="#e1d4cd" stroke-width="1.5"></ellipse>
-        <circle cx="236" cy="342" r="18" fill="#f3e9e4" stroke="#d9c8c1"></circle>
-        <g transform="translate(330 342)">
-          <ellipse cx="0" cy="0" rx="46" ry="20" fill="#fceeee" stroke="#d5004f" stroke-width="1.6"></ellipse>
-          <path d="M-34 0 c 6 -12, 12 12, 18 0 s 12 -12, 18 0 s 12 12, 18 0 s 10 -10, 14 0" stroke="#d5004f" stroke-width="1.4" fill="none"></path>
-        </g>
-        <text x="330" y="382" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#3a3d47">Mitochondrion</text>
-        <text x="236" y="382" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#3a3d47">Nucleus</text>
-      </svg>
+      <svg class="sci-anim" viewBox="0 0 640 620" width="100%" role="img" aria-labelledby="nvd-t" font-family="Poppins, sans-serif">
+<title id="nvd-t">Red and near-infrared light from the NovoTHOR panel travels into the skin. Red light stays nearer the surface, near-infrared reaches a little deeper, and the light interacts with mitochondria inside cells.</title>
+<defs>
+  <linearGradient id="nvd-panel" x1="0" x2="1"><stop offset="0" stop-color="#e2557e"/><stop offset=".5" stop-color="#d5004f"/><stop offset="1" stop-color="#8a2246"/></linearGradient>
+  <linearGradient id="nvd-red" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="240"><stop offset="0" stop-color="#e2557e" stop-opacity=".9"/><stop offset=".75" stop-color="#e2557e" stop-opacity=".7"/><stop offset="1" stop-color="#e2557e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="nvd-nir" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="318"><stop offset="0" stop-color="#8a2246" stop-opacity=".85"/><stop offset=".8" stop-color="#8a2246" stop-opacity=".6"/><stop offset="1" stop-color="#8a2246" stop-opacity="0"/></linearGradient>
+  <linearGradient id="nvd-glowR" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="240"><stop offset="0" stop-color="#f7b9c9" stop-opacity=".55"/><stop offset="1" stop-color="#f7b9c9" stop-opacity="0"/></linearGradient>
+  <linearGradient id="nvd-glowN" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="318"><stop offset="0" stop-color="#d9a6bb" stop-opacity=".5"/><stop offset="1" stop-color="#d9a6bb" stop-opacity="0"/></linearGradient>
+  <radialGradient id="nvd-cell" cx=".45" cy=".42" r=".62"><stop offset="0" stop-color="#fffaf7"/><stop offset=".75" stop-color="#fdeeea"/><stop offset="1" stop-color="#f7d9d9"/></radialGradient>
+  <radialGradient id="nvd-nuc" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#f1e9f8"/><stop offset="1" stop-color="#cdb9e4"/></radialGradient>
+  <radialGradient id="nvd-halo"><stop offset="0" stop-color="#f28aa8" stop-opacity=".55"/><stop offset="1" stop-color="#f28aa8" stop-opacity="0"/></radialGradient>
+  <path id="nvd-zoom" d="M420 312 C 420 360, 380 380, 372 432"/>
+</defs>
+<!-- light panel -->
+<rect x="130" y="36" width="380" height="22" rx="11" fill="url(#nvd-panel)"/>
+<rect x="140" y="40" width="360" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+<!-- beams -->
+<rect x="176" y="62" width="92" height="178" fill="url(#nvd-glowR)"/>
+<rect x="372" y="62" width="96" height="256" fill="url(#nvd-glowN)"/>
+<g stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 22" fill="none">
+  <path d="M190 64 V238" stroke="url(#nvd-red)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M222 64 V238" stroke="url(#nvd-red)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M254 64 V238" stroke="url(#nvd-red)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M386 64 V316" stroke="url(#nvd-nir)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M420 64 V316" stroke="url(#nvd-nir)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M454 64 V316" stroke="url(#nvd-nir)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+</g>
+<g font-size="21" font-weight="600" fill="#1a1a2e" text-anchor="middle"><text x="222" y="104" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-opacity=".7">Red</text><text x="420" y="104" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-opacity=".7">Near-infrared</text></g>
+<!-- skin cross-section (drawn above beams' upper part, beams overlay layers below) -->
+<g>
+  <path d="M40 176 C 120 168, 200 182, 280 174 S 440 168, 600 178 V214 H40 Z" fill="#f4d3c8" opacity=".9"/>
+  <rect x="40" y="214" width="560" height="62" fill="#fae6dc" opacity=".9"/>
+  <rect x="40" y="276" width="560" height="62" fill="#fdf2ec" opacity=".9"/>
+  <path d="M60 236 q20 -10 40 0 t40 0 M480 250 q20 -10 40 0 t40 0 M110 300 h60 M500 304 h70 M70 320 h50" stroke="#ecc9bd" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M300 238 c 10 -16 30 -16 40 0" stroke="#e6a3a8" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<!-- beams continuing inside the skin -->
+<g stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 22" fill="none" opacity=".85">
+  <path d="M190 176 V238" stroke="url(#nvd-red)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M222 176 V238" stroke="url(#nvd-red)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M254 176 V238" stroke="url(#nvd-red)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M386 176 V316" stroke="url(#nvd-nir)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M420 176 V316" stroke="url(#nvd-nir)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M454 176 V316" stroke="url(#nvd-nir)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+</g>
+<g font-size="17" fill="#6d5a52" text-anchor="end"><text x="590" y="203">Skin</text><text x="590" y="250">Dermis</text><text x="590" y="314">Deeper tissue</text></g>
+<!-- zoom into a cell -->
+<use href="#nvd-zoom" fill="none" stroke="#d9b2bf" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+<g>
+  <circle cx="330" cy="500" r="96" fill="url(#nvd-cell)"/>
+  <circle cx="330" cy="500" r="96" fill="none" stroke="#f0c3cd" stroke-width="9" opacity=".6"/>
+  <circle cx="330" cy="500" r="96" fill="none" stroke="#e39aae" stroke-width="4" stroke-dasharray="0.1 10" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 330 500" to="360 330 500" dur="140s" repeatCount="indefinite"/></circle>
+  <circle cx="300" cy="512" r="34" fill="url(#nvd-nuc)"/><circle cx="308" cy="504" r="10" fill="#b99fd9" opacity=".7"/>
+  <circle cx="370" cy="476" r="34" fill="url(#nvd-halo)"><animate attributeName="opacity" values=".3;1;.3" dur="4.8s" repeatCount="indefinite"/></circle>
+  <g fill="#ffdcc6" stroke="#efb08c" stroke-width="2">
+    <g transform="rotate(-20 370 476)"><ellipse cx="370" cy="476" rx="27" ry="12"/><path d="M352 476 q4.5 -8 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#e9a27c"/></g>
+    <g transform="rotate(25 362 540)"><ellipse cx="362" cy="540" rx="22" ry="10"/><path d="M347 540 q4 -7 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#e9a27c"/></g>
+  </g>
+  <circle r="4.5" fill="#c4235f"><animateMotion dur="4.8s" repeatCount="indefinite"><mpath href="#nvd-zoom"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.8s" repeatCount="indefinite"/></circle>
+  <circle r="4.5" fill="#c4235f"><animateMotion dur="4.8s" begin="-2.4s" repeatCount="indefinite"><mpath href="#nvd-zoom"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.8s" begin="-2.4s" repeatCount="indefinite"/></circle>
+</g>
+<text x="330" y="614" text-anchor="middle" font-size="19" font-weight="500" fill="#3a3d47">Mitochondria inside a cell</text>
+</svg>
       <figcaption>Simplified, not to scale. Near-infrared light generally reaches further into tissue than visible red light, and the dose reaching any one cell varies.</figcaption>
     </figure>
   </div>
@@ -6035,7 +6280,24 @@ section.sec-join { padding-top:0 !important; }
       </div>
       <button type="button" class="nv-row-arrow nv-row-next" id="nvBenNext" aria-label="More cards" onClick="{{ nvBenNext }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
     </div>
+    <div class="bx-dots" id="nvBenDots" aria-hidden="true"><sc-for list="{{ nvBenefits }}" as="b" hint-placeholder-count="4"><span class="bx-dot"></span></sc-for></div>
     <p class="nv-fine nv-reveal">Research findings vary by condition, device and treatment protocol. Individual results are not guaranteed.</p>
+  </div>
+</section>
+
+<!-- ═════ 4b · WHO USES NOVOTHOR ═════ -->
+<section class="nv-sec nv-warm" aria-labelledby="nv-who-h">
+  <div class="nv-wrap">
+    <div class="nv-who-head nv-reveal">
+      <h2 id="nv-who-h" class="nv-h2">Who uses <span class="nv-accent">NovoTHOR®</span></h2>
+      <p class="nv-p">NovoTHOR® fits into many different routines. These are some of the people who often book it.</p>
+    </div>
+    <ul class="nv-people nv-reveal" aria-label="Who comes to us">
+      <li class="nv-person"><span class="nv-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></span><div><h3 class="nv-h3">Active and athletic</h3><p>Twenty minutes in the pod on recovery days between training.</p></div></li>
+      <li class="nv-person"><span class="nv-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span><div><h3 class="nv-h3">Busy professionals</h3><p>A quiet 20 minutes to lie back and switch off in a full week.</p></div></li>
+      <li class="nv-person"><span class="nv-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span><div><h3 class="nv-h3">Sleep-focused</h3><p>Adding a calm, screen-free 20 minutes to their wind-down routine.</p></div></li>
+      <li class="nv-person"><span class="nv-person-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span><div><h3 class="nv-h3">Healthy-ageing focused</h3><p>A regular habit alongside their skin care, movement and sleep.</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -6081,7 +6343,7 @@ section.sec-join { padding-top:0 !important; }
       <p class="nv-p">These studies looked at specific groups, devices and protocols. Their findings are condition-specific: they don’t establish that every wellness benefit will follow, or that results transfer directly to every NovoTHOR session.</p>
       <a class="nv-tlink" href="https://www.avantirwellness.com/red-light-therapy-research/" target="_blank" rel="noopener">See the full bibliography<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
     </div>
-    <ol class="nv-refs">
+    <ol class="nv-refs" id="nvRefTrack" onScroll="{{ nvRefScroll }}">
       <li class="nv-ref nv-reveal">
         <div class="nv-ref-meta"><span>Pain and Therapy</span><span>2023</span><span class="nv-tag">Randomised trial, fibromyalgia</span></div>
         <h3>Short-term effects of whole-body photobiomodulation on pain, quality of life and psychological factors in a population suffering from fibromyalgia: a triple-blinded randomised clinical trial</h3>
@@ -6387,7 +6649,7 @@ section.sec-join { padding-top:0 !important; }
 <sc-if value="{{ spSlot.why }}">
 <!-- ═════ WHY IT MATTERS SPLIT (optional) ═════ -->
 <sc-if value="{{ sp.hasWhy }}" hint-placeholder-val="{{ false }}">
-<section id="sp-why" class="sp-sec" data-tone="{{ sp.why.tone }}" aria-labelledby="sp-why-h">
+<section id="sp-why" class="sp-sec {{ sp.why.secClass }}" data-tone="{{ sp.why.tone }}" aria-labelledby="sp-why-h">
   <div class="sp-wrap sp-split" data-flip="{{ sp.why.flip }}">
     <div class="sp-split-copy sp-reveal">
       <h2 id="sp-why-h" class="sp-h2">{{ sp.why.h }} <span class="sp-accent">{{ sp.why.accent }}</span></h2>
@@ -6511,6 +6773,84 @@ section.sec-join { padding-top:0 !important; }
     <text x="640" y="712">Inflammation</text><text x="640" y="740">pathways</text>
   </g>
 </svg><figcaption>Research is ongoing. Clinical benefits in humans are still being established.</figcaption></figure></sc-if>
+    <sc-if value="{{ sp.why.animCore }}" hint-placeholder-val="{{ false }}"><figure class="sp-split-media sp-h2fig sp-reveal" role="img" aria-label="{{ sp.why.alt }}"><svg class="h2-anim" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Poppins, sans-serif">
+<defs>
+  <radialGradient id="ppc-fill" cx=".5" cy=".45" r=".65"><stop offset="0" stop-color="#fff7f5"/><stop offset="1" stop-color="#fbe1e6"/></radialGradient>
+  <radialGradient id="ppc-back" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#f6e9e3"/><stop offset="1" stop-color="#f6e9e3" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="320" cy="275" rx="240" ry="220" fill="url(#ppc-back)"/>
+<g fill="none" stroke-linecap="round">
+  <!-- fill -->
+  <path fill="url(#ppc-fill)" stroke="none" d="M230 200 C250 130 390 130 410 200 C416 250 416 300 410 350 C380 405 260 405 230 350 C222 300 222 250 230 200 Z">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M230 200 C250 130 390 130 410 200 C416 250 416 300 410 350 C380 405 260 405 230 350 C222 300 222 250 230 200 Z;M230 214 C255 172 385 172 410 214 C419 262 419 306 410 354 C380 420 260 420 230 354 C206 306 206 262 230 214 Z;M230 200 C250 130 390 130 410 200 C416 250 416 300 410 350 C380 405 260 405 230 350 C222 300 222 250 230 200 Z"/>
+  </path>
+  <!-- diaphragm -->
+  <path stroke="#2c3550" stroke-width="13" d="M230 200 C250 130 390 130 410 200">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M230 200 C250 130 390 130 410 200;M230 214 C255 172 385 172 410 214;M230 200 C250 130 390 130 410 200"/>
+  </path>
+  <!-- back muscles -->
+  <path stroke="#2c3550" stroke-width="13" d="M410 200 C416 250 416 300 410 350">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M410 200 C416 250 416 300 410 350;M410 214 C419 262 419 306 410 354;M410 200 C416 250 416 300 410 350"/>
+  </path>
+  <!-- deep abdominals -->
+  <path stroke="#d5004f" stroke-width="13" d="M230 200 C222 250 222 300 230 350">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M230 200 C222 250 222 300 230 350;M230 214 C206 262 206 306 230 354;M230 200 C222 250 222 300 230 350"/>
+  </path>
+  <!-- pelvic floor -->
+  <path stroke="#d5004f" stroke-width="13" d="M230 350 C260 405 380 405 410 350">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M230 350 C260 405 380 405 410 350;M230 354 C260 420 380 420 410 354;M230 350 C260 405 380 405 410 350"/>
+  </path>
+</g>
+<!-- breath cue -->
+<g font-size="19" font-weight="500" fill="#8a7b71" text-anchor="middle">
+  <g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.42;.5;.92;1" dur="8s" repeatCount="indefinite"/><text x="320" y="270">Breathe in</text><path d="M320 284 v26 m-8 -9 l8 9 8 -9" stroke="#c7b7ad" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.42;.5;.92;1" dur="8s" repeatCount="indefinite"/><text x="320" y="270">Breathe out</text><path d="M320 310 v-26 m-8 9 l8 -9 8 9" stroke="#c7b7ad" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<g font-size="21" font-weight="600" fill="#1a1a2e" text-anchor="middle">
+  <text x="320" y="118">Diaphragm</text>
+  <text x="320" y="452">Pelvic floor</text>
+  <text x="132" y="262">Deep</text><text x="132" y="288">abdominals</text>
+  <text x="510" y="262">Back</text><text x="510" y="288">muscles</text>
+</g>
+<g font-size="14" fill="#9a8f88" letter-spacing="2" text-anchor="middle"><text x="132" y="380">FRONT</text><text x="510" y="380">BACK</text></g>
+<circle cx="150" cy="498" r="7" fill="#d5004f"/><text x="166" y="504" font-size="17" fill="#3a3d47">Often stretched or weakened by pregnancy and birth</text>
+</svg><figcaption>Simplified, not to scale.</figcaption></figure></sc-if>
+    <sc-if value="{{ sp.why.animSf }}" hint-placeholder-val="{{ false }}"><figure class="sp-split-media sp-h2fig sp-reveal" role="img" aria-label="{{ sp.why.alt }}"><svg class="h2-anim" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Poppins, sans-serif">
+<defs>
+  <linearGradient id="sfd-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8efe6"/><stop offset="1" stop-color="#eedccb"/></linearGradient>
+  <linearGradient id="sfd-seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6dee5"/><stop offset="1" stop-color="#b6c3ce"/></linearGradient>
+  <radialGradient id="sfd-glow"><stop offset="0" stop-color="#f28aa8" stop-opacity=".45"/><stop offset="1" stop-color="#f28aa8" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- pelvis (front view, simplified) -->
+<g fill="url(#sfd-bone)" stroke="#dcc6b2" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M300 286 C 258 282, 220 258, 204 220 C 194 194, 202 164, 222 144 C 246 172, 278 194, 302 212 Z"/>
+  <path d="M340 286 C 382 282, 420 258, 436 220 C 446 194, 438 164, 418 144 C 394 172, 362 194, 338 212 Z"/>
+  <path d="M302 210 L338 210 L332 280 Q320 296 308 280 Z"/>
+</g>
+<path d="M290 300 Q320 314 350 300" stroke="#dcc6b2" stroke-width="7" fill="none" stroke-linecap="round"/>
+<!-- contraction glow -->
+<ellipse cx="320" cy="322" rx="110" ry="40" fill="url(#sfd-glow)" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.3;.7;1" dur="3s" repeatCount="indefinite"/></ellipse>
+<!-- pelvic floor sling -->
+<g fill="none" stroke-linecap="round">
+  <path stroke="#d5004f" stroke-width="13" d="M226 300 C 258 356, 382 356, 414 300"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.7;1" keySplines=".3 0 .5 1;.4 0 .6 1;0 0 1 1" values="M226 300 C 258 356, 382 356, 414 300;M226 300 C 262 330, 378 330, 414 300;M226 300 C 258 356, 382 356, 414 300;M226 300 C 258 356, 382 356, 414 300"/></path>
+  <path stroke="#f7b6c8" stroke-width="3" d="M236 303 C 266 350, 374 350, 404 303"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.7;1" keySplines=".3 0 .5 1;.4 0 .6 1;0 0 1 1" values="M236 303 C 266 350, 374 350, 404 303;M236 303 C 268 328, 372 328, 404 303;M236 303 C 266 350, 374 350, 404 303;M236 303 C 266 350, 374 350, 404 303"/></path>
+</g>
+<!-- magnetic pulses rising from the seat -->
+<g fill="none" stroke="#d5004f">
+  <ellipse cx="320" cy="396" rx="70" ry="8" stroke-width="2.5"><animate attributeName="ry" values="8;34" dur="3s" repeatCount="indefinite"/><animate attributeName="rx" values="70;150" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="396;352" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" repeatCount="indefinite"/></ellipse>
+  <ellipse cx="320" cy="396" rx="70" ry="8" stroke-width="2"><animate attributeName="ry" values="8;34" dur="3s" begin="-.35s" repeatCount="indefinite"/><animate attributeName="rx" values="70;150" dur="3s" begin="-.35s" repeatCount="indefinite"/><animate attributeName="cy" values="396;352" dur="3s" begin="-.35s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="3s" begin="-.35s" repeatCount="indefinite"/></ellipse>
+</g>
+<!-- chair seat with coil -->
+<rect x="196" y="392" width="248" height="46" rx="23" fill="url(#sfd-seat)"/>
+<g fill="none" stroke="#93a5b3" stroke-width="2"><ellipse cx="320" cy="415" rx="62" ry="10"/><ellipse cx="320" cy="415" rx="40" ry="6.5"/><ellipse cx="320" cy="415" rx="18" ry="3"/></g>
+<g font-size="21" font-weight="600" fill="#1a1a2e" text-anchor="middle">
+  <text x="112" y="318">Pelvic floor</text><text x="112" y="344">muscles</text>
+  <text x="528" y="364">Magnetic</text><text x="528" y="390">pulses</text>
+  <text x="320" y="478">Chair with magnetic coil</text>
+</g>
+<path d="M170 330 C 196 330, 212 324, 224 314" stroke="#d9b2bf" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+<text x="320" y="508" text-anchor="middle" font-size="17" fill="#6b6e78">Muscles contract with each pulse, then relax</text>
+</svg><figcaption>Simplified, not to scale. Sensations and results vary from person to person.</figcaption></figure></sc-if>
   </div>
 </section>
 </sc-if>
@@ -6523,7 +6863,7 @@ section.sec-join { padding-top:0 !important; }
   <div class="sp-wrap">
     <div class="sp-feat sp-reveal">
       <div class="sp-feat-media">
-        <sc-if value="{{ sp.feature.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.feature.img }}" alt="{{ sp.feature.alt }}" loading="lazy" decoding="async"></sc-if>
+        <sc-if value="{{ sp.feature.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.feature.img }}" alt="{{ sp.feature.alt }}" loading="lazy" decoding="async"></sc-if><sc-if value="{{ sp.feature.overlay }}" hint-placeholder-val="{{ false }}"><div class="sp-feat-over"><span class="sp-feat-brand">{{ sp.feature.brand }}</span><span class="sp-feat-word">{{ sp.feature.word }}</span><span class="sp-feat-sub">{{ sp.feature.typeLine }}</span></div></sc-if>
         <sc-if value="{{ sp.feature.noImg }}" hint-placeholder-val="{{ true }}">
           <div class="sp-feat-type">
             <sc-if value="{{ sp.feature.hasRings }}" hint-placeholder-val="{{ true }}"><svg class="sp-feat-rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#fe6894"><circle cx="200" cy="200" r="60" stroke-opacity=".55"></circle><circle cx="200" cy="200" r="104" stroke-opacity=".38"></circle><circle cx="200" cy="200" r="148" stroke-opacity=".24"></circle><circle cx="200" cy="200" r="192" stroke-opacity=".12"></circle></g></svg></sc-if>
@@ -6700,7 +7040,7 @@ section.sec-join { padding-top:0 !important; }
   <div class="sp-wrap">
     <div class="sp-feat sp-reveal">
       <div class="sp-feat-media">
-        <sc-if value="{{ sp.feature.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.feature.img }}" alt="{{ sp.feature.alt }}" loading="lazy" decoding="async"></sc-if>
+        <sc-if value="{{ sp.feature.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.feature.img }}" alt="{{ sp.feature.alt }}" loading="lazy" decoding="async"></sc-if><sc-if value="{{ sp.feature.overlay }}" hint-placeholder-val="{{ false }}"><div class="sp-feat-over"><span class="sp-feat-brand">{{ sp.feature.brand }}</span><span class="sp-feat-word">{{ sp.feature.word }}</span><span class="sp-feat-sub">{{ sp.feature.typeLine }}</span></div></sc-if>
         <sc-if value="{{ sp.feature.noImg }}" hint-placeholder-val="{{ true }}">
           <div class="sp-feat-type">
             <sc-if value="{{ sp.feature.hasRings }}" hint-placeholder-val="{{ true }}"><svg class="sp-feat-rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#fe6894"><circle cx="200" cy="200" r="60" stroke-opacity=".55"></circle><circle cx="200" cy="200" r="104" stroke-opacity=".38"></circle><circle cx="200" cy="200" r="148" stroke-opacity=".24"></circle><circle cx="200" cy="200" r="192" stroke-opacity=".12"></circle></g></svg></sc-if>
@@ -6755,13 +7095,17 @@ section.sec-join { padding-top:0 !important; }
     <div class="sp-reveal">
       <h2 id="sp-ben-h" class="sp-h2">{{ sp.benTitle }}</h2>
     </div>
-    <div class="sp-ben-grid" data-cols="{{ sp.benCols }}" id="spBenTrack" onScroll="{{ spBenScroll }}">
+    <div class="sp-ben-grid" data-cols="{{ sp.benCols }}" data-swipe="{{ sp.benSwipe }}" id="spBenTrack" onScroll="{{ spBenScroll }}">
       <sc-for list="{{ sp.benefits }}" as="b" hint-placeholder-count="3">
-        <article class="sp-ben sp-reveal">
-          <sc-if value="{{ b.noIc }}" hint-placeholder-val="{{ true }}"><span class="sp-num {{ b.icoCls }}">{{ b.n }}</span></sc-if>
-          <sc-if value="{{ b.hasIc }}" hint-placeholder-val="{{ false }}"><span class="sp-ben-ic"><sc-if value="{{ b.ic_shield }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></sc-if><sc-if value="{{ b.ic_pulse }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></sc-if><sc-if value="{{ b.ic_spark }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 3v4M21 5h-4"></path></svg></sc-if><sc-if value="{{ b.ic_leaf }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"></path><path d="M5 19l7-7"></path></svg></sc-if><sc-if value="{{ b.ic_moon }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></sc-if><sc-if value="{{ b.ic_wave }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path></svg></sc-if><sc-if value="{{ b.ic_target }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.9"></circle></svg></sc-if><sc-if value="{{ b.ic_heart }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></sc-if><sc-if value="{{ b.ic_drop }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11z"></path></svg></sc-if><sc-if value="{{ b.ic_sun }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><sc-if value="{{ b.ic_bowl }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9.5 7.5c0-1.4 1-1.8 1-3.2M13.5 7.5c0-1.4 1-1.8 1-3.2"></path></svg></sc-if><sc-if value="{{ b.ic_flower }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><circle cx="8" cy="12" r="3"></circle><circle cx="16" cy="12" r="3"></circle><circle cx="12" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{ b.ic_loop }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"></path><path d="M20 4v4h-4"></path></svg></sc-if><sc-if value="{{ b.ic_hand }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6 6 0 0 1 5 18l-1.8-3.4a1.5 1.5 0 0 1 2.6-1.5L8 15"></path></svg></sc-if><sc-if value="{{ b.ic_mute }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 9.5l4 5M21 9.5l-4 5"></path></svg></sc-if><sc-if value="{{ b.ic_scale }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M9 9.5a4 4 0 0 1 6 0l-2 2.5h-2z"></path></svg></sc-if><sc-if value="{{ b.ic_wind }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3"></path><path d="M3 12h15a3 3 0 1 1-3 3"></path><path d="M3 16h7"></path></svg></sc-if></span></sc-if>
-          <h3 class="sp-h3">{{ b.title }}</h3>
-          <p>{{ b.desc }}</p>
+        <article class="sp-ben sp-ben-v2 sp-reveal">
+          <div class="sp-ben-media">
+            <sc-if value="{{ b.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ b.img }}" alt="{{ b.alt }}" loading="lazy" decoding="async"></sc-if>
+            <sc-if value="{{ b.noImg }}" hint-placeholder-val="{{ true }}"><div class="sp-ben-ph" aria-hidden="true"><sc-if value="{{ b.noIc }}" hint-placeholder-val="{{ true }}"><span class="sp-num {{ b.icoCls }}">{{ b.n }}</span></sc-if><sc-if value="{{ b.hasIc }}" hint-placeholder-val="{{ false }}"><span class="sp-ben-ic"><sc-if value="{{ b.ic_shield }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></sc-if><sc-if value="{{ b.ic_pulse }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></sc-if><sc-if value="{{ b.ic_spark }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M19 3v4M21 5h-4"></path></svg></sc-if><sc-if value="{{ b.ic_leaf }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"></path><path d="M5 19l7-7"></path></svg></sc-if><sc-if value="{{ b.ic_moon }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></sc-if><sc-if value="{{ b.ic_wave }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"></path></svg></sc-if><sc-if value="{{ b.ic_target }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.9"></circle></svg></sc-if><sc-if value="{{ b.ic_heart }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></sc-if><sc-if value="{{ b.ic_drop }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11z"></path></svg></sc-if><sc-if value="{{ b.ic_sun }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><sc-if value="{{ b.ic_bowl }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"></path><path d="M9.5 7.5c0-1.4 1-1.8 1-3.2M13.5 7.5c0-1.4 1-1.8 1-3.2"></path></svg></sc-if><sc-if value="{{ b.ic_flower }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><circle cx="8" cy="12" r="3"></circle><circle cx="16" cy="12" r="3"></circle><circle cx="12" cy="16" r="3"></circle></svg></sc-if><sc-if value="{{ b.ic_loop }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"></path><path d="M20 4v4h-4"></path></svg></sc-if><sc-if value="{{ b.ic_hand }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6 6 0 0 1 5 18l-1.8-3.4a1.5 1.5 0 0 1 2.6-1.5L8 15"></path></svg></sc-if><sc-if value="{{ b.ic_mute }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 9.5l4 5M21 9.5l-4 5"></path></svg></sc-if><sc-if value="{{ b.ic_scale }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M9 9.5a4 4 0 0 1 6 0l-2 2.5h-2z"></path></svg></sc-if><sc-if value="{{ b.ic_wind }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3"></path><path d="M3 12h15a3 3 0 1 1-3 3"></path><path d="M3 16h7"></path></svg></sc-if></span></sc-if></div></sc-if>
+          </div>
+          <div class="sp-ben-body">
+            <h3 class="sp-h3">{{ b.title }}</h3>
+            <p>{{ b.desc }}</p>
+          </div>
         </article>
       </sc-for>
     </div>
@@ -6867,7 +7211,7 @@ section.sec-join { padding-top:0 !important; }
   <div class="sp-wrap">
     <div class="sp-feat sp-reveal">
       <div class="sp-feat-media">
-        <sc-if value="{{ sp.feature.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.feature.img }}" alt="{{ sp.feature.alt }}" loading="lazy" decoding="async"></sc-if>
+        <sc-if value="{{ sp.feature.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.feature.img }}" alt="{{ sp.feature.alt }}" loading="lazy" decoding="async"></sc-if><sc-if value="{{ sp.feature.overlay }}" hint-placeholder-val="{{ false }}"><div class="sp-feat-over"><span class="sp-feat-brand">{{ sp.feature.brand }}</span><span class="sp-feat-word">{{ sp.feature.word }}</span><span class="sp-feat-sub">{{ sp.feature.typeLine }}</span></div></sc-if>
         <sc-if value="{{ sp.feature.noImg }}" hint-placeholder-val="{{ true }}">
           <div class="sp-feat-type">
             <sc-if value="{{ sp.feature.hasRings }}" hint-placeholder-val="{{ true }}"><svg class="sp-feat-rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#fe6894"><circle cx="200" cy="200" r="60" stroke-opacity=".55"></circle><circle cx="200" cy="200" r="104" stroke-opacity=".38"></circle><circle cx="200" cy="200" r="148" stroke-opacity=".24"></circle><circle cx="200" cy="200" r="192" stroke-opacity=".12"></circle></g></svg></sc-if>
@@ -6959,6 +7303,7 @@ section.sec-join { padding-top:0 !important; }
     <ol class="sp-steps" id="spStepsTrack" onScroll="{{ spStepsScroll }}">
       <sc-for list="{{ sp.steps }}" as="st" hint-placeholder-count="4">
         <li class="sp-step sp-reveal">
+          <span class="sp-step-ic sp-ico-{{ st.icon }}" aria-hidden="true"></span>
           <span class="sp-step-n">{{ st.n }}<span class="sp-step-label">{{ st.label }}</span></span>
           <h3 class="sp-h3">{{ st.title }}</h3>
           <p>{{ st.desc }}</p>
@@ -7041,6 +7386,27 @@ section.sec-join { padding-top:0 !important; }
 </sc-if>
 </sc-if>
 
+<sc-if value="{{ spSlot.first }}">
+<!-- ═════ BEFORE YOUR FIRST SESSION: image + ticked box (like HBOT) ═════ -->
+<sc-if value="{{ sp.hasFirst }}" hint-placeholder-val="{{ false }}">
+<section class="sp-sec sp-warm" aria-labelledby="sp-first-h">
+  <div class="sp-wrap sp-first">
+    <div class="sp-first-main sp-reveal">
+      <h2 id="sp-first-h" class="sp-h2">{{ sp.first.h }} <span class="sp-accent">{{ sp.first.accent }}</span></h2>
+      <div class="sp-first-img"><img src="{{ sp.first.img }}" alt="A practitioner and a client talking in armchairs in the Avantir lounge before a first session" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="sp-first-card sp-reveal">
+      <sc-for list="{{ sp.first.paras }}" as="para" hint-placeholder-count="1"><p class="sp-p">{{ para }}</p></sc-for>
+      <sc-if value="{{ sp.first.hasList }}" hint-placeholder-val="{{ true }}"><ul class="sp-list sp-list-check">
+        <sc-for list="{{ sp.first.list }}" as="c" hint-placeholder-count="4"><li>{{ c }}</li></sc-for>
+      </ul></sc-if>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+</sc-if>
+
 <sc-if value="{{ spSlot.integrated }}">
 <!-- ═════ INTEGRATED CARE (optional, replaces who/precautions) ═════ -->
 <sc-if value="{{ sp.hasIntegrated }}" hint-placeholder-val="{{ false }}">
@@ -7065,19 +7431,19 @@ section.sec-join { padding-top:0 !important; }
 <sc-if value="{{ sp.showWho }}" hint-placeholder-val="{{ true }}">
 <section class="sp-sec sp-warm" aria-labelledby="sp-who-h">
   <div class="sp-wrap sp-who">
-    <div class="sp-who-col sp-reveal">
+    <sc-if value="{{ sp.showWhoCol }}" hint-placeholder-val="{{ true }}"><div class="sp-who-col sp-reveal">
       <h2 id="sp-who-h" class="sp-h2 sp-h2-sm">{{ sp.whoH }}</h2>
       <ul class="sp-list sp-list-check">
         <sc-for list="{{ sp.who }}" as="w" hint-placeholder-count="3"><li>{{ w }}</li></sc-for>
       </ul>
-    </div>
-    <div class="sp-who-col sp-care sp-reveal">
+    </div></sc-if>
+    <sc-if value="{{ sp.showCareCol }}" hint-placeholder-val="{{ true }}"><div class="sp-who-col sp-care sp-reveal">
       <h2 class="sp-h2 sp-h2-sm">{{ sp.careH }}</h2>
       <p class="sp-p sp-care-lead">{{ sp.careLead }}</p>
       <ul class="sp-list sp-list-dot">
         <sc-for list="{{ sp.care }}" as="c" hint-placeholder-count="4"><li>{{ c }}</li></sc-for>
       </ul>
-    </div>
+    </div></sc-if>
   </div>
 </section>
 </sc-if>
@@ -7522,6 +7888,7 @@ section.sec-join { padding-top:0 !important; }
       </div>
       <button type="button" class="hb-row-arrow hb-row-next" id="hbBenNext" aria-label="More cards" onClick="{{ hbBenNext }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
     </div>
+    <div class="bx-dots" id="hbBenDots" aria-hidden="true"><sc-for list="{{ hbBenefits }}" as="b" hint-placeholder-count="6"><span class="bx-dot"></span></sc-for></div>
     <p class="hb-fine hb-reveal">Evidence varies by indication and treatment protocol. These are areas of research and wellness interest, not guaranteed benefits of Avantir’s 1.5 ATA sessions.</p>
     <nav class="hb-reading hb-reveal" aria-labelledby="hb-reading-h">
       <p id="hb-reading-h" class="hb-reading-h">Further reading</p>
@@ -7591,6 +7958,32 @@ section.sec-join { padding-top:0 !important; }
         <div><dt>Other conditions</dt><dd>Claustrophobia, a history of seizures, a high fever or a latex allergy</dd></div>
       </dl>
     </div>
+  </div>
+</section>
+
+<!-- ═════ 7b · RESEARCH ═════ -->
+<section class="hb-sec" aria-labelledby="hb-res-h">
+  <div class="hb-wrap hb-res-grid">
+    <div class="hb-reveal">
+      <h2 id="hb-res-h" class="hb-h2">What the research <span class="hb-accent">says so far.</span></h2>
+      <p class="hb-p">Most hyperbaric research uses medical chambers at higher pressure, often 2 ATA or more, for specific medical conditions. Our soft-shell chamber runs at 1.5 ATA as a wellness session, so those findings don’t transfer directly. These two papers look at milder pressure.</p>
+    </div>
+    <ol class="hb-refs" id="hbRefTrack" onScroll="{{ hbRefScroll }}">
+      <li class="hb-ref hb-reveal">
+        <div class="hb-ref-meta"><span>Journal of Physiological Sciences</span><span>2019</span><span class="hb-tag">Review, mostly animal studies</span></div>
+        <h3>Mild hyperbaric oxygen: mechanisms and effects</h3>
+        <p class="hb-cite">Ishihara A.</p>
+        <p>A review of research on mild hyperbaric oxygen, at about 1.25 to 1.3 ATA with 35 to 40% oxygen. It describes studies in rats and mice linking it with better use of oxygen in muscle and with changes in metabolic health. Most of the work is in animals, at lower pressure than our chamber, so it can’t tell us what a session does for people.</p>
+        <a class="hb-src" href="https://doi.org/10.1007/s12576-019-00678-5" target="_blank" rel="noopener">View study<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      </li>
+      <li class="hb-ref hb-reveal">
+        <div class="hb-ref-meta"><span>Journal of Sports Medicine and Physical Fitness</span><span>2022</span><span class="hb-tag">Small crossover trial, recovery</span></div>
+        <h3>Mild hyperbaric oxygen for the early improvement of mood disturbance induced by high-intensity exercise</h3>
+        <p class="hb-cite">Takemura A. et al.</p>
+        <p>Ten healthy men cycled hard for an hour, then rested for an hour either in a mild hyperbaric chamber (1.3 ATA, 31% oxygen) or in normal conditions. After resting in the chamber, their questionnaire scores for fatigue and tension were lower and their heart rate settled sooner. Only ten men, one session, and a lower pressure than our 1.5 ATA chamber.</p>
+        <a class="hb-src" href="https://doi.org/10.23736/S0022-4707.21.11971-1" target="_blank" rel="noopener">View study<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -7866,7 +8259,7 @@ class Component extends DCLogic {
       goSpNaturopathy: this._spGo('naturopathy'),
       ezBenPrev: () => this._ezBenGo(-1),
       ezBenNext: () => this._ezBenGo(1),
-      ezBenScroll: () => { this._ezBenArrows(); this._rowActive('ezBenTrack'); },
+      ezBenScroll: () => { this._ezBenArrows(); this._rowActive('ezBenTrack'); this._dotsSync('ezBenTrack', 'ezBenDots'); },
       ezRefPrev: () => this._ezRowGo('ezRefTrack', -1),
       ezRefNext: () => this._ezRowGo('ezRefTrack', 1),
       ezRefScroll: () => { this._ezRowArrows('ezRefTrack', 'ezRefPrev', 'ezRefNext'); this._rowActive('ezRefTrack'); },
@@ -7881,11 +8274,13 @@ class Component extends DCLogic {
       spAudScroll: () => { this._rowActive('spAudTrack'); this._dotsSync('spAudTrack', 'spAudDots'); },
       nvBenPrev: () => this._ezRowGo('nvBenTrack', -1),
       nvBenNext: () => this._ezRowGo('nvBenTrack', 1),
-      nvBenScroll: () => { this._ezRowArrows('nvBenTrack', 'nvBenPrev', 'nvBenNext'); this._rowActive('nvBenTrack'); },
+      nvBenScroll: () => { this._ezRowArrows('nvBenTrack', 'nvBenPrev', 'nvBenNext'); this._rowActive('nvBenTrack'); this._dotsSync('nvBenTrack', 'nvBenDots'); },
       hbBenPrev: () => this._ezRowGo('hbBenTrack', -1),
       hbBenNext: () => this._ezRowGo('hbBenTrack', 1),
-      hbBenScroll: () => { this._ezRowArrows('hbBenTrack', 'hbBenPrev', 'hbBenNext'); this._rowActive('hbBenTrack'); },
+      hbBenScroll: () => { this._ezRowArrows('hbBenTrack', 'hbBenPrev', 'hbBenNext'); this._rowActive('hbBenTrack'); this._dotsSync('hbBenTrack', 'hbBenDots'); },
       hbWhoScroll: () => { this._rowActive('hbWhoTrack'); this._dotsSync('hbWhoTrack', 'hbWhoDots'); },
+      nvRefScroll: () => this._rowActive('nvRefTrack'),
+      hbRefScroll: () => this._rowActive('hbRefTrack'),
       goHomeHash: (e) => {
         let h = '';
         try { h = (e.currentTarget.getAttribute('href') || '').replace('#', ''); } catch (err) {}
@@ -8033,6 +8428,17 @@ class Component extends DCLogic {
     };
     requestAnimationFrame(frame);
   }
+  // Icon for a "how a session works" step, picked from the step title
+  _stepIcon(title, i) {
+    const t = String(title || '').toLowerCase();
+    if (/plan|next|follow|progress|after|continue|back to|your day|resume/.test(t)) return 'st-arrow';
+    if (/choose|approach|decide|option/.test(t)) return 'st-options';
+    if (/comfortable|lie |position|settle|relax|unwind/.test(t)) return 'st-bed';
+    if (/share|talk|discuss|story|chat|conversation|goal|consult|arrive|book/.test(t)) return 'st-chat';
+    if (/review|suitab|assess|check|form|history|picture|test/.test(t)) return 'st-clip';
+    if (/session|experience|treat|begin|start|listen|breathe|pressur|stimulat|pulse|magnet|audio/.test(t)) return 'st-play';
+    return ['st-chat', 'st-clip', 'st-play', 'st-arrow', 'st-bed'][i % 5];
+  }
   _dotsSync(t, d) {
     const el = document.getElementById(t), dots = document.getElementById(d);
     if (!el || !dots) return;
@@ -8058,7 +8464,7 @@ class Component extends DCLogic {
     if (!el) return;
     const r = el.getBoundingClientRect(), c = r.left + r.width / 2;
     let best = 0, bd = Infinity;
-    [...el.children].forEach((li, k) => { const q = li.getBoundingClientRect(); const d = Math.abs(q.left + q.width / 2 - c); if (d < bd) { bd = d; best = k; } });
+    if (el.scrollLeft > 4) [...el.children].forEach((li, k) => { const q = li.getBoundingClientRect(); const d = Math.abs(q.left + q.width / 2 - c); if (d < bd) { bd = d; best = k; } });
     [...el.children].forEach((li, k) => li.classList.toggle('is-active', k === best));
   }
   _ezRowArrows(t, p, n) {
@@ -8812,7 +9218,7 @@ class Component extends DCLogic {
         related: ["novothor", "hydrogen", "neurvi"],
       },
       starformer: {
-        order: ["about", "intro", "duoEarly", "featureEarly", "fit", "steps", "safety", "research", "cross"],
+        order: ["about", "intro", "why", "duoEarly", "featureEarly", "fit", "steps", "safety", "research", "cross"],
         title: "StarFormer® Muscle & Pelvic Floor Strengthening", shortName: "StarFormer", category: "Recovery & Performance",
         live: "https://www.avantirwellness.com/starformer-singapore-muscle-pelvic-floor-strengthening/",
         seoTitle: "StarFormer® Singapore | Muscle & Pelvic Floor Strengthening | Avantir Wellness",
@@ -8830,6 +9236,17 @@ class Component extends DCLogic {
           ],
           chips: ["Fully clothed", "No needles", "No downtime", "For men and women"],
         },
+        why: {
+          secClass: "sp-why-sf",
+          h: "How magnetic stimulation", accent: "works.",
+          paras: [
+            "StarFormer® sends focused magnetic pulses into the treatment area. Magnetic stimulation causes muscles to contract by inducing small electrical currents in nerves and muscle.",
+            "With IntimaWave™ you sit on the StarFormer chair, fully clothed, while the pulses prompt your pelvic floor muscles to contract and relax.",
+          ],
+          items: [],
+          anim: "sf", img: "", kind: "art",
+          alt: "Simplified illustration: magnetic pulses rise from the StarFormer chair to the pelvic floor muscles, which contract with each pulse and then relax.",
+        },
         introTitle: "Muscle strengthening, powered by magnetic stimulation.", introClass: "sp-intro-dark",
         intro: [
         ],
@@ -8839,6 +9256,7 @@ class Component extends DCLogic {
           { title: "Chosen around you", desc: "The approach is selected according to your goals and suitability." },
         ],
         duo: {
+          secClass: "sp-sec-flush sp-duo-sf",
           h: "Two approaches,", accent: "one technology.",
           cards: [
             { name: "TightWave™", h: "Targeted muscle strengthening.", desc: "TightWave uses magnetic stimulation to activate selected muscle groups, including the abdomen, core and back, as part of a targeted strengthening and reconditioning routine.", points: ["Core and abdominal muscles", "Back, glutes and other selected muscle groups", "Non-invasive", "Lying down, fully clothed"], img: A("images/opt/svc-starformer-tightwave.jpg"), pos: "50% 50%", alt: "A close view of the TightWave applicator strapped over a client's abdomen as she lies fully clothed on a treatment bed", cta: "Enquire about TightWave →" },
@@ -8854,6 +9272,8 @@ class Component extends DCLogic {
           cta: "Enquire about IntimaWave →", href: "#book-discovery",
           note: "Sensations and results vary from person to person, and suitability is checked first.",
           brand: "StarFormer®", word: "IntimaWave™", typeLine: "The StarFormer chair",
+          overlay: true,
+          img: A("images/opt/sf-intimawave-chair.jpg"), alt: "A man relaxing on the StarFormer chair, fully clothed, with the StarFormer unit beside him",
         },
         noBenefits: true, benTitle: "Strength that supports everyday life.", benCols: "2",
         benefits: [
@@ -8939,7 +9359,7 @@ class Component extends DCLogic {
         closeLead: "Explore personalised muscle and pelvic floor wellness support with Avantir.",
       },
       postpartum: {
-        order: ["why", "pillars", "timeline", "testing", "beyond", "who", "steps", "featureLate"],
+        order: ["why", "pillars", "timeline", "testing", "benefits", "who", "steps", "research", "featureLate"],
         title: "Postpartum Recovery Therapy", shortName: "postpartum recovery", category: "Women’s Wellness",
         live: "https://www.avantirwellness.com/postpartum-recovery-therapy-at-avantir-wellness/",
         seoTitle: "Postpartum Recovery Therapy Singapore | Pelvic Floor & Core Support | Avantir Wellness",
@@ -8949,7 +9369,16 @@ class Component extends DCLogic {
         facts: ["Pelvic floor", "Core strength", "Posture & movement"],
         ctaBook: "Book a postpartum assessment", explore: true, exploreLabel: "Explore our approach", exploreHref: "#sp-pillars",
         img: A("images/opt/svc-postpartum-hero-v2.jpg"), pos: "78% 45%", alt: "A mother holding her newborn close to her chest by a bright window, the baby gazing up at her",
-        noIntro: true, noBenefits: true,
+        noIntro: true,
+        benTitle: "Benefits", benCols: "3", benSwipe: true,
+        benefits: [
+          { ic: "shield", title: "Pelvic floor support", desc: "Working towards better bladder control when you cough, laugh or run.", img: A("images/opt/ben-pp-pelvic.jpg"), alt: "A laughing mother lifting her baby above her face, their noses touching" },
+          { ic: "pulse", title: "A stronger core", desc: "Rebuilding tummy muscle strength for lifting, carrying and everyday movement.", img: A("images/opt/ben-pp-core.jpg"), alt: "A mother doing a side plank on an exercise mat, smiling down at her baby lying on the rug beside her" },
+          { ic: "target", title: "Better posture", desc: "Easing the strain that feeding, carrying and lifting can put on your back.", img: A("images/opt/ben-pp-posture.jpg"), alt: "A mother sitting upright on a bed, bottle-feeding her baby on a cream nursing pillow" },
+          { ic: "spark", title: "Confidence in movement", desc: "Feeling more comfortable navigating everyday activities.", img: A("images/opt/ben-pp-movement.jpg"), alt: "A mother squatting on an exercise mat, holding her baby upright as he stands on his feet" },
+          { ic: "heart", title: "Space for your wellbeing", desc: "Recognising that mothers deserve support and personal time too.", img: A("images/opt/svc-postpartum-v3.jpg"), alt: "A mother seen from behind, relaxing on a sofa at home with a mug of tea, a book and a knitted blanket" },
+          { ic: "flower", title: "Sustainable self-care", desc: "Finding manageable recovery habits within the realities of parenting.", img: A("images/opt/ben-pp-selfcare.jpg"), alt: "A mother holding a cup of milky tea in bed while her baby naps in a bassinet beside her" },
+        ],
         why: {
           h: "Pregnancy changed", accent: "more than your shape.",
           paras: [
@@ -8957,7 +9386,7 @@ class Component extends DCLogic {
             "Book in if you leak when you cough or run, can feel a gap in your tummy, or have back or pelvic pain that hasn’t settled.",
           ],
           items: [],
-          img: A("images/opt/pp-core.svg"), kind: "art", alt: "Illustration of the core as a team: the diaphragm on top, deep abdominal muscles at the front, back muscles behind and the pelvic floor at the base, with the abdominal muscles and pelvic floor highlighted as often stretched or weakened by pregnancy and birth",
+          anim: "core", img: A("images/opt/pp-core.svg"), kind: "art", alt: "Illustration of the core as a team: the diaphragm on top, deep abdominal muscles at the front, back muscles behind and the pelvic floor at the base, with the abdominal muscles and pelvic floor highlighted as often stretched or weakened by pregnancy and birth",
         },
         pillars: {
           h: "Three areas of support.", accent: "One personal journey.",
@@ -9008,7 +9437,7 @@ class Component extends DCLogic {
           note: "Not every mother needs StarFormer®. It does not cure incontinence, repair birth injuries or replace pelvic health physiotherapy.",
           brand: "StarFormer®", word: "IntimaWave™", typeLine: "Seated pelvic floor stimulation",
         },
-        beyond: {
+        _beyondOld: {
           h: "Benefits", accent: "", tone: "warm", flip: "yes",
           paras: [],
           items: [
@@ -9029,12 +9458,37 @@ class Component extends DCLogic {
           { title: "Take the next step", desc: "Consider a suitable approach and whether follow-up support would be helpful." },
         ],
         stepsNote: "These steps may take place over more than one visit.",
-        benTitle: "", benefits: [],
         whoH: "Every postpartum journey is different.",
         who: ["Pelvic floor or bladder-control concerns", "Core strength and abdominal separation", "Back, hip or pelvic comfort", "Posture and movement confidence", "Returning to everyday physical activities", "Longer-term postpartum wellbeing, whether your baby arrived recently or years ago"],
         careH: "When to see your doctor first",
         careLead: "Wellness sessions can’t resolve every symptom. Please speak to your doctor or gynaecologist if you notice:",
         care: ["Persistent urinary or bowel leakage", "Pelvic heaviness, pressure or a bulge", "Significant or worsening pain", "Heavy bleeding, fever or signs of infection, including around a caesarean wound", "Persistent low mood or anxiety"],
+        research: {
+          h: "The Research Behind",
+          accent: "Postpartum Recovery",
+          paras: [
+            "Most postpartum research looks at pelvic floor and tummy-muscle exercise after birth. The results are mixed, and they come from exercise programmes rather than from our programme itself. Here are two reviews worth reading.",
+          ],
+          refs: [
+            {
+              meta: "Cochrane review · Cochrane Database of Systematic Reviews, 2020",
+              title: "Pelvic floor muscle training for preventing and treating urinary and faecal incontinence in antenatal and postnatal women",
+              desc: "Woodley and colleagues pooled 46 trials with 10,832 women. Structured pelvic floor training started early in pregnancy, by women without leaks, may lower the chance of leaks late in pregnancy and in the months after birth.",
+              limits: "Many trials were small and at risk of bias. For women who already had leaks after birth, the effect of training was uncertain.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/32378735/",
+              more: "View on PubMed",
+            },
+            {
+              meta: "Systematic review · Physiotherapy, 2023",
+              title: "Conservative interventions may have little effect on reducing diastasis of the rectus abdominis in postnatal women: a systematic review and meta-analysis",
+              desc: "Benjamin and colleagues reviewed 16 trials with 698 women after birth. Tummy-muscle exercise narrowed the gap between the tummy muscles slightly compared with usual care, and the authors note it may have other physical and emotional benefits.",
+              limits: "The change was small, and only 3 of the 16 trials had a low risk of bias.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/36934466/",
+              more: "View on PubMed",
+            },
+          ],
+          note: "",
+        },
         faqs: [
           { q: "What is postpartum recovery therapy?", a: "It is a structured, personalised approach to supporting your body after pregnancy and childbirth, sometimes called postnatal recovery. Rather than focusing on slimming, it looks at the pelvic floor, core and pelvic stability, and works alongside the care of your doctor or gynaecologist. Avantir’s sessions are wellness-focused and are not medical treatment." },
           { q: "Why is pelvic floor recovery important?", a: "The pelvic floor muscles help support the bladder, uterus and bowel. Pregnancy and birth can stretch or weaken them, and some mothers notice leakage when coughing, laughing or jumping, or a feeling of heaviness. In a 2025 Singapore General Hospital study, 34% of women had urine leakage three months after birth. For other mothers the muscles become overly tense, which can cause discomfort. Persistent symptoms should be checked by your doctor or a pelvic health physiotherapist." },
@@ -9054,6 +9508,7 @@ class Component extends DCLogic {
         related: ["starformer", "naturopathy", "coaching"],
       },
       naturopathy: {
+        order: ["intro", "pract", "benefits", "optionsBottom", "testing", "audience", "steps", "plan", "first", "research"],
         svbAccent: "Naturopathy Consultation",
         svbH: "Book a",
         title: "Naturopathy",
@@ -9101,14 +9556,14 @@ class Component extends DCLogic {
             "Writes wellness content for the MindFi app and contributes to publications",
           ],
         },
-        benTitle: "Benefits of Naturopathy",
+        benTitle: "Benefits of Naturopathy", benSwipe: true,
         benefits: [
-          { title: "Settled digestion", desc: "Find the foods and eating habits that help your digestion feel comfortable.", ic: "bowl" },
-          { title: "Better sleep and energy", desc: "Build routines around sleep, stress and everyday energy.", ic: "moon" },
-          { title: "Support through life stages", desc: "Nutrition and lifestyle support through perimenopause and menopause.", ic: "flower" },
-          { title: "Skin and everyday health", desc: "Look at the food and routines that affect your skin and how you feel day to day.", ic: "drop" },
-          { title: "Metabolic health", desc: "Practical eating and activity habits for long-term metabolic health.", ic: "heart" },
-          { title: "Weight goals you can keep", desc: "Realistic food and movement goals that fit your schedule.", ic: "scale" },
+          { title: "Settled digestion", desc: "Find the foods and eating habits that help your digestion feel comfortable.", ic: "bowl", img: A("images/opt/ben-naturo-digestion.jpg"), alt: "A man in a chambray shirt resting a hand on his stomach after a meal, looking relaxed" },
+          { title: "Better sleep and energy", desc: "Build routines around sleep, stress and everyday energy.", ic: "moon", img: A("images/opt/ben-naturo-sleep.jpg"), alt: "A woman in green pyjamas sitting up in bed and stretching her arms towards a bright window in the morning" },
+          { title: "Support through life stages", desc: "Nutrition and lifestyle support through perimenopause and menopause.", ic: "flower", img: A("images/opt/ben-naturo-lifestages.jpg"), alt: "A smiling woman in her fifties holding a glass of warm tea at her kitchen counter, with oats and papaya in front of her" },
+          { title: "Skin and everyday health", desc: "Look at the food and routines that affect your skin and how you feel day to day.", ic: "drop", img: A("images/opt/ben-naturo-skin.jpg"), alt: "A woman in a grey robe patting moisturiser onto her cheek in a bathroom mirror" },
+          { title: "Metabolic health", desc: "Practical eating and activity habits for long-term metabolic health.", ic: "heart", img: A("images/opt/ben-naturo-metabolic.jpg"), alt: "An older man in a grey sweater taking a morning walk along a tree-lined road" },
+          { title: "Weight goals you can keep", desc: "Realistic food and movement goals that fit your schedule.", ic: "scale", img: A("images/opt/ben-naturo-weight.jpg"), alt: "A hand filling in a weekly meal planner surrounded by home-prepared meals in containers" },
         ],
         benNote: "",
         optionsAfter: true,
@@ -9171,6 +9626,44 @@ class Component extends DCLogic {
         },
         who: [],
         care: [],
+        audience: {
+          h: "Who Uses",
+          accent: "Naturopathy",
+          lead: "People come to naturopathy for many different reasons. These are some of the people we often see.",
+          items: [
+            { icon: "leaf", title: "Wanting the whole picture", desc: "Looking at food, sleep, stress and routine together." },
+            { icon: "case", title: "Busy professionals", desc: "Building eating and sleep habits that fit a full schedule." },
+            { icon: "spark", title: "Going through life changes", desc: "Nutrition and lifestyle support around perimenopause and menopause." },
+            { icon: "pulse", title: "Working with their doctor", desc: "Adding practical nutrition and lifestyle guidance to the care they already have." },
+          ],
+          note: "",
+        },
+        research: {
+          h: "The Research Behind",
+          accent: "Naturopathy",
+          paras: [
+            "Naturopathy is hard to study because every plan is personal. Most research looks at people with specific health conditions, so the results don’t transfer directly to a wellness consultation. Here are two papers worth reading.",
+          ],
+          refs: [
+            {
+              meta: "Scoping review · Journal of Alternative and Complementary Medicine, 2019",
+              title: "The State of the Evidence for Whole-System, Multi-Modality Naturopathic Medicine: A Systematic Scoping Review",
+              desc: "Myers and Vigar gathered 33 studies with 9,859 people, where naturopaths combined two or more approaches, such as nutrition and lifestyle advice. Most studies reported positive results in the settings they looked at.",
+              limits: "The studies ranged from case series to randomised trials, and most involved people with long-term health conditions rather than general wellness.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/30785315/",
+              more: "View on PubMed",
+            },
+            {
+              meta: "Randomised trial · CMAJ, 2013",
+              title: "Naturopathic medicine for the prevention of cardiovascular disease: a randomized clinical trial",
+              desc: "Seely and colleagues followed 246 Canadian postal workers with a raised heart risk for a year. Those who added naturopathic care (lifestyle counselling, nutrition and supplements) to their usual doctor’s care had lower estimated heart risk scores, and fewer met the criteria for metabolic syndrome.",
+              limits: "One year, one group of workers at higher risk, and it measured risk scores rather than actual heart events.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/23630244/",
+              more: "View on PubMed",
+            },
+          ],
+          note: "",
+        },
         faqs: [
           {
             q: "What is naturopathy?",
@@ -9216,7 +9709,7 @@ class Component extends DCLogic {
         tidy: true,
       },
       hydrogen: {
-        order: ["why", "featureEarly", "benefits", "audience", "steps", "who", "research"],
+        order: ["why", "featureEarly", "benefits", "audience", "steps", "who", "first", "research"],
         svbAccent: "Hydrogen Therapy",
         svbH: "Enquire About",
         title: "Hydrogen Therapy",
@@ -9311,10 +9804,10 @@ class Component extends DCLogic {
         benTitle: "Benefits of Hydrogen Therapy",
         benCols: "2",
         benefits: [
-          { title: "Antioxidant support", desc: "Hydrogen is studied as a gentle antioxidant that may help your body manage oxidative stress.", ic: "shield" },
-          { title: "Recovery support", desc: "Active people use it as a calm, restful part of their recovery days.", ic: "pulse" },
-          { title: "Healthy ageing", desc: "A simple addition to a long-term routine for your skin and everyday wellbeing.", ic: "spark" },
-          { title: "Gentle and well tolerated", desc: "Studies so far report few side effects. You simply sit back and breathe.", ic: "leaf" },
+          { title: "Antioxidant support", desc: "Hydrogen is studied as a gentle antioxidant that may help your body manage oxidative stress.", ic: "shield", img: A("images/opt/ben-h2-antioxidant.jpg"), alt: "A smiling woman in her kitchen checking her phone while breathing through a nasal cannula connected to a small white machine" },
+          { title: "Recovery support", desc: "Active people use it as a calm, restful part of their recovery days.", ic: "pulse", img: A("images/opt/ben-h2-recovery.jpg"), alt: "A man in workout clothes sitting against a concrete wall after training, eyes closed, catching his breath" },
+          { title: "Healthy ageing", desc: "A simple addition to a long-term routine for your skin and everyday wellbeing.", ic: "spark", img: A("images/opt/ben-h2-ageing.jpg"), alt: "An older woman in a pink t-shirt practising tai chi on a wooden deck in a leafy park" },
+          { title: "Gentle and well tolerated", desc: "Studies so far report few side effects. You simply sit back and breathe.", ic: "leaf", img: A("images/opt/ben-h2-gentle.jpg"), alt: "An older woman reclining in a grey armchair with her eyes closed, breathing through a nasal cannula connected to a small white machine" },
         ],
         benNote: "",
         stepsH: "How a Session",
@@ -9446,7 +9939,7 @@ class Component extends DCLogic {
         tidy: true,
       },
       neurvi: {
-        order: ["featureFirst", "intro", "testing", "benefits", "who", "steps", "gallery", "research"],
+        order: ["featureFirst", "testing", "intro", "benefits", "audience", "who", "steps", "gallery", "first", "research"],
         svbAccent: "NeurVi",
         svbH: "Enquire About",
         title: "NeurVi Brain Audio Therapy",
@@ -9494,10 +9987,10 @@ class Component extends DCLogic {
         },
         benTitle: "Benefits of NeurVi Brain Audio",
         benefits: [
-          { title: "Better rest", desc: "A sound-based addition to your evening wind-down.", ic: "moon" },
-          { title: "A calmer mind", desc: "A quiet break from constant messages and noise.", ic: "wave" },
-          { title: "Clearer focus", desc: "Time out to settle your attention before you get back to work.", ic: "target" },
-          { title: "A break from screens", desc: "Close your eyes and listen, away from your phone and laptop.", ic: "mute" },
+          { title: "Better rest", desc: "A sound-based addition to your evening wind-down.", ic: "moon", img: A("images/opt/ben-nv-rest.jpg"), alt: "A man lying on his bed with his eyes closed, wearing over-ear headphones" },
+          { title: "A calmer mind", desc: "A quiet break from constant messages and noise.", ic: "wave", img: A("images/opt/ben-nv-calm.jpg"), alt: "A man leaning back on a sofa with his hands behind his head, eyes closed, wearing headphones" },
+          { title: "Clearer focus", desc: "Time out to settle your attention before you get back to work.", ic: "target", img: A("images/opt/ben-nv-focus.jpg"), alt: "A woman wearing headphones smiling at her laptop in a cafe" },
+          { title: "A break from screens", desc: "Close your eyes and listen, away from your phone and laptop.", ic: "mute", img: A("images/opt/ben-nv-screens.jpg"), alt: "A pair of NeurVi headphones set down on a laptop beside a phone" },
         ],
         testing: {
           h: "How NeurVi",
@@ -9673,7 +10166,7 @@ class Component extends DCLogic {
         tidy: true,
       },
       coaching: {
-        order: ["duoEarly", "beyond", "plan", "benefits", "who", "steps"],
+        order: ["duoEarly", "beyond", "plan", "benefits", "audience", "who", "steps", "first", "research"],
         relTitle: "Related Services",
         title: "Health & Wellness Coaching",
         shortName: "health coaching",
@@ -9724,10 +10217,10 @@ class Component extends DCLogic {
         benTitle: "Benefits of Health Coaching",
         benCols: "2",
         benefits: [
-          { title: "Better sleep habits", desc: "Practical changes to help you sleep well.", ic: "moon" },
-          { title: "Movement that lasts", desc: "Find activity that fits your week, and keep it going.", ic: "pulse" },
-          { title: "Handling stress", desc: "Notice what stresses you and build routines that help you cope.", ic: "wave" },
-          { title: "Habits that stick", desc: "Changes that suit your priorities and your daily schedule.", ic: "loop" },
+          { title: "Better sleep habits", desc: "Practical changes to help you sleep well.", ic: "moon", img: A("images/opt/ben-coach-sleep.jpg"), alt: "A woman asleep in white bedding wearing a navy silk sleep mask" },
+          { title: "Movement that lasts", desc: "Find activity that fits your week, and keep it going.", ic: "pulse", img: A("images/opt/ben-coach-movement.jpg"), alt: "A man in a dark jacket taking an evening walk down a quiet lane at sunset" },
+          { title: "Handling stress", desc: "Notice what stresses you and build routines that help you cope.", ic: "wave", img: A("images/opt/ben-coach-stress.jpg"), alt: "A woman in a cream sweater writing in a notebook beside a cup of coffee" },
+          { title: "Habits that stick", desc: "Changes that suit your priorities and your daily schedule.", ic: "loop", img: A("images/opt/ben-coach-habits.jpg"), alt: "A woman in glasses painting a large colourful canvas in her studio" },
         ],
         benNote: "",
         beyond: {
@@ -9777,6 +10270,32 @@ class Component extends DCLogic {
         careH: "Before Your First Session",
         careLead: "Your first step is the 20-minute Discovery Session. Come with a rough idea of what you’d like to change, and your coach will take it from there.",
         care: [],
+        research: {
+          h: "The Research Behind",
+          accent: "Health Coaching",
+          paras: [
+            "Research on health and wellness coaching is growing. Results vary between studies, and most measure habits such as activity rather than long-term health. Here are two reviews worth reading.",
+          ],
+          refs: [
+            {
+              meta: "Rapid systematic review · American Journal of Lifestyle Medicine, 2023",
+              title: "Health and Wellness Coaching and Sustained Gains: A Rapid Systematic Review",
+              desc: "Ahmann and colleagues looked at 28 coaching studies that checked in with people some time after coaching ended. In 25 of them, at least one result held steady or kept improving at the later follow-up.",
+              limits: "A rapid review uses quicker methods than a full systematic review, and the studies measured many different kinds of outcomes.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/38559782/",
+              more: "View on PubMed",
+            },
+            {
+              meta: "Systematic review and meta-analysis · American Journal of Health Promotion, 2023",
+              title: "Effects of Health Coaching on Cardiometabolic Health in Middle-Aged Adults: A Systematic Review and Meta-analysis",
+              desc: "Kwok and colleagues pooled eight studies of middle-aged adults. Health coaching led to a small increase in physical activity, while results for diet, sleep and other health measures were mixed or unclear.",
+              limits: "Only eight studies, most at substantial risk of bias, and almost all participants were women.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/36322092/",
+              more: "View on PubMed",
+            },
+          ],
+          note: "",
+        },
         faqs: [
           {
             q: "What is health and wellness coaching?",
@@ -9809,7 +10328,7 @@ class Component extends DCLogic {
         tidy: true,
       },
       deephead: {
-        order: ["intro", "fit", "benefits", "featureLate", "steps", "plan", "who"],
+        order: ["intro", "fit", "benefits", "audience", "featureLate", "steps", "plan", "who", "first", "research"],
         svbAccent: "Session",
         svbH: "Book Your",
         relTitle: "Related Services",
@@ -9842,10 +10361,10 @@ class Component extends DCLogic {
         benTitle: "Benefits of Deep Head Stimulating Therapy",
         benCols: "2",
         benefits: [
-          { title: "Feel lighter", desc: "A calming massage for when everyday stress leaves you tense.", ic: "sun" },
-          { title: "Scalp care", desc: "Gentle massage across your scalp, with soothing essential oils.", ic: "drop" },
-          { title: "A clearer head", desc: "Step away from screens and noise, and come back clearer.", ic: "target" },
-          { title: "Better wind-down", desc: "A relaxing session that fits into a healthy sleep routine.", ic: "moon" },
+          { title: "Feel lighter", desc: "A calming massage for when everyday stress leaves you tense.", ic: "sun", img: A("images/opt/ben-dh-lighter.jpg"), alt: "A woman lying on a treatment bed with her eyes closed as a therapist's fingers massage her scalp" },
+          { title: "Scalp care", desc: "Gentle massage across your scalp, with soothing essential oils.", ic: "drop", img: A("images/opt/ben-dh-scalp.jpg"), alt: "A wooden comb, a wooden scalp massager and three small bottles of golden oil on a white waffle towel in warm sunlight" },
+          { title: "A clearer head", desc: "Step away from screens and noise, and come back clearer.", ic: "target", img: A("images/opt/ben-dh-clearer.jpg"), alt: "An older man in a park stretching his arms wide with his eyes closed, smiling as he takes a deep breath" },
+          { title: "Better wind-down", desc: "A relaxing session that fits into a healthy sleep routine.", ic: "moon", img: A("images/opt/ben-dh-winddown.jpg"), alt: "A drowsy woman in striped pyjamas smiling softly in bed as she reaches to switch off her bedside lamp" },
         ],
         benNote: "",
         fit: {
@@ -9915,6 +10434,44 @@ class Component extends DCLogic {
           "A recent head or neck injury",
           "Pregnancy",
         ],
+        audience: {
+          h: "Who Uses",
+          accent: "Deep Head Stimulating Therapy",
+          lead: "Deep Head Stimulating Therapy suits anyone who wants an hour to switch off. These are some of the people who often book it.",
+          items: [
+            { icon: "case", title: "Busy professionals", desc: "A quiet hour away from screens, calls and meetings." },
+            { icon: "spark", title: "Busy minds", desc: "Making time to switch off when the day won’t slow down." },
+            { icon: "leaf", title: "Scalp-care fans", desc: "Enjoying a gentle scalp massage with dōTERRA essential oils." },
+            { icon: "pulse", title: "Winding down", desc: "Adding a calming massage to their evening or weekend routine." },
+          ],
+          note: "",
+        },
+        research: {
+          h: "The Research Behind",
+          accent: "Scalp Massage",
+          paras: [
+            "There is little research on head massage as a whole session, and none on Deep Head Stimulating Therapy itself. These two small studies looked at regular scalp massage.",
+          ],
+          refs: [
+            {
+              meta: "Small trial · Journal of Physical Therapy Science, 2016",
+              title: "The effect of a scalp massage on stress hormone, blood pressure, and heart rate of healthy female",
+              desc: "Kim and colleagues gave 34 female office workers a 15- or 25-minute scalp massage twice a week for 10 weeks, alongside a group with no massage. The massage groups showed favourable changes in stress hormones and blood pressure.",
+              limits: "A small study of healthy women, measuring body markers rather than how people felt.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/27821918/",
+              more: "View on PubMed",
+            },
+            {
+              meta: "Small study · Eplasty, 2016",
+              title: "Standardized Scalp Massage Results in Increased Hair Thickness by Inducing Stretching Forces to Dermal Papilla Cells in the Subcutaneous Tissue",
+              desc: "Koyama and colleagues had nine healthy men use a scalp massage device for 4 minutes a day for 24 weeks. Their hair was slightly thicker at the end, and lab tests showed hair-root cells responding to being stretched.",
+              limits: "Only nine men, no comparison group, and a daily massage device rather than a hands-on session.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/26904154/",
+              more: "View on PubMed",
+            },
+          ],
+          note: "",
+        },
         faqs: [
           {
             q: "What is Deep Head Stimulating Therapy?",
@@ -9946,6 +10503,7 @@ class Component extends DCLogic {
         tidy: true,
       },
       bojin: {
+        order: ["why", "benefits", "audience", "featureLate", "first", "who", "research"],
         svbAccent: "Session",
         svbH: "Book Your",
         relTitle: "Related Services",
@@ -9983,12 +10541,12 @@ class Component extends DCLogic {
           pos: "45% 50%",
           alt: "Close-up of a therapist gliding a smooth Bojin tool along a client’s cheek while her other hand rests at the jaw",
         },
-        benTitle: "Benefits of Bojin Sinus Therapy",
+        benTitle: "Benefits of Bojin Sinus Therapy", benSwipe: true,
         benefits: [
-          { title: "Release facial tension", desc: "Gentle strokes ease tightness across your forehead and cheeks.", ic: "hand" },
-          { title: "Comfort around the sinuses", desc: "Gentle kneading around your nose, eyes and cheeks, where pressure tends to build.", ic: "wind" },
-          { title: "A fresher-feeling face", desc: "Your face is left feeling fresh and relaxed.", ic: "drop" },
-          { title: "Time to unwind", desc: "An hour of calm, hands-on care in a quiet room.", ic: "leaf" },
+          { title: "Release facial tension", desc: "Gentle strokes ease tightness across your forehead and cheeks.", ic: "hand", img: A("images/opt/ben-bojin-tension.jpg"), alt: "A therapist gliding a smooth green stone tool along a relaxed woman's cheek as she lies with her eyes closed" },
+          { title: "Comfort around the sinuses", desc: "Gentle kneading around your nose, eyes and cheeks, where pressure tends to build.", ic: "wind", img: A("images/opt/ben-bojin-sinus-v2.jpg"), alt: "A therapist's hands resting over a woman's eyes, fingertips pressing gently beside her nose" },
+          { title: "A fresher-feeling face", desc: "Your face is left feeling fresh and relaxed.", ic: "drop", img: A("images/opt/ben-bojin-fresh.jpg"), alt: "A smiling woman with her eyes closed, resting one hand softly against her cheek" },
+          { title: "Time to unwind", desc: "An hour of calm, hands-on care in a quiet room.", ic: "leaf", img: A("images/opt/ben-bojin-unwind.jpg"), alt: "A woman resting face down on a treatment bed under a white towel in a quiet, bright room" },
         ],
         benNote: "",
         featureEarly: false,
@@ -10028,6 +10586,44 @@ class Component extends DCLogic {
           "Recent facial procedures or injuries",
           "Pregnancy",
         ],
+        audience: {
+          h: "Who Uses",
+          accent: "Bojin Sinus Therapy",
+          lead: "Bojin Sinus Therapy suits anyone who wants a calm, hands-on hour for their face. These are some of the people who often book it.",
+          items: [
+            { icon: "case", title: "Long screen days", desc: "Easing the facial tension that builds up over hours of focus." },
+            { icon: "spark", title: "Facial-care fans", desc: "Adding a relaxing facial massage to their self-care routine." },
+            { icon: "leaf", title: "Comfort around the sinuses", desc: "Enjoying gentle kneading around the nose, eyes and cheeks." },
+            { icon: "pulse", title: "Time to unwind", desc: "Making space for a quiet, unhurried hour." },
+          ],
+          note: "",
+        },
+        research: {
+          h: "The Research Behind",
+          accent: "Facial Massage",
+          paras: [
+            "Bojin itself hasn’t been studied in published research. These two small studies looked at facial massage, by hand and with a roller.",
+          ],
+          refs: [
+            {
+              meta: "Small study · Biomedical Research, 2008",
+              title: "The facial massage reduced anxiety and negative mood status, and increased sympathetic nervous activity",
+              desc: "Hatayama and colleagues gave 32 healthy women a 45-minute facial massage. Afterwards, they scored lower on questionnaires for anxiety and negative mood, and heart-rate measurements suggested they felt refreshed.",
+              limits: "A small, single-session study of healthy women, measured straight after the massage.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/19129675/",
+              more: "View on PubMed",
+            },
+            {
+              meta: "Randomised trial · Complementary Therapies in Medicine, 2018",
+              title: "Short- and long-term effects of using a facial massage roller on facial skin blood flow and vascular reactivity",
+              desc: "Miyaji and colleagues found that 5 minutes with a facial massage roller raised blood flow in the massaged cheek for at least 10 minutes. After 5 weeks of daily use, that cheek’s blood vessels also widened more in response to warmth.",
+              limits: "Small groups of 12 and 14 people, using a roller rather than a Bojin tool, and measuring blood flow rather than how skin looks or feels.",
+              href: "https://pubmed.ncbi.nlm.nih.gov/30477852/",
+              more: "View on PubMed",
+            },
+          ],
+          note: "",
+        },
         faqs: [
           {
             q: "What is Bojin Sinus Therapy?",
@@ -10078,7 +10674,7 @@ class Component extends DCLogic {
       hasOptions: !!(d.options && d.options.length), options: d.options || [], optionsTitle: d.optionsTitle || '',
       benefits: (d.benefits || []).map((b, i) => Object.assign({ n: b.icon ? '' : String(i + 1).padStart(2, '0'), icoCls: b.icon ? 'sp-ico sp-ico-' + b.icon : '' }, b, ["shield", "pulse", "spark", "leaf", "moon", "wave", "target", "heart", "drop", "sun", "bowl", "flower", "loop", "hand", "mute", "scale", "wind"].reduce((o, k) => { o['ic_' + k] = b.ic === k; return o; }, { hasIc: !!b.ic, noIc: !b.ic }))),
       tidy: d.tidy ? '1' : '0',
-      steps: (d.steps || []).map((s, i) => Object.assign({ n: String(i + 1).padStart(2, '0') }, s)),
+      steps: (d.steps || []).map((s, i) => Object.assign({ n: String(i + 1).padStart(2, '0'), icon: this._stepIcon(s.title, i) }, s)),
       related: d.related.map((k) => { if (k && typeof k === 'object') return { name: k.title, cat: k.cat || 'Blog', href: k.href, go: undefined, hasImg: false, photo: 'no', img: '', alt: '', imgStyle: {}, hasDesc: !!k.desc, desc: k.desc || '' }; const x = (d.relDetail || {})[k] || {}; return { name: names[k].title, cat: names[k].category, href: '#' + k, go: this._spGo(k),
         hasImg: !!x.img, photo: x.img ? 'yes' : 'no', img: x.img || '', alt: x.alt || '', imgStyle: { objectPosition: x.pos || '50% 50%' }, hasDesc: !!x.desc, desc: x.desc || '' }; }),
       ctaBook: d.ctaBook || 'Book a session', hasExplore: !!d.explore, noExplore: !d.explore,
@@ -10089,8 +10685,20 @@ class Component extends DCLogic {
       hasTesting: !!d.testing, testing: d.testing ? Object.assign({}, d.testing, { anc: !!d.testing.anc, noAnc: !d.testing.anc, imgStyle: { objectPosition: d.testing.pos || '50% 50%' }, steps: d.testing.steps.map((t, i) => Object.assign({ n: String(i + 1).padStart(2, '0') }, t)) }) : {},
       stepsH: d.stepsH || 'What to', stepsAccent: d.stepsAccent || 'expect.', hasStepsNote: !!d.stepsNote, stepsNote: d.stepsNote || '',
       hasPlan: !!d.plan, plan: d.plan ? Object.assign({}, d.plan, { items: d.plan.items.map((t, i) => Object.assign({ n: String(i + 1).padStart(2, '0') }, t)) }) : {},
-      hasAudience: !!d.audience, audience: d.audience ? Object.assign({ lead: '', note: '' }, d.audience, { hasLead: !!d.audience.lead, hasNote: !!d.audience.note, items: d.audience.items.map((it) => Object.assign({}, it, { icPulse: it.icon === 'pulse', icCase: it.icon === 'case', icLeaf: it.icon === 'leaf', icSpark: it.icon === 'spark' })) }) : {},
-      hasIntegrated: !!d.integrated, showWho: !d.integrated && !d.noWho, integrated: d.integrated || {},
+      hasAudience: !!(d.audience || this._whoAud(d)), audience: (d.audience || this._whoAud(d)) ? Object.assign({ lead: '', note: '' }, (d.audience || this._whoAud(d)), { hasLead: !!(d.audience || this._whoAud(d)).lead, hasNote: !!(d.audience || this._whoAud(d)).note, items: (d.audience || this._whoAud(d)).items.map((it) => Object.assign({}, it, { icPulse: it.icon === 'pulse', icCase: it.icon === 'case', icLeaf: it.icon === 'leaf', icSpark: it.icon === 'spark' })) }) : {},
+      ...(() => {
+        const isFirst = (h) => /before your first/i.test(h || '');
+        let fs = null, showWhoCol = true, showCareCol = true;
+        if (d.integrated) fs = { paras: d.integrated.paras || [], list: d.integrated.list || [] };
+        else if (isFirst(d.careH)) { fs = { paras: d.careLead ? [d.careLead] : [], list: d.care || [] }; showCareCol = false; }
+        else if (isFirst(d.whoH)) { fs = { paras: [], list: d.who || [] }; showWhoCol = false; }
+        if (this._whoAud(d)) showWhoCol = false;
+        return {
+          hasFirst: !!fs, first: Object.assign({ h: 'Before your', accent: 'first session.', img: window.__A('images/opt/hb-first-chat-v2.jpg'), paras: [], list: [] }, fs || {}, { hasList: !!(fs && fs.list && fs.list.length) }),
+          showWhoCol, showCareCol,
+        };
+      })(),
+      hasIntegrated: false, showWho: !d.integrated && !d.noWho && !(this._whoAud(d) && /before your first/i.test(d.careH || '')), integrated: d.integrated || {},
       bookH: d.bookH || 'Ready to try', bookAccent: d.bookAccent || (d.shortName + '?'),
       bookLead: d.bookLead || 'Send an enquiry and our team will contact you to talk through suitability and find a time that works.',
       relTitle: d.relTitle || 'You might also explore', relN: String((d.related || []).length),
@@ -10099,7 +10707,7 @@ class Component extends DCLogic {
       showIntro: !d.noIntro, showBen: !d.noBenefits,
       whoH: d.whoH || 'Could it suit you?', careH: d.careH || 'Precautions',
       faqH: 'Frequently Asked', faqAccent: 'Questions',
-      hasWhy: !!d.why, why: Object.assign(this._spSplit(d.why), { animH2: !!(d.why && d.why.anim === 'h2'), noAnim: !(d.why && d.why.anim === 'h2') }),
+      hasWhy: !!d.why, why: Object.assign(this._spSplit(d.why), { animH2: !!(d.why && d.why.anim === 'h2'), animCore: !!(d.why && d.why.anim === 'core'), animSf: !!(d.why && d.why.anim === 'sf'), noAnim: !(d.why && d.why.anim) }),
       hasBeyond: !!d.beyond, beyond: this._spSplit(d.beyond),
       hasPillars: !!d.pillars, pillars: d.pillars ? Object.assign({}, d.pillars, { items: d.pillars.items.map((p, i) => Object.assign({ topics: [], kind: 'photo' }, p, {
         n: String(i + 1).padStart(2, '0'), imgStyle: { objectPosition: p.pos || '50% 50%' },
@@ -10110,9 +10718,9 @@ class Component extends DCLogic {
       feature: d.feature ? Object.assign({ points: [], note: '', brand: '', word: '', typeLine: '' }, d.feature, { hasImg: !!d.feature.img, noImg: !d.feature.img, hasRings: d.feature.motif !== 'h2', hasH2: d.feature.motif === 'h2', hasSteps: !!(d.feature.steps && d.feature.steps.length), stepList: (d.feature.steps || []).map((t, i) => Object.assign({ n: String(i + 1).padStart(2, '0') }, t)), href: d.feature.href || (d.feature.key ? '#' + d.feature.key : '#'), go: d.feature.key ? this._spGo(d.feature.key) : undefined }) : {},
       introClass: d.introClass || '', hasAbout: !!d.about, about: Object.assign({ h: '', accent: '', paras: [], chips: [] }, d.about || {}),
       hasDuoEarly: !!d.duo && !d.duoLate, hasDuoLate: !!d.duo && !!d.duoLate, duo: d.duo ? Object.assign({ secClass: 'sp-sec-flush' }, d.duo, { hasLead: !!d.duo.lead, n: String(d.duo.cards.length), cards: d.duo.cards.map((c) => Object.assign({ points: [], cta: 'Enquire about this →', typeLine: '' }, c, { hasImg: !!c.img, noImg: !c.img, imgStyle: { objectPosition: c.pos || '50% 50%' } })) }) : {},
-      benCols: d.benCols || 'auto',
+      benCols: d.benCols || 'auto', benSwipe: d.benSwipe === false ? '0' : '1',
       hasFit: !!d.fit, fit: d.fit ? Object.assign({}, d.fit, { imgStyle: { objectPosition: d.fit.pos || '50% 50%' }, rows: d.fit.rows.map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t })) }) : {},
-      stepsTone: d.stepsTone || 'plain', stepsSwipe: d.stepsSwipe ? '1' : '0',
+      stepsTone: d.stepsTone || 'plain', stepsSwipe: '0',
       hasSafety: !!d.safety, safety: d.safety || {},
       hasResearch: !!d.research, research: d.research ? Object.assign({}, d.research, { refs: d.research.refs.map((r) => Object.assign({ more: 'Open PDF', desc: '', limits: '' }, r, { hasDesc: !!r.desc })) }) : {},
       hasCross: !!d.cross, cross: d.cross ? Object.assign({}, d.cross, { imgStyle: { objectPosition: d.cross.pos || '50% 50%' }, href: '#' + d.cross.key, go: this._spGo(d.cross.key) }) : {},
@@ -10120,13 +10728,23 @@ class Component extends DCLogic {
       hasGallery: !!d.gallery, gallery: d.gallery ? Object.assign({ points: [] }, d.gallery, { hasShop: !!d.gallery.shopHref, mainStyle: { objectPosition: d.gallery.main.pos || '50% 50%' }, thumbStyle: { objectPosition: d.gallery.thumb.pos || '50% 50%' } }) : {},
     });
     sp.steps = sp.steps.map((st) => Object.assign({ label: '' }, st));
+    (sp.benefits || []).forEach((b) => { b.hasImg = !!b.img; b.noImg = !b.img; });
     return { sp, spOrder: this._spOrder(d), spFormUrl: 'https://api.leadconnectorhq.com/widget/form/czzWtBHOC2MrB83ANI1m' };
   }
   // Section order for the shared service template: the page's `order` list first, then every block it leaves out, in the
   // template's own order, so a section can move but never disappear. Pages without a list keep the template order.
+  // "Who uses X" ticked lists become the 2x2 audience cards (like HBOT)
+  _whoAud(d) {
+    if (!d || d.audience || !/^who /i.test(d.whoH || '') || !(d.who || []).length) return null;
+    const w = d.whoH.trim().split(/\s+/);
+    const cut = /^uses$/i.test(w[1] || '') ? 2 : Math.max(1, w.length - 2);
+    const pick = (t, i) => { t = t.toLowerCase(); if (/busy|work|professional|career/.test(t)) return 'case'; if (/rest|calm|evening|sleep|relax|unwind/.test(t)) return 'leaf'; if (/active|movement|healthier|athlet|train|energy/.test(t)) return 'pulse'; if (/focus|structure|accountab|habit|change/.test(t)) return 'spark'; return ['case', 'leaf', 'spark', 'pulse'][i % 4]; };
+    return { h: w.slice(0, cut).join(' '), accent: w.slice(cut).join(' '), items: d.who.map((t, i) => ({ icon: pick(t, i), title: t, desc: '' })) };
+  }
   _spOrder(d) {
-    const all = ["about", "why", "featureFirst", "intro", "pillars", "timeline", "pract", "duoEarly", "featureEarly", "optionsTop", "benefits", "fit", "optionsBottom", "testing", "featureLate", "duoLate", "beyond", "steps", "gallery", "plan", "audience", "integrated", "who", "research", "cross", "safety"];
-    const want = (d.order || []).filter((k, i, a) => all.includes(k) && a.indexOf(k) === i);
+    const all = ["about", "why", "featureFirst", "intro", "pillars", "timeline", "pract", "duoEarly", "featureEarly", "optionsTop", "benefits", "fit", "optionsBottom", "testing", "featureLate", "duoLate", "beyond", "steps", "gallery", "plan", "audience", "first", "integrated", "who", "research", "cross", "safety"];
+    let want = (d.order || []).filter((k, i, a) => all.includes(k) && a.indexOf(k) === i);
+    if (this._whoAud(d) && !want.includes('audience')) { const wi = want.indexOf('who'); if (wi >= 0) want.splice(wi, 0, 'audience'); }
     return want.concat(all.filter((k) => !want.includes(k))).map((k) => ({ [k]: true }));
   }
   _spSplit(x) {
@@ -10286,6 +10904,7 @@ class Component extends DCLogic {
     setTimeout(() => this.wwdApply(), 300);
   }
   componentDidUpdate(pp, ps) {
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => document.querySelectorAll('svg.h2-anim, svg.sci-anim').forEach((v) => { try { v.pauseAnimations(); } catch (e) {} }), 80); } catch (e) {}
     try { requestAnimationFrame(() => this._joinSections()); } catch (e) {}
     try { requestAnimationFrame(() => this._eqBtns()); setTimeout(() => this._eqBtns(), 300); } catch (e) {}
     const p = this.state.page || 'home';
@@ -10297,6 +10916,7 @@ class Component extends DCLogic {
     }
     if (p === 'home') { try { this.homeUpdate(); } catch (e) {} setTimeout(() => this.wwdApply(), 100); }
     if (p === 'svcpage') { try { setTimeout(() => { this._ancStart(); if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg.h2-anim').forEach((v) => { try { v.pauseAnimations(); } catch (e) {} }); }, 60); } catch (e) {} const f = () => { this._rowActive('spStepsTrack'); this._rowActive('spResTrack'); this._rowActive('spBenTrack'); this._dotsSync('spBenTrack', 'spBenDots'); this._rowActive('spTlTrack'); this._dotsSync('spTlTrack', 'spTlDots'); this._rowActive('spOptTrack'); this._dotsSync('spOptTrack', 'spOptDots'); }; requestAnimationFrame(f); setTimeout(f, 300); }
+    { const bx = () => [['ezBenTrack', 'ezBenDots'], ['nvBenTrack', 'nvBenDots'], ['hbBenTrack', 'hbBenDots'], ['spBenTrack', 'spBenDots']].forEach(([t, d]) => { try { this._rowActive(t); this._dotsSync(t, d); } catch (e) {} }); requestAnimationFrame(bx); setTimeout(bx, 300); }
     if (p === 'novothor') { requestAnimationFrame(() => { this._nvStArrows(); this._rowActive('nvPtsTrack'); }); setTimeout(() => { this._nvStArrows(); this._rowActive('nvPtsTrack'); }, 300); }
   }
   componentWillUnmount() { try { window.removeEventListener('resize', this._eqResize); } catch (e) {} try { document.removeEventListener('click', this._svcLinkClick, true); } catch (e) {} try { document.removeEventListener('pointerdown', this._menuOutside, true); document.removeEventListener('keydown', this._menuEsc); } catch (e) {} try { window.removeEventListener('resize', this._nvStResize); } catch (e) {} try { document.removeEventListener('click', this._bookClick, true); } catch (e) {} try { this.homeUnmount(); } catch (e) {} document.removeEventListener('scroll', this._wwd, true); window.removeEventListener('resize', this._wwd); }
