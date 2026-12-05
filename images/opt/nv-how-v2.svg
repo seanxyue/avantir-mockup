@@ -32,7 +32,7 @@
     <path d="M212 230 H 230"/><path d="M224 224 l6 6 -6 6"/>
     <path d="M408 230 H 426"/><path d="M420 224 l6 6 -6 6"/>
   </g>
-  <text x="320" y="392" text-anchor="middle" font-size="13" fill="#5f6470">Audio developed with reference to Brain Dynamics Theory</text>
-  <text x="320" y="412" text-anchor="middle" font-size="13" fill="#5f6470">and EEG research in laboratory settings.</text>
-  <text x="320" y="470" text-anchor="middle" font-size="12.5" fill="#8a8f99">Responses vary. Specific brainwave states are not guaranteed.</text>
+  <text x="320" y="392" text-anchor="middle" font-size="13" fill="#5f6470">NeurVi only plays sound through its headphones.</text>
+  <text x="320" y="412" text-anchor="middle" font-size="13" fill="#5f6470">It doesn’t read or record your brain.</text>
+  <text x="320" y="470" text-anchor="middle" font-size="12.5" fill="#8a8f99">Everyone responds a little differently.</text>
 </svg>
