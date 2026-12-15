@@ -4673,6 +4673,417 @@ svg.sci-anim { display:block; width:100%; height:auto; }
   #pg-article h3.ar-card-title:not(#_t1):not(#_t2) { font-size:17px !important; text-align:left; margin:0 !important; display:block !important; }
   #pg-article .ar-all { display:flex !important; width:fit-content; margin:28px auto 0 !important; }
 }
+
+/* ===== red light panels page (13 Dec 2026): a #pg-panels copy of the shared info-page and booking rules, so no existing selector list changes, then the page's own pn-* rules ===== */
+#pg-panels { overflow-x: clip; max-width: 100vw; }
+/* ===== privacy page: a copy of the blog page rules (header, menu, phone bar, footer) ===== */
+#pg-panels { scroll-behavior: smooth; }
+#pg-panels { margin: 0; font-family: 'Inter', sans-serif; color: #1a1a2e; background: #fff; -webkit-font-smoothing: antialiased; }
+#pg-panels a { color: #d5004f; text-decoration: none; }
+#pg-panels a:hover { color: #b8003f; }
+#pg-panels #avnav.navscrolled { border-bottom: 1px solid #e8dfdf; box-shadow: 0 2px 12px rgba(26,26,46,0.04); }
+#pg-panels .bloggrid { display:grid; grid-template-columns:repeat(3,1fr); gap:44px 32px; margin-top:44px; }
+@media (max-width:900px) {
+#pg-panels .bloggrid { grid-template-columns:1fr 1fr; gap:36px 24px; }
+}
+@media (max-width:600px) {
+#pg-panels .bloggrid { grid-template-columns:1fr; }
+}
+#pg-panels .blogcard { display:flex; flex-direction:column; color:inherit; background:transparent; }
+#pg-panels .blogcard .pic { position:relative; aspect-ratio:1 / 0.72; background:#f1efec; border-radius:16px; overflow:hidden; box-shadow:0 4px 16px rgba(26,26,46,0.06); transition:transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s; }
+#pg-panels .blogcard:hover .pic { transform:translateY(-4px); box-shadow:0 16px 34px rgba(26,26,46,0.11); }
+#pg-panels .blogcard .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+#pg-panels .blogcard .body { padding:18px 2px 0; display:flex; flex-direction:column; flex:1; }
+#pg-panels .filterbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:44px; }
+#pg-panels .filterbar input { font-family:'Nunito',sans-serif; font-size:14px; color:#1a1a2e; background:#fff; border:1px solid #e6e6e6; border-radius:8px; box-shadow:0 1px 2px rgba(26,26,46,0.04); }
+#pg-panels .catdd { position:relative; }
+#pg-panels .catbtn { display:inline-flex; align-items:center; justify-content:space-between; gap:14px; min-width:190px; font-family:'Nunito',sans-serif; font-size:14px; font-weight:600; color:#1a1a2e; background:#fff; border:1px solid #e6e6e6; border-radius:8px; box-shadow:0 1px 2px rgba(26,26,46,0.04); padding:11px 14px 11px 16px; cursor:pointer; transition:border-color .15s cubic-bezier(.2,.7,.2,1), box-shadow .15s; }
+#pg-panels .catbtn:hover { border-color:#d0c9c9; }
+#pg-panels .catbtn[aria-expanded="true"] { border-color:#d5004f; box-shadow:0 0 0 3px rgba(213,0,79,0.12); }
+#pg-panels .catbtn .chev { color:#3a3d47; transition:transform .18s cubic-bezier(.2,.7,.2,1); flex-shrink:0; }
+#pg-panels .catbtn[aria-expanded="true"] .chev { transform:rotate(180deg); color:#d5004f; }
+#pg-panels .catmenu { position:absolute; top:calc(100% + 8px); left:0; z-index:20; min-width:100%; margin:0; padding:6px; list-style:none; background:#fff; border:1px solid #ece5e5; border-radius:12px; box-shadow:0 12px 34px rgba(26,26,46,0.14); animation:catpop .14s cubic-bezier(.2,.7,.2,1); }
+}
+#pg-panels .catopt { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 12px; border-radius:8px; font-family:'Nunito',sans-serif; font-size:14px; color:#1a1a2e; cursor:pointer; white-space:nowrap; transition:background .12s, color .12s; }
+#pg-panels .catopt:hover { background:#fceeee; color:#d5004f; }
+#pg-panels .catopt[data-active="true"] { background:#fceeee; color:#d5004f; font-weight:700; }
+#pg-panels .catopt .chk { color:#d5004f; flex-shrink:0; }
+#pg-panels .filterbar .searchwrap { position:relative; }
+#pg-panels .filterbar .searchwrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); pointer-events:none; }
+#pg-panels .filterbar input { padding:11px 16px 11px 38px; width:240px; }
+#pg-panels .filterbar input:focus { outline:none; border-color:#d5004f; }
+#pg-panels .blog-feature { display:grid; grid-template-columns:1.15fr 1fr; gap:0; margin-top:48px; border:1px solid #f1e7e7; border-radius:24px; overflow:hidden; box-shadow:0 8px 24px rgba(26,26,46,0.07); }
+#pg-panels .blog-feature .pic { position:relative; min-height:400px; background:#1a1a2e; }
+#pg-panels .blog-feature .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+#pg-panels .blog-feature .body { padding:56px 52px; display:flex; flex-direction:column; justify-content:center; }
+@media (max-width:820px) {
+#pg-panels .blog-feature { grid-template-columns:1fr; }
+#pg-panels .blog-feature .pic { min-height:260px; }
+#pg-panels .blog-feature .body { padding:40px 28px; }
+}
+#pg-panels .mobbar { display: none; }
+@media (max-width: 767px) {
+#pg-panels .mobbar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #fff; border-top: 1px solid #e8dfdf; padding: 10px; gap: 8px; box-shadow: 0 -4px 16px rgba(26,26,46,0.06); }
+#pg-panels .mobbar > a { flex: 1; padding: 13px 8px !important; font-size: 13px !important; }
+#pg-panels #pproot { padding-bottom: 76px; }
+#pg-panels .m-navbar { height:58px !important; padding-left:18px !important; padding-right:18px !important; }
+#pg-panels .nav-links, #pg-panels .nav-actions { display:none !important; }
+}
+#pg-panels /* --- mobile / tablet nav menu --- */
+    .navmenu { display:none; position:relative; flex-shrink:0; }
+#pg-panels .navmenu > summary { list-style:none; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #e6e6e6; border-radius:8px; background:#fff; color:#1a1a2e; cursor:pointer; }
+#pg-panels .navmenu > summary::-webkit-details-marker { display:none; }
+#pg-panels .navmenu[open] > summary { border-color:#d5004f; color:#d5004f; }
+#pg-panels .navmenu-panel { position:absolute; right:0; top:calc(100% + 10px); width:min(80vw,300px); background:#fff; border:1px solid #ece5e5; border-radius:14px; box-shadow:0 18px 40px rgba(26,26,46,0.16); padding:10px; display:flex; flex-direction:column; gap:2px; z-index:60; }
+#pg-panels .navmenu-panel a { display:block; font-family:'Poppins',sans-serif; font-weight:500; font-size:15px; color:#1a1a2e; padding:13px 14px; border-radius:9px; }
+#pg-panels .navmenu-panel a:hover { background:#fceeee; color:#d5004f; }
+#pg-panels .navmenu-panel .nm-cta, #pg-panels .navmenu-panel .nm-wa { text-align:center; letter-spacing:0.01em; font-weight:600; font-size:13px; color:#fff; margin-top:6px; }
+#pg-panels .navmenu-panel .nm-cta { background:#d5004f; }
+#pg-panels .navmenu-panel .nm-wa { background:#25D366; }
+#pg-panels .navmenu-panel .nm-cta:hover, #pg-panels .navmenu-panel .nm-wa:hover { color:#fff; opacity:0.88; }
+@media (max-width:1024px) {
+#pg-panels .nav-links, #pg-panels .nav-actions { display:none !important; }
+#pg-panels .navmenu { display:block; }
+#pg-panels .foot-grid { grid-template-columns:1fr 1fr !important; gap:40px !important; }
+#pg-panels [style*="font-size: 52px"] { font-size:40px !important; }
+#pg-panels [style*="padding: 104px 24px"] { padding:80px 24px !important; }
+}
+@media (hover:none) {
+#pg-panels .blogcard:hover .pic { transform:none; }
+}
+@media (max-width:767px) {
+#pg-panels [style*="font-size: 52px"] { font-size:32px !important; }
+#pg-panels [style*="padding: 104px 24px"] { padding:60px 20px !important; }
+#pg-panels [style*="padding: 80px 24px 72px"] { padding:52px 20px 44px !important; }
+#pg-panels [style*="padding: 48px 24px 96px"] { padding:32px 20px 72px !important; }
+#pg-panels [style*="padding: 72px 24px 200px"] { padding:56px 20px 150px !important; }
+#pg-panels .foot-grid { grid-template-columns:1fr !important; }
+#pg-panels .filterbar { flex-direction:column; align-items:stretch; gap:12px; }
+#pg-panels .filterbar input { width:100%; }
+#pg-panels .catbtn { width:100%; }
+}
+/* ===== ServiceBookingForm (shared on every service page) ===== */
+#pg-panels .svb { background:#f8f3f1; padding:96px 0; scroll-margin-top:88px; }
+#pg-panels .svb-wrap { max-width:1200px; margin:0 auto; padding:0 24px; box-sizing:border-box; }
+#pg-panels .svb-grid { display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:56px; align-items:start; }
+#pg-panels .svb-h { margin:0; font-family:'Poppins',sans-serif; font-weight:600; font-size:clamp(28px,3.2vw,42px); letter-spacing:-0.025em; line-height:1.14; color:#1a1a2e; text-wrap:balance; }
+#pg-panels .svb-h span { color:#d5004f; }
+#pg-panels .svb-h:focus { outline:none; }
+#pg-panels .svb-h:focus-visible { outline:2px solid rgba(213,0,79,0.4); outline-offset:6px; border-radius:6px; }
+#pg-panels .svb-lead { margin:18px 0 0; font-family:'Nunito',sans-serif; font-size:16.5px; line-height:1.7; color:#3a3d47; max-width:460px; }
+#pg-panels .svb-service { display:flex; flex-direction:column; gap:4px; margin:26px 0 0; padding:14px 18px; background:#fff; border:1px solid #ece1dc; border-left:3px solid #d5004f; border-radius:12px; max-width:460px; }
+#pg-panels .svb-service span { font-family:'Nunito',sans-serif; font-size:13px; color:#3a3d47; }
+#pg-panels .svb-service b { font-family:'Poppins',sans-serif; font-weight:600; font-size:15.5px; line-height:1.35; color:#1a1a2e; }
+#pg-panels .svb-info { margin:28px 0 0; padding-top:22px; border-top:1px solid #e6dcd8; max-width:460px; font-family:'Nunito',sans-serif; font-size:14.5px; line-height:1.6; color:#3a3d47; }
+#pg-panels .svb-info p { margin:0 0 10px; }
+#pg-panels .svb-info b { font-family:'Poppins',sans-serif; font-weight:600; color:#1a1a2e; }
+#pg-panels .svb-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:16px !important; }
+#pg-panels .svb-links a { display:inline-flex; align-items:center; gap:8px; font-family:'Poppins',sans-serif; font-weight:600; font-size:14px; color:#1a1a2e; border-bottom:1px solid #d9d2cc; padding-bottom:2px; }
+#pg-panels .svb-links a:hover { color:#d5004f; border-color:#d5004f; }
+#pg-panels .svb-links .svb-wa svg { color:#25D366; }
+#pg-panels .svb-card { background:#fff; border:1px solid #ece1dc; border-radius:20px; padding:34px 34px 30px; box-shadow:0 10px 30px rgba(26,26,46,0.05); }
+#pg-panels .svb-disc { margin:28px auto 0; max-width:820px; text-align:center; font-size:12.5px; line-height:1.6; color:#3a3d47; }
+@media (max-width:900px) {
+#pg-panels .svb-grid { grid-template-columns:1fr; gap:28px; }
+#pg-panels .svb-lead, #pg-panels .svb-service, #pg-panels .svb-info { max-width:none; }
+}
+@media (max-width:767px) {
+#pg-panels .svb { padding:56px 0; scroll-margin-top:76px; }
+#pg-panels .svb-wrap { padding:0 16px; }
+#pg-panels .svb-card { padding:22px 16px 20px; border-radius:16px; }
+#pg-panels .svb-lead { font-size:16px; margin-top:12px; }
+#pg-panels .svb-service { margin-top:18px; }
+}
+}
+
+/* eczema: booking section goes straight to the form (intro, service tag and address hidden; heading kept for screen readers) */
+#pg-panels .svb-grid { grid-template-columns:minmax(0,1fr) !important; gap:0 !important; max-width:820px; margin:0 auto; }
+#pg-panels .svb-copy { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; border:0 !important; }
+even space above and below on every page */
+#pg-panels section#book-discovery.svb { padding-top:56px !important; padding-bottom:56px !important; }
+#pg-panels #book-discovery .svb-disc { margin-top:20px; }
+@media (max-width:820px) {
+#pg-panels section#book-discovery.svb { padding-top:40px !important; padding-bottom:40px !important; }
+#pg-panels #book-discovery .svb-disc { margin-top:16px; }
+}
+/* ===== Privacy policy page (6 Dec 2026) ===== */
+#pg-panels .pp-top { background:#fbf7f3; border-bottom:1px solid #eee3da; }
+#pg-panels .pp-wrap { max-width:1120px; margin:0 auto; padding:0 24px; box-sizing:border-box; }
+#pg-panels .pp-top .pp-wrap { padding-top:88px; padding-bottom:56px; }
+#pg-panels .pp-h { font-family:'Poppins',sans-serif; font-weight:600; font-size:clamp(36px,5vw,60px); letter-spacing:-0.03em; line-height:1.06; color:#1a1a2e; margin:0; }
+#pg-panels .pp-lead { font-family:'Nunito',sans-serif; font-size:18px; line-height:1.65; color:#3a3d47; margin:22px 0 0; max-width:62ch; text-wrap:pretty; }
+#pg-panels .pp-sec { background:#fff; }
+#pg-panels .pp-grid { display:grid; grid-template-columns:230px minmax(0,1fr); gap:72px; padding-top:64px; padding-bottom:104px; align-items:start; }
+#pg-panels .pp-toc { position:sticky; top:100px; }
+#pg-panels .pp-toc-h { font-family:'Poppins',sans-serif; font-weight:600; font-size:16px; letter-spacing:-0.01em; color:#1a1a2e; margin:0 0 14px; }
+#pg-panels .pp-toc ol { list-style:none; margin:0; padding:0 0 0 16px; border-left:2px solid #f3dde3; display:flex; flex-direction:column; gap:11px; }
+#pg-panels .pp-toc a { font-family:'Nunito',sans-serif; font-size:14.5px; line-height:1.4; color:#3a3d47; text-decoration:none; }
+#pg-panels .pp-toc a:hover { color:#d5004f; }
+#pg-panels .pp-body { max-width:720px; font-family:'Nunito',sans-serif; font-size:16.5px; line-height:1.7; color:#3a3d47; }
+#pg-panels .pp-body h2 { font-family:'Poppins',sans-serif; font-weight:600; font-size:24px; letter-spacing:-0.015em; line-height:1.25; color:#1a1a2e; margin:52px 0 0; scroll-margin-top:100px; }
+#pg-panels .pp-body h2::after { content:''; display:block; width:36px; height:3px; border-radius:2px; background:#d5004f; margin-top:12px; }
+#pg-panels .pp-body > p:first-child { margin-top:0; }
+#pg-panels .pp-body p { margin:16px 0 0; }
+#pg-panels .pp-body ul { margin:16px 0 0; padding-left:22px; }
+#pg-panels .pp-body li { margin:10px 0 0; padding-left:4px; }
+#pg-panels .pp-body li::marker { color:#d5004f; }
+#pg-panels .pp-body a { color:#d5004f; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+#pg-panels .pp-card { margin-top:64px; padding:28px 30px; border-radius:20px; background:#fbf7f3; border:1px solid #efe4dc; }
+#pg-panels .pp-card h2 { margin-top:0; font-size:21px; }
+#pg-panels .pp-card h2::after { display:none; }
+@media (max-width:900px) {
+#pg-panels .pp-grid { grid-template-columns:1fr; gap:0; padding-top:40px; padding-bottom:72px; }
+#pg-panels .pp-toc { display:none; }
+}
+@media (max-width:640px) {
+#pg-panels .pp-top .pp-wrap { padding-top:52px; padding-bottom:34px; }
+#pg-panels .pp-lead { font-size:16px; }
+#pg-panels .pp-body { font-size:15.5px; }
+#pg-panels .pp-body h2 { font-size:21px; margin-top:42px; }
+#pg-panels .pp-card { padding:22px 20px; margin-top:48px; }
+}
+#pg-panels .pp-toc .pp-toc-h:not(#_c1):not(#_c2) { font-size:16px !important; text-align:left !important; margin:0 0 14px !important; }
+#pg-panels .pp-body h2:not(#_c1):not(#_c2) { font-size:24px !important; text-align:left !important; margin-left:0 !important; margin-right:0 !important; }
+#pg-panels .pp-body p:not(#_c1), #pg-panels .pp-body ul:not(#_c1), #pg-panels .pp-lead:not(#_c1) { text-align:left !important; margin-left:0 !important; margin-right:0 !important; }
+#pg-panels .pp-card h2:not(#_c1):not(#_c2) { font-size:21px !important; }
+@media (max-width:640px) {
+#pg-panels .pp-body h2:not(#_c1):not(#_c2) { font-size:21px !important; }
+#pg-panels .pp-card h2:not(#_c1):not(#_c2) { font-size:19px !important; }
+}
+Disclaimer and blog article pages (6 Dec 2026) ===== */
+#pg-panels .pp-single { grid-template-columns:minmax(0,760px); justify-content:center; }
+#pg-panels .ip-wrap { max-width:1200px; margin:0 auto; padding:0 24px; box-sizing:border-box; }
+#pg-panels .ip-hero { background:#fbf7f3; border-bottom:1px solid #eee3da; }
+#pg-panels .ip-hero .ip-wrap { padding-top:80px; padding-bottom:72px; }
+#pg-panels .ip-hero-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:64px; align-items:center; }
+#pg-panels h1.ip-h1:not(#_t1):not(#_t2) { font-family:'Poppins',sans-serif; font-weight:600 !important; font-size:clamp(36px,4.4vw,58px) !important; line-height:1.06 !important; letter-spacing:-0.03em !important; color:#1a1a2e; margin:0; }
+#pg-panels .ip-h1 span { color:#d5004f; }
+#pg-panels .ip-lead { font-family:'Nunito',sans-serif; font-size:18px; line-height:1.65; color:#3a3d47; margin:22px 0 0; max-width:56ch; text-wrap:pretty; }
+#pg-panels .ip-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+#pg-panels .ip-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:'Poppins',sans-serif; font-weight:600; font-size:14px; line-height:1; background:#d5004f; color:#fff; border:1.5px solid #d5004f; border-radius:6px; padding:14px 22px; text-decoration:none; letter-spacing:0.01em; transition:background .18s, color .18s, border-color .18s; }
+#pg-panels .ip-btn:hover { background:#b80044; border-color:#b80044; color:#fff; }
+#pg-panels .ip-btn-ghost { background:transparent; color:#1a1a2e; border-color:#1a1a2e; }
+#pg-panels .ip-btn-ghost:hover { background:#1a1a2e; border-color:#1a1a2e; color:#fff; }
+#pg-panels .ip-hero-pic img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:cover; object-position:50% 30%; border-radius:20px; }
+#pg-panels .ip-sec { background:#fff; padding:96px 0; }
+#pg-panels .ip-cream { background:#fbf7f3; }
+#pg-panels h2.ip-h2:not(#_t1):not(#_t2) { font-family:'Poppins',sans-serif; font-weight:600 !important; font-size:clamp(28px,3vw,40px) !important; line-height:1.12 !important; letter-spacing:-0.02em !important; color:#1a1a2e; margin:0; }
+#pg-panels .ip-copy p, #pg-panels .ip-intro p { font-family:'Nunito',sans-serif; font-size:17px; line-height:1.7; color:#3a3d47; margin:0 0 18px; }
+#pg-panels .ip-copy p:last-child, #pg-panels .ip-intro p:last-child { margin-bottom:0; }
+#pg-panels .ip-copy b, #pg-panels .ip-intro b, #pg-panels .ip-lead b, #pg-panels .ip-values b, #pg-panels .ip-member-p b { color:#1a1a2e; font-weight:700; }
+#pg-panels .ip-media-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
+#pg-panels .ip-media-pic img { display:block; width:100%; aspect-ratio:4 / 3; object-fit:cover; border-radius:20px; }
+#pg-panels .ip-media-copy h2.ip-h2:not(#_t1):not(#_t2) { margin-bottom:22px; }
+#pg-panels .ip-split-grid { display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:72px; align-items:start; }
+#pg-panels .ip-intro { max-width:780px; margin:0 auto 52px; text-align:center; }
+#pg-panels .ip-intro h2.ip-h2:not(#_t1):not(#_t2) { margin-bottom:20px; }
+#pg-panels .ip-book-intro { background:#f8f3f1; padding:96px 0 0; }
+#pg-panels .ip-book-intro .ip-intro { margin-bottom:0; }
+#pg-panels .ip-book-intro + section#book-discovery.svb { padding-top:40px !important; }
+#pg-panels .ip-intro:only-child, #pg-panels .ip-intro:has(+ .ip-svc-links) { margin-bottom:40px; }
+#pg-panels .ip-people { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+#pg-panels .ip-people-2 { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:820px; margin:0 auto; }
+#pg-panels .ip-person { display:flex; flex-direction:column; color:inherit; text-decoration:none; background:#fff; border:1px solid #eee3da; border-radius:20px; overflow:hidden; transition:transform .25s, box-shadow .25s; }
+#pg-panels .ip-cream .ip-person { background:#fff; }
+#pg-panels .ip-person:hover { transform:translateY(-3px); box-shadow:0 14px 34px rgba(26,26,46,.08); }
+#pg-panels .ip-person-pic { display:block; aspect-ratio:4 / 4.2; overflow:hidden; background:#f1ece8; }
+#pg-panels .ip-person-pic img { display:block; width:100%; height:100%; object-fit:cover; }
+#pg-panels .ip-person-body { display:flex; flex-direction:column; gap:6px; padding:22px 24px 24px; }
+#pg-panels h3.ip-person-name:not(#_t1):not(#_t2), #pg-panels h2.ip-card-name:not(#_t1):not(#_t2) { font-family:'Poppins',sans-serif; font-size:21px !important; line-height:1.25 !important; letter-spacing:-0.01em !important; color:#1a1a2e; margin:0; }
+#pg-panels .ip-person-role, #pg-panels .ip-card-role { font-family:'Nunito',sans-serif; font-size:15px; line-height:1.5; color:#3a3d47; margin:0; }
+#pg-panels .ip-more { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-family:'Poppins',sans-serif; font-weight:600; font-size:14px; color:#d5004f; text-decoration:none; }
+#pg-panels .ip-person:hover .ip-more, #pg-panels .ip-more:hover { gap:9px; }
+#pg-panels .ip-values { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+#pg-panels .ip-values li { background:#fff; border:1px solid #eee3da; border-radius:20px; padding:28px 24px; display:flex; flex-direction:column; gap:16px; }
+#pg-panels .ip-values img { width:52px; height:52px; display:block; }
+#pg-panels .ip-values p { font-family:'Nunito',sans-serif; font-size:16.5px; line-height:1.6; color:#3a3d47; margin:0; }
+#pg-panels .ip-logos { background:#1a1a2e; padding:64px 0; }
+#pg-panels .ip-logos-h:not(#_t1):not(#_t2) { font-family:'Poppins',sans-serif; font-weight:600 !important; font-size:22px !important; line-height:1.3 !important; letter-spacing:-0.01em !important; color:#fff; text-align:center; margin:0 0 36px; }
+#pg-panels .ip-logo-row { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:28px 56px; }
+#pg-panels .ip-logo-row img { display:block; height:52px; width:auto; }
+#pg-panels .ip-logo-row img[alt="DP Academy"] { background:#fff; border-radius:50%; padding:2px; }
+#pg-panels .ip-hero-plain .ip-wrap { padding-top:80px; padding-bottom:64px; }
+#pg-panels .ip-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+#pg-panels .ip-card { display:flex; flex-direction:column; }
+#pg-panels .ip-card-pic { display:block; aspect-ratio:4 / 4.4; overflow:hidden; border-radius:20px; background:#f1ece8; }
+#pg-panels .ip-card-pic img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+#pg-panels .ip-card-pic:hover img { transform:scale(1.03); }
+#pg-panels .ip-card-body { padding-top:22px; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+#pg-panels .ip-card-ex { font-family:'Nunito',sans-serif; font-size:16px; line-height:1.65; color:#3a3d47; margin:4px 0 0; }
+#pg-panels .ip-member { background:#fbf7f3; border-bottom:1px solid #eee3da; }
+#pg-panels .ip-member-grid { display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:72px; align-items:start; padding-top:72px; padding-bottom:88px; }
+#pg-panels .ip-member-pic { position:sticky; top:100px; }
+#pg-panels .ip-member-pic img { display:block; width:100%; aspect-ratio:4 / 4.6; object-fit:cover; border-radius:20px; }
+#pg-panels .ip-member-role { font-family:'Poppins',sans-serif; font-weight:500; font-size:16px; line-height:1.5; color:#d5004f; margin:16px 0 26px; }
+#pg-panels .ip-member-p { font-family:'Nunito',sans-serif; font-size:17px; line-height:1.75; color:#3a3d47; margin:0 0 18px; max-width:64ch; }
+#pg-panels .ip-member-p a { color:#d5004f; text-decoration:underline; text-underline-offset:3px; }
+#pg-panels .ip-faq { background:#fff; }
+#pg-panels .ip-faq-grid { display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); grid-template-areas:"head list" "unsure list"; grid-template-rows:auto 1fr; gap:0 72px; padding-top:80px; padding-bottom:96px; }
+#pg-panels .ip-faq-head { grid-area:head; }
+#pg-panels .ip-faq-grid > .ip-faq-list { grid-area:list; }
+#pg-panels .ip-unsure { grid-area:unsure; align-self:start; margin-top:36px; padding:26px 26px 28px; border-radius:20px; background:#fbf7f3; border:1px solid #eee3da; }
+#pg-panels .ip-unsure-h { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; color:#1a1a2e; margin:0 0 8px; }
+#pg-panels .ip-unsure p { font-family:'Nunito',sans-serif; font-size:16px; line-height:1.6; color:#3a3d47; }
+#pg-panels .ip-unsure p:not(.ip-unsure-h) { margin:0; }
+#pg-panels .ip-unsure-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+#pg-panels .ip-svc-links { list-style:none; margin:0 auto; padding:0; max-width:1000px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; }
+#pg-panels .ip-svc-links a { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 2px; border-bottom:1px solid #e6dcd3; font-family:'Poppins',sans-serif; font-weight:500; font-size:16px; color:#1a1a2e; text-decoration:none; transition:color .18s; }
+#pg-panels .ip-svc-links a svg { color:#d5004f; flex-shrink:0; transition:transform .18s; }
+#pg-panels .ip-svc-links a:hover { color:#d5004f; }
+#pg-panels .ip-svc-links a:hover svg { transform:translateX(3px); }
+#pg-panels .ip-acc { border-bottom:1px solid #e6dcd3; }
+#pg-panels .ip-acc:first-child { border-top:1px solid #e6dcd3; }
+#pg-panels .ip-acc summary { list-style:none; cursor:pointer; display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:22px 2px; font-family:'Poppins',sans-serif; font-weight:600; font-size:17px; line-height:1.4; color:#1a1a2e; }
+#pg-panels .ip-acc summary::-webkit-details-marker { display:none; }
+#pg-panels .ip-acc-x { flex-shrink:0; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#fbf0f3; color:#d5004f; transition:transform .25s, background .25s; margin-top:-3px; }
+#pg-panels .ip-acc[open] .ip-acc-x { transform:rotate(45deg); background:#d5004f; color:#fff; }
+#pg-panels .ip-acc-a { padding:0 48px 24px 2px; font-family:'Nunito',sans-serif; font-size:16.5px; line-height:1.7; color:#3a3d47; }
+#pg-panels .ip-acc-a p { margin:0 0 12px; }
+#pg-panels .ip-acc-a p:last-child { margin-bottom:0; }
+#pg-panels .ip-acc-a a { color:#d5004f; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:1024px) {
+#pg-panels .ip-values { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#pg-panels .ip-hero-grid, #pg-panels .ip-media-grid, #pg-panels .ip-split-grid { gap:44px; }
+}
+@media (max-width:767px) {
+#pg-panels .ip-wrap { padding:0 16px; }
+#pg-panels .ip-hero .ip-wrap, #pg-panels .ip-hero-plain .ip-wrap { padding-top:44px; padding-bottom:44px; }
+#pg-panels .ip-hero-grid, #pg-panels .ip-media-grid, #pg-panels .ip-split-grid, #pg-panels .ip-member-grid { grid-template-columns:minmax(0,1fr); gap:28px; }
+#pg-panels .ip-hero-copy, #pg-panels .ip-hero-plain .ip-wrap, #pg-panels .ip-media-copy, #pg-panels .ip-split-grid, #pg-panels .ip-faq-head, #pg-panels .ip-unsure, #pg-panels .ip-values li, #pg-panels .ip-person-body, #pg-panels .ip-card-body { text-align:center; }
+#pg-panels .ip-lead:not(#_c1), #pg-panels .ip-copy p:not(#_c1), #pg-panels .ip-card-ex:not(#_c1) { margin-left:auto !important; margin-right:auto !important; text-align:center !important; }
+#pg-panels .ip-lead { font-size:16.5px; }
+#pg-panels .ip-actions, #pg-panels .ip-unsure-actions { justify-content:center; }
+#pg-panels .ip-hero-pic img { aspect-ratio:16 / 9; }
+#pg-panels .ip-media-pic { order:2; }
+#pg-panels .ip-media-pic img { aspect-ratio:16 / 10; }
+#pg-panels .ip-sec { padding:56px 0; }
+#pg-panels .ip-copy p, #pg-panels .ip-intro p { font-size:16px; }
+#pg-panels .ip-intro { margin-bottom:32px; }
+#pg-panels .ip-book-intro { padding-top:56px; }
+#pg-panels .ip-people, #pg-panels .ip-people-2 { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -16px; padding:4px 16px 12px; scrollbar-width:none; max-width:none; }
+#pg-panels .ip-people::-webkit-scrollbar { display:none; }
+#pg-panels .ip-person { flex:0 0 72%; scroll-snap-align:center; }
+#pg-panels .ip-person-pic { aspect-ratio:4 / 3.4; }
+#pg-panels .ip-person-body { align-items:center; padding:16px 16px 18px; }
+#pg-panels h3.ip-person-name:not(#_t1):not(#_t2), #pg-panels h2.ip-card-name:not(#_t1):not(#_t2) { font-size:19px !important; }
+#pg-panels .ip-values { gap:12px; }
+#pg-panels .ip-values li { padding:20px 14px; gap:10px; align-items:center; }
+#pg-panels .ip-values img { width:44px; height:44px; }
+#pg-panels .ip-values p { font-size:15px; }
+#pg-panels .ip-logos { padding:44px 0; }
+#pg-panels .ip-logo-row { gap:22px 32px; }
+#pg-panels .ip-logo-row img { height:38px; }
+#pg-panels .ip-cards { grid-template-columns:minmax(0,1fr); gap:40px; }
+#pg-panels .ip-card-pic { aspect-ratio:4 / 3.2; }
+#pg-panels .ip-card-body { align-items:center; }
+#pg-panels .ip-member-grid { padding-top:36px; padding-bottom:52px; }
+#pg-panels .ip-member-pic { position:static; max-width:300px; margin:0 auto; }
+#pg-panels .ip-member-pic img { aspect-ratio:1 / 1; }
+#pg-panels .ip-member-copy h1.ip-h1:not(#_t1):not(#_t2) { font-size:34px !important; }
+#pg-panels .ip-member-role { margin:10px 0 22px; font-size:15px; }
+#pg-panels .ip-member-copy .ip-actions { justify-content:flex-start; }
+#pg-panels .ip-member-p { font-size:16px; }
+#pg-panels .ip-faq-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "list" "unsure"; gap:0; padding-top:44px; padding-bottom:56px; }
+#pg-panels .ip-faq-grid > .ip-faq-list { margin-top:28px; }
+#pg-panels .ip-unsure { margin-top:32px; }
+#pg-panels .ip-svc-links { grid-template-columns:minmax(0,1fr); }
+#pg-panels .ip-svc-links a { font-size:15.5px; padding:16px 2px; text-align:left; }
+#pg-panels .ip-acc summary { font-size:16px; padding:18px 2px; text-align:left; }
+#pg-panels .ip-acc-a { padding:0 8px 20px 2px; font-size:15.5px; text-align:left; }
+}
+#pg-panels .pn-sec { background:#fff; padding:88px 0; }
+#pg-panels .pn-sec.pn-cream { background:#fbf7f3; }
+#pg-panels .pn-head { max-width:720px; margin:0 0 40px; }
+#pg-panels .pn-head p { font-family:'Nunito',sans-serif; font-size:18px; line-height:1.65; color:#3a3d47; margin:14px 0 0; }
+#pg-panels .pn-note-line { font-family:'Nunito',sans-serif; font-size:15px; line-height:1.6; color:#3a3d47; margin:18px 0 0; }
+#pg-panels .pn-hero-pic { background:#efe4dc; border-radius:16px; overflow:hidden; aspect-ratio:1 / 1; max-height:560px; }
+#pg-panels .pn-hero-pic img { width:100%; height:100%; object-fit:cover; display:block; }
+#pg-panels .pn-how { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; }
+#pg-panels .pn-how p { font-family:'Nunito',sans-serif; font-size:17px; line-height:1.7; color:#3a3d47; margin:14px 0 0; }
+#pg-panels .pn-how b, #pg-panels .pn-card b, #pg-panels .pn-steps b, #pg-panels .pn-prod b { color:#1a1a2e; }
+#pg-panels .pn-fig { margin:0; background:#fff; border:1px solid #e8dfdf; border-radius:16px; padding:22px; }
+#pg-panels .pn-fig figcaption { font-family:'Nunito',sans-serif; font-size:14px; color:#3a3d47; margin-top:10px; }
+#pg-panels .pn-prods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+#pg-panels .pn-prod { display:flex; flex-direction:column; background:#fff; border:1px solid #e8dfdf; border-radius:16px; overflow:hidden; }
+#pg-panels .pn-prod-pic { background:#efe4dc; aspect-ratio:4 / 3; }
+#pg-panels .pn-prod-pic img { width:100%; height:100%; object-fit:cover; display:block; }
+#pg-panels .pn-prod-pic.pn-tall img { object-fit:contain; }
+#pg-panels .pn-prod-body { display:flex; flex-direction:column; gap:14px; padding:26px; flex:1; }
+#pg-panels .pn-prod-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+#pg-panels .pn-prod h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; color:#1a1a2e; margin:0; }
+#pg-panels .pn-price { font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; color:#d5004f; }
+#pg-panels .pn-prod p { font-family:'Nunito',sans-serif; font-size:16px; line-height:1.6; color:#3a3d47; margin:0; }
+#pg-panels .pn-ticks { list-style:none; margin:0; padding:0; display:grid; gap:8px; font-family:'Nunito',sans-serif; font-size:16px; color:#3a3d47; }
+#pg-panels .pn-ticks li { position:relative; padding-left:26px; }
+#pg-panels .pn-ticks li::before { content:""; position:absolute; left:2px; top:6px; width:12px; height:7px; border-left:2.5px solid #d5004f; border-bottom:2.5px solid #d5004f; transform:rotate(-45deg); }
+#pg-panels .pn-prod-cta { margin-top:auto; padding-top:6px; }
+#pg-panels .pn-tbl-wrap { margin-top:32px; overflow-x:auto; background:#fff; border:1px solid #e8dfdf; border-radius:16px; }
+#pg-panels .pn-tbl { width:100%; border-collapse:collapse; font-family:'Nunito',sans-serif; font-size:16px; color:#3a3d47; }
+#pg-panels .pn-tbl th, #pg-panels .pn-tbl td { text-align:left; padding:14px 20px; border-bottom:1px solid #e8dfdf; vertical-align:top; }
+#pg-panels .pn-tbl tr:last-child th, #pg-panels .pn-tbl tr:last-child td { border-bottom:0; }
+#pg-panels .pn-tbl thead th { font-family:'Poppins',sans-serif; font-weight:600; font-size:17px; color:#1a1a2e; }
+#pg-panels .pn-tbl thead small { display:block; font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; color:#d5004f; margin-top:2px; }
+#pg-panels .pn-tbl tbody th { width:28%; font-weight:700; color:#1a1a2e; background:#fbf7f3; }
+#pg-panels .pn-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+#pg-panels .pn-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+#pg-panels .pn-card { background:#fff; border:1px solid #e8dfdf; border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+#pg-panels .pn-ic { width:46px; height:46px; border-radius:50%; background:#fceeee; display:grid; place-items:center; }
+#pg-panels .pn-card h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:18px; color:#1a1a2e; margin:4px 0 0; }
+#pg-panels .pn-card p { font-family:'Nunito',sans-serif; font-size:16px; line-height:1.6; color:#3a3d47; margin:0; }
+#pg-panels .pn-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; counter-reset:pn; }
+#pg-panels .pn-steps li { counter-increment:pn; position:relative; padding-top:58px; }
+#pg-panels .pn-steps li::before { content:counter(pn); position:absolute; top:0; left:0; width:42px; height:42px; border-radius:50%; border:1.5px solid #d5004f; color:#d5004f; background:#fff; font-family:'Poppins',sans-serif; font-weight:600; display:grid; place-items:center; }
+#pg-panels .pn-steps li::after { content:""; position:absolute; top:21px; left:54px; right:-12px; height:1px; background:#e8dfdf; }
+#pg-panels .pn-steps li:last-child::after { display:none; }
+#pg-panels .pn-steps h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:17px; color:#1a1a2e; margin:0 0 8px; }
+#pg-panels .pn-steps p { font-family:'Nunito',sans-serif; font-size:16px; line-height:1.6; color:#3a3d47; margin:0; }
+#pg-panels .pn-note { margin-top:40px; background:#fff; border:1px solid #e8dfdf; border-radius:16px; padding:26px 30px; }
+#pg-panels .pn-note h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:19px; color:#1a1a2e; margin:0 0 10px; }
+#pg-panels .pn-note ul { margin:0; padding-left:20px; display:grid; gap:8px; font-family:'Nunito',sans-serif; font-size:16px; line-height:1.6; color:#3a3d47; }
+#pg-panels .pn-try { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); background:#1a1a2e; border-radius:16px; overflow:hidden; }
+#pg-panels .pn-try-pic img { width:100%; height:100%; object-fit:cover; display:block; }
+#pg-panels .pn-try-body { padding:48px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+#pg-panels .pn-try-body h2.ip-h2:not(#_t1):not(#_t2) { color:#fff; }
+#pg-panels .pn-try-body p { font-family:'Nunito',sans-serif; font-size:17px; line-height:1.65; color:#e9e7f2; margin:0; }
+#pg-panels .pn-try-body b { color:#fff; }
+#pg-panels .pn-try .ip-actions { margin-top:12px; }
+#pg-panels .ip-btn.pn-btn-light { background:transparent; color:#fff; border-color:#fff; }
+@media (max-width:1023px) {
+  #pg-panels .pn-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pg-panels .pn-steps { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:36px; }
+  #pg-panels .pn-steps li::after { display:none; }
+}
+@media (max-width:860px) {
+  #pg-panels .pn-sec { padding:64px 0; }
+  #pg-panels .pn-how, #pg-panels .pn-try { grid-template-columns:1fr; gap:28px; }
+  #pg-panels .pn-try { gap:0; }
+  #pg-panels .pn-try-pic { aspect-ratio:16 / 9; }
+  #pg-panels .pn-try-body { padding:28px 24px; }
+  #pg-panels .pn-prods { grid-template-columns:1fr; }
+  #pg-panels .pn-hero-pic { aspect-ratio:16 / 10; max-height:280px; }
+  #pg-panels .pn-hero-pic img { object-fit:contain; }
+}
+/* panels page, phones: steps swipe one card at a time (centred card, neighbours peeking) with dots below, as on the service pages */
+#pg-panels .pn-dots { display:none; }
+@media (max-width:640px) {
+  #pg-panels .pn-steps { display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:24px -16px 0; padding:6px 52px 8px; scroll-padding:0 52px; align-items:stretch; }
+  #pg-panels .pn-steps::-webkit-scrollbar { display:none; }
+  #pg-panels .pn-steps li { flex:0 0 calc(100vw - 104px); box-sizing:border-box; min-width:0; scroll-snap-align:center; background:#fff; border:1px solid #ece1dc; border-radius:16px; padding:80px 20px 22px; transform:scale(0.9); opacity:0.8; transition:transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s cubic-bezier(.2,.7,.2,1); }
+  #pg-panels .pn-steps li::before { top:22px; left:20px; }
+  #pg-panels .pn-steps li.is-active, #pg-panels .pn-steps:not(:has(> .is-active)) > li:first-child { transform:none; opacity:1; }
+  #pg-panels .pn-dots { display:flex; justify-content:center; gap:8px; margin:14px 0 0; }
+  #pg-panels .pn-dot { width:8px; height:8px; border-radius:999px; background:#d9cdc8; transition:width .3s cubic-bezier(.2,.7,.2,1), background .3s; }
+  #pg-panels .pn-dot.on, #pg-panels .pn-dots:not(:has(.on)) .pn-dot:first-child { width:22px; background:#d5004f; }
+}
+@media (max-width:640px) and (prefers-reduced-motion: reduce) { #pg-panels .pn-steps li, #pg-panels .pn-dot { transition:none; } }
+@media (max-width:600px) {
+  #pg-panels .pn-cards { grid-template-columns:1fr; gap:12px; }
+  #pg-panels .pn-card { padding:18px; }
+  #pg-panels .pn-tbl { font-size:15px; }
+  #pg-panels .pn-tbl th, #pg-panels .pn-tbl td { padding:12px 10px; }
+  #pg-panels .pn-note { padding:22px 20px; }
+}
+
 </style>
 </helmet>
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div id="pg-home">
@@ -5624,7 +6035,7 @@ svg.sci-anim { display:block; width:100%; height:auto; }
         <div class="shg-eyebrow"><span class="shg-rule"></span>Explore our collection</div>
         <h2 class="shg-h">Every product chosen<br>for your <span>recovery</span> routine</h2>
       </div>
-      <p class="shg-lead">Thoughtfully selected wellness tools to support your recovery routine, at our centre and at home.</p>
+      <p class="shg-lead">Thoughtfully selected wellness tools to support your recovery routine, at our centre and at home. <a href="https://www.avantirwellness.com/red-light-therapy-panels-singapore/" onClick="{{ goPanels }}" style="color:#d5004f;font-weight:700;text-decoration:underline;text-underline-offset:3px">Compare our two red light panels</a>.</p>
     </div>
     <div class="shg-bar">
       <div class="shg-tabs" role="group" aria-label="Filter products by category">
@@ -10362,6 +10773,434 @@ svg.sci-anim { display:block; width:100%; height:auto; }
 
 </div></sc-if>
 
+<sc-if value="{{ isPanels }}"><div id="pg-panels">
+
+<div id="pproot" style="background:#fff;color:#1a1a2e;min-height:100vh">
+
+<!-- NAV -->
+<header id="avnav" style="position:sticky;top:0;z-index:40;background:#fff;transition:box-shadow .2s,border-color .2s">
+  <div class="m-navbar" style="max-width:min(94vw,1760px);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px">
+    <a href="#top" onClick="{{ goHomeHash }}" style="display:flex;align-items:center;gap:10px;color:inherit">
+      <img class="av-logo" src="images/avantir-logo-900.png" alt="Avantir Wellness" width="900" height="306" style="height:42px;width:auto;display:block;">
+    </a>
+    <nav class="nav-links" style="display:flex;align-items:center;gap:32px;font-size:14px;font-weight:500">
+      <a href="#services" onClick="{{ goServices }}" style="color:#3a3d47" style-hover="color:#d5004f">Services</a>
+      <a href="#about-us" onClick="{{ goAbout }}" style="color:#3a3d47" style-hover="color:#d5004f">About</a>
+      <a href="#shop" onClick="{{ goShop }}" style="color:#d5004f" style-hover="color:#d5004f">Shop</a>
+      <a href="#blog" onClick="{{ goBlog }}" style="color:#3a3d47" style-hover="color:#d5004f">Blog</a>
+      <a onClick="{{ goFaq }}" href="#faq" style="color:#3a3d47" style-hover="color:#d5004f">FAQ</a>
+      <a href="#contact-page" onClick="{{ goContact }}" style="color:#3a3d47" style-hover="color:#d5004f">Contact</a>
+    </nav>
+    <div class="nav-actions" style="display:flex;align-items:center;gap:12px">
+      <a href="https://wa.me/6588520279" target="_blank" rel="noopener" class="btnwa hero-btn" style="display:inline-flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;line-height:1;background:#25D366;color:#fff;border:1.5px solid #25D366;border-radius:6px;padding:12px 16px;letter-spacing:0.01em;transition:background .6s cubic-bezier(.2,.7,.2,1),color .6s cubic-bezier(.2,.7,.2,1),border-color .6s cubic-bezier(.2,.7,.2,1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.2c1.4.7 2.9 1.1 4.5 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>WhatsApp</a>
+      <a href="#book-discovery" style="display:inline-flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;line-height:1;background:#d5004f;color:#fff;border:1.5px solid #d5004f;border-radius:6px;padding:12px 20px;letter-spacing:0.01em;transition:background .6s cubic-bezier(.2,.7,.2,1),color .6s cubic-bezier(.2,.7,.2,1),border-color .6s cubic-bezier(.2,.7,.2,1)">Book Now</a>
+    </div>
+    <details class="navmenu">
+      <summary aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+      <div class="navmenu-panel">
+        <a href="#services" onClick="{{ goServices }}">Services</a>
+        <a href="#about-us" onClick="{{ goAbout }}">About</a>
+        <a href="#shop" onClick="{{ goShop }}">Shop</a>
+        <a href="#blog" onClick="{{ goBlog }}">Blog</a>
+        <a href="#faq" onClick="{{ goFaq }}">FAQ</a>
+        <a href="#contact-page" onClick="{{ goContact }}">Contact</a>
+        <a class="nm-wa" href="https://wa.me/6588520279" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;vertical-align:-3px;margin-right:8px"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.2c1.4.7 2.9 1.1 4.5 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>WhatsApp</a>
+        <a class="nm-cta" href="#book-discovery">Book Now</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<!-- RED LIGHT PANELS (AW600 and AW1500), 13 Dec 2026 -->
+<section class="ip-hero">
+  <div class="ip-wrap ip-hero-grid">
+    <div class="ip-hero-copy">
+      <h1 class="ip-h1">Red Light Therapy <span>Panels in Singapore</span></h1>
+      <p class="ip-lead"><b>Red and near-infrared light</b> for your recovery and wind-down routine at home.</p>
+      <div class="ip-actions">
+        <a class="ip-btn" href="#pn-panels" onClick="{{ goPanelsList }}">See the two panels</a>
+        <a class="ip-btn ip-btn-ghost" href="#book-discovery">Ask about a panel</a>
+      </div>
+      <p class="pn-note-line">From <b>S$600</b> with a <b>1-year warranty</b>. See both at our Katong centre or buy online.</p>
+    </div>
+    <div class="ip-hero-pic pn-hero-pic"><img src="images/opt/aw1500.jpg" alt="The AW1500 red light panel standing upright and glowing red" width="1000" height="1000"></div>
+  </div>
+</section>
+
+<section class="pn-sec">
+  <div class="ip-wrap pn-how">
+    <div>
+      <h2 class="ip-h2">How red light <span>works</span></h2>
+      <p>Each panel shines <b>660 nm red</b> and <b>850 nm near-infrared</b> light onto bare skin from about 30 cm away. It's <b>not UV</b>, so it won't tan your skin.</p>
+      <p><b>Red light</b> is visible and absorbed mainly in the skin. <b>Near-infrared</b> is invisible and reaches deeper, into the muscle beneath.</p>
+      <p>Inside your cells, the light is thought to act on the <b>mitochondria</b>, the parts of each cell that produce energy. That's how it may support <b>recovery</b>, <b>relaxation</b> and the <b>look and feel of your skin</b>.</p>
+    </div>
+    <figure class="pn-fig">
+      <svg class="sci-anim" viewBox="0 0 640 620" width="100%" role="img" aria-labelledby="pnd-t" font-family="Poppins, sans-serif">
+<title id="pnd-t">Red light at 660 nm from the panel is taken up mostly in the skin. Near-infrared light at 850 nm travels further, into the muscle below, and the light is thought to act on mitochondria inside cells.</title>
+<defs>
+  <linearGradient id="pnd-red" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="240"><stop offset="0" stop-color="#e2557e" stop-opacity=".9"/><stop offset=".75" stop-color="#e2557e" stop-opacity=".7"/><stop offset="1" stop-color="#e2557e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="pnd-nir" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="318"><stop offset="0" stop-color="#8a2246" stop-opacity=".85"/><stop offset=".8" stop-color="#8a2246" stop-opacity=".6"/><stop offset="1" stop-color="#8a2246" stop-opacity="0"/></linearGradient>
+  <linearGradient id="pnd-glowR" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="240"><stop offset="0" stop-color="#f7b9c9" stop-opacity=".55"/><stop offset="1" stop-color="#f7b9c9" stop-opacity="0"/></linearGradient>
+  <linearGradient id="pnd-glowN" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="318"><stop offset="0" stop-color="#d9a6bb" stop-opacity=".5"/><stop offset="1" stop-color="#d9a6bb" stop-opacity="0"/></linearGradient>
+  <radialGradient id="pnd-cell" cx=".45" cy=".42" r=".62"><stop offset="0" stop-color="#fffaf7"/><stop offset=".75" stop-color="#fdeeea"/><stop offset="1" stop-color="#f7d9d9"/></radialGradient>
+  <radialGradient id="pnd-nuc" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#f1e9f8"/><stop offset="1" stop-color="#cdb9e4"/></radialGradient>
+  <radialGradient id="pnd-halo"><stop offset="0" stop-color="#f28aa8" stop-opacity=".55"/><stop offset="1" stop-color="#f28aa8" stop-opacity="0"/></radialGradient>
+  <path id="pnd-zoom" d="M420 312 C 420 360, 380 380, 372 432"/>
+</defs>
+<!-- the panel, with its red and near-infrared LEDs -->
+<rect x="130" y="22" width="380" height="42" rx="10" fill="#f7f4f4" stroke="#ddd3d3" stroke-width="1.5"/>
+<g fill="#d5004f"><circle cx="166" cy="36" r="5.5"/><circle cx="194" cy="36" r="5.5"/><circle cx="222" cy="36" r="5.5"/><circle cx="250" cy="36" r="5.5"/><circle cx="278" cy="36" r="5.5"/><circle cx="166" cy="50" r="5.5"/><circle cx="194" cy="50" r="5.5"/><circle cx="222" cy="50" r="5.5"/><circle cx="250" cy="50" r="5.5"/><circle cx="278" cy="50" r="5.5"/><animate attributeName="opacity" values=".7;1;.7" dur="2.4s" repeatCount="indefinite"/></g>
+<g fill="#8a2246"><circle cx="364" cy="36" r="5.5"/><circle cx="392" cy="36" r="5.5"/><circle cx="420" cy="36" r="5.5"/><circle cx="448" cy="36" r="5.5"/><circle cx="476" cy="36" r="5.5"/><circle cx="364" cy="50" r="5.5"/><circle cx="392" cy="50" r="5.5"/><circle cx="420" cy="50" r="5.5"/><circle cx="448" cy="50" r="5.5"/><circle cx="476" cy="50" r="5.5"/><animate attributeName="opacity" values=".7;1;.7" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/></g>
+<!-- distance to the skin -->
+<g stroke="#c9bcbe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M96 74 V164"/><path d="M90 82 L96 74 L102 82 M90 156 L96 164 L102 156"/></g>
+<g font-size="16" fill="#6d5a52" text-anchor="end"><text x="84" y="114">about</text><text x="84" y="134">30 cm</text></g>
+<!-- beams -->
+<rect x="176" y="66" width="92" height="174" fill="url(#pnd-glowR)"/>
+<rect x="372" y="66" width="96" height="252" fill="url(#pnd-glowN)"/>
+<g stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 22" fill="none">
+  <path d="M190 68 V238" stroke="url(#pnd-red)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M222 68 V238" stroke="url(#pnd-red)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M254 68 V238" stroke="url(#pnd-red)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M386 68 V316" stroke="url(#pnd-nir)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M420 68 V316" stroke="url(#pnd-nir)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M454 68 V316" stroke="url(#pnd-nir)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+</g>
+<g font-size="21" font-weight="600" fill="#1a1a2e" text-anchor="middle"><text x="222" y="102" paint-order="stroke" stroke="#fff" stroke-opacity=".7" stroke-width="6">Red</text><text x="420" y="102" paint-order="stroke" stroke="#fff" stroke-opacity=".7" stroke-width="6">Near-infrared</text></g>
+<g font-size="16" font-weight="500" fill="#3a3d47" text-anchor="middle"><text x="222" y="126" paint-order="stroke" stroke="#fff" stroke-opacity=".7" stroke-width="5">660 nm</text><text x="420" y="126" paint-order="stroke" stroke="#fff" stroke-opacity=".7" stroke-width="5">850 nm</text></g>
+<!-- skin and muscle -->
+<g>
+  <path d="M40 176 C 120 168, 200 182, 280 174 S 440 168, 600 178 V214 H40 Z" fill="#f4d3c8" opacity=".9"/>
+  <rect x="40" y="214" width="560" height="62" fill="#fae6dc" opacity=".9"/>
+  <rect x="40" y="276" width="560" height="62" fill="#fdf2ec" opacity=".9"/>
+  <path d="M60 236 q20 -10 40 0 t40 0 M480 250 q20 -10 40 0 t40 0 M110 300 h60 M500 304 h70 M70 320 h50" stroke="#ecc9bd" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<!-- beams continuing inside: red stops in the skin, near-infrared reaches the muscle -->
+<g stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 22" fill="none" opacity=".85">
+  <path d="M190 176 V238" stroke="url(#pnd-red)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M222 176 V238" stroke="url(#pnd-red)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M254 176 V238" stroke="url(#pnd-red)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M386 176 V316" stroke="url(#pnd-nir)"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M420 176 V316" stroke="url(#pnd-nir)"><animate attributeName="stroke-dashoffset" from="-20" to="-84" dur="2.4s" repeatCount="indefinite"/></path>
+  <path d="M454 176 V316" stroke="url(#pnd-nir)"><animate attributeName="stroke-dashoffset" from="-10" to="-74" dur="2.4s" repeatCount="indefinite"/></path>
+</g>
+<g font-size="17" fill="#6d5a52" text-anchor="end"><text x="590" y="203">Skin</text><text x="590" y="250">Dermis</text><text x="590" y="314">Muscle</text></g>
+<!-- zoom into a cell -->
+<use href="#pnd-zoom" fill="none" stroke="#d9b2bf" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+<g>
+  <circle cx="330" cy="500" r="96" fill="url(#pnd-cell)"/>
+  <circle cx="330" cy="500" r="96" fill="none" stroke="#f0c3cd" stroke-width="9" opacity=".6"/>
+  <circle cx="330" cy="500" r="96" fill="none" stroke="#e39aae" stroke-width="4" stroke-dasharray="0.1 10" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 330 500" to="360 330 500" dur="140s" repeatCount="indefinite"/></circle>
+  <circle cx="300" cy="512" r="34" fill="url(#pnd-nuc)"/><circle cx="308" cy="504" r="10" fill="#b99fd9" opacity=".7"/>
+  <circle cx="370" cy="476" r="34" fill="url(#pnd-halo)"><animate attributeName="opacity" values=".3;1;.3" dur="4.8s" repeatCount="indefinite"/></circle>
+  <g fill="#ffdcc6" stroke="#efb08c" stroke-width="2">
+    <g transform="rotate(-20 370 476)"><ellipse cx="370" cy="476" rx="27" ry="12"/><path d="M352 476 q4.5 -8 9 0 t9 0 t9 0 t9 0" fill="none" stroke="#e9a27c"/></g>
+    <g transform="rotate(25 362 540)"><ellipse cx="362" cy="540" rx="22" ry="10"/><path d="M347 540 q4 -7 7.5 0 t7.5 0 t7.5 0 t7.5 0" fill="none" stroke="#e9a27c"/></g>
+  </g>
+  <circle r="4.5" fill="#c4235f"><animateMotion dur="4.8s" repeatCount="indefinite"><mpath href="#pnd-zoom"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.8s" repeatCount="indefinite"/></circle>
+  <circle r="4.5" fill="#c4235f"><animateMotion dur="4.8s" begin="-2.4s" repeatCount="indefinite"><mpath href="#pnd-zoom"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.8s" begin="-2.4s" repeatCount="indefinite"/></circle>
+</g>
+<text x="330" y="614" text-anchor="middle" font-size="19" font-weight="500" fill="#3a3d47">Mitochondria inside a cell</text>
+</svg>
+      <figcaption>Simplified, not to scale. How deep the light reaches depends on your skin, the distance and the time.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pn-sec pn-cream" id="pn-panels">
+  <div class="ip-wrap">
+    <div class="pn-head">
+      <h2 class="ip-h2">Choose your <span>panel</span></h2>
+      <p>Both panels use the same <b>660 nm red</b> and <b>850 nm near-infrared</b> light. The <b>AW1500</b> covers a large area in one session; the <b>AW600</b> focuses on one area at a time.</p>
+    </div>
+    <div class="pn-prods">
+      <article class="pn-prod">
+        <div class="pn-prod-pic pn-tall"><img src="images/opt/aw1500.jpg" alt="AW1500 red light panel standing upright, glowing" width="1000" height="1000" loading="lazy"></div>
+        <div class="pn-prod-body">
+          <div class="pn-prod-top"><h3>AW1500</h3><span class="pn-price">S$1,500</span></div>
+          <p>Our full-size panel, 91 cm tall. It stands on its own feet and covers your back, legs or front in one session.</p>
+          <ul class="pn-ticks">
+            <li><b>297 LEDs</b>, red and near-infrared</li>
+            <li>Control display with a <b>built-in timer</b></li>
+            <li><b>Stands on its own feet</b></li>
+          </ul>
+          <div class="pn-prod-cta"><a class="ip-btn" href="https://www.avantirwellness.com/product/avantir-red-light-therapy-aw1500/" target="_blank" rel="noopener">Buy the AW1500</a></div>
+        </div>
+      </article>
+      <article class="pn-prod">
+        <div class="pn-prod-pic"><img src="images/opt/aw600.jpg" alt="AW600 red light panel in a white frame" width="1000" height="1000" loading="lazy"></div>
+        <div class="pn-prod-body">
+          <div class="pn-prod-top"><h3>AW600</h3><span class="pn-price">S$600</span></div>
+          <p>A compact 48 cm panel for one area at a time, such as your shoulders, legs or face.</p>
+          <ul class="pn-ticks">
+            <li><b>100 LEDs</b>, red and near-infrared</li>
+            <li>Timer from <b>5 to 60 minutes</b></li>
+            <li>Light enough to <b>move from room to room</b></li>
+          </ul>
+          <div class="pn-prod-cta"><a class="ip-btn" href="https://www.avantirwellness.com/product/avantir-red-light-therapy-aw600/" target="_blank" rel="noopener">Buy the AW600</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="pn-tbl-wrap">
+      <table class="pn-tbl">
+        <thead><tr><th scope="col"><span class="pn-sr">Feature</span></th><th scope="col">AW600<small>S$600</small></th><th scope="col">AW1500<small>S$1,500</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Best for</th><td>One area at a time</td><td>Large areas at once</td></tr>
+          <tr><th scope="row">Size</th><td>48 × 21 × 6.5 cm</td><td>91 × 29 × 6.5 cm</td></tr>
+          <tr><th scope="row">LEDs</th><td>100</td><td>297</td></tr>
+          <tr><th scope="row">Light</th><td>660 nm red, 850 nm near-infrared</td><td>660 nm red, 850 nm near-infrared</td></tr>
+          <tr><th scope="row">Power from the wall</th><td>About 150 W</td><td>About 350 W</td></tr>
+          <tr><th scope="row">Warranty</th><td>1 year</td><td>1 year</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="pn-sec">
+  <div class="ip-wrap">
+    <div class="pn-head">
+      <h2 class="ip-h2">What people use a <span>panel</span> for</h2>
+    </div>
+    <div class="pn-cards">
+      <div class="pn-card"><span class="pn-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d5004f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4a2 2 0 1 0 0-.01M7 21l3-6 3 3v3M10 15l-1-5 4-2 3 3 3 1M9 10l-3 2"></path></svg></span><h3>Recovery after training</h3><p>Use it on your legs, back or shoulders after a run, a ride or a gym session. It may help tired muscles feel fresher the next day.</p></div>
+      <div class="pn-card"><span class="pn-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d5004f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"></path></svg></span><h3>Skin routine</h3><p>A few minutes on clean, bare skin as part of your routine. Red light has been studied for the <b>look and feel of skin</b>.</p></div>
+      <div class="pn-card"><span class="pn-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d5004f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c2-6 5-9 8-9s6 3 8 9M8 9a4 4 0 0 1 8 0"></path></svg></span><h3>Shoulders and back</h3><p>Warm, relaxing light on tight shoulders and back at the end of a long day at a desk.</p></div>
+      <div class="pn-card"><span class="pn-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d5004f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"></rect><path d="M7 12h10"></path></svg></span><h3>Between NovoTHOR® visits</h3><p>Continue at home on the days between your NovoTHOR® sessions at the centre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pn-sec pn-cream">
+  <div class="ip-wrap">
+    <div class="pn-head">
+      <h2 class="ip-h2">How to use your <span>panel</span></h2>
+    </div>
+    <ol class="pn-steps" id="pnStepsTrack" onScroll="{{ pnStepsScroll }}">
+      <li><h3>Find your distance</h3><p>Start about <b>30 cm</b> away, skin bare and clean. Closer is stronger, so keep closer sessions shorter.</p></li>
+      <li><h3>Close your eyes</h3><p>Keep your eyes closed or wear your own goggles, and <b>never look into the LEDs</b>. Near-infrared light is almost invisible.</p></li>
+      <li><h3>Set the timer</h3><p>Start with <b>5 to 10 minutes</b> per area, and build up to 20 minutes over a few weeks.</p></li>
+      <li><h3>Keep it regular</h3><p>Most days works well. <b>More time isn't better</b>, so keep to the timer.</p></li>
+    </ol>
+    <div class="pn-dots" id="pnStepsDots" aria-hidden="true"><span class="pn-dot"></span><span class="pn-dot"></span><span class="pn-dot"></span><span class="pn-dot"></span></div>
+    <div class="pn-note">
+      <h3>Before you start</h3>
+      <ul>
+        <li>If your skin feels hot, move back. Don't use it if you might fall asleep in front of it, after alcohol, or on skin that has lost feeling.</li>
+        <li>Check with your doctor first if you're pregnant, have epilepsy or an overactive thyroid, take a medicine that makes your skin sensitive to light, or want to use it over a mole that's changing.</li>
+        <li>Children use it with an adult there for the whole session. For pets, ask your vet first and keep the light away from their eyes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pn-sec">
+  <div class="ip-wrap">
+    <div class="pn-try">
+      <div class="pn-try-pic"><img src="images/opt/novothor-open-760.jpg" alt="The NovoTHOR whole-body red light pod, open and glowing" width="760" height="468" loading="lazy"></div>
+      <div class="pn-try-body">
+        <h2 class="ip-h2">Try the light at our centre first</h2>
+        <p>Our <b>NovoTHOR®</b> pod uses the same 660 nm and 850 nm light on your whole body at once, in a 20-minute session. New trial clients get <b>2 sessions for the price of 1</b>.</p>
+        <p>You can also see <b>both panels</b> at the centre, switch them on and take one home the same day.</p>
+        <div class="ip-actions">
+          <a class="ip-btn" href="#book-discovery">Book now</a>
+          <a class="ip-btn pn-btn-light" href="https://www.avantirwellness.com/red-light-therapy-singapore/" onClick="{{ goNovoPage }}">About NovoTHOR®</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ip-faq">
+  <div class="ip-wrap ip-faq-grid">
+    <div class="ip-faq-head">
+      <h2 class="ip-h2">Frequently Asked <span>Questions</span></h2>
+    </div>
+    <div class="ip-faq-list">
+      <details class="ip-acc" open="{{ true }}">
+        <summary>Which panel should I choose?<span class="ip-acc-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+        <div class="ip-acc-a"><p>Choose the <b>AW1500</b> to light a large area in one go, like your whole back or both legs, or if more than one person at home will use it. Choose the <b>AW600</b> for one area at a time, a smaller space, or a panel you can move from room to room. Both use the same light.</p></div>
+      </details>
+      <details class="ip-acc">
+        <summary>How far away should I sit, and for how long?<span class="ip-acc-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+        <div class="ip-acc-a"><p>Start about <b>30 cm</b> away for <b>5 to 10 minutes</b> per area, most days. Over a few weeks you can build up to 20 minutes, between 15 and 45 cm away. More time isn't better, so keep to the timer.</p></div>
+      </details>
+      <details class="ip-acc">
+        <summary>Do the panels come with goggles?<span class="ip-acc-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+        <div class="ip-acc-a"><p>No. Keep your eyes closed whenever the panel faces you, or wear your own goggles, and never look into the LEDs. Near-infrared light is almost invisible, so your eyes don't react to it the way they do to a bright lamp.</p></div>
+      </details>
+      <details class="ip-acc">
+        <summary>Why is it called the AW1500 if it doesn't use 1,500 watts?<span class="ip-acc-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+        <div class="ip-acc-a"><p>The number comes from the LEDs: 297 of them, each rated up to 5 watts, adds up to about 1,500. In use they run well below that, and the panel draws about <b>350 watts</b> from the wall, much like a desktop computer. The AW600 draws about 150 watts.</p></div>
+      </details>
+      <details class="ip-acc">
+        <summary>Can children or pets use the panels?<span class="ip-acc-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+        <div class="ip-acc-a"><p>Children can, with an adult there for the whole session, shorter sessions and their eyes closed. Many owners also use a panel with an older dog or cat: ask your vet first and keep the light away from your pet's eyes.</p></div>
+      </details>
+      <details class="ip-acc">
+        <summary>How do I buy one?<span class="ip-acc-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary>
+        <div class="ip-acc-a"><p>Buy online from the <a href="https://www.avantirwellness.com/product/avantir-red-light-therapy-aw1500/" target="_blank" rel="noopener">AW1500</a> or <a href="https://www.avantirwellness.com/product/avantir-red-light-therapy-aw600/" target="_blank" rel="noopener">AW600</a> page, or come to our Katong centre and take one home the same day. Every panel comes with a <b>1-year warranty</b>.</p></div>
+      </details>
+    </div>
+    <div class="ip-unsure">
+      <p class="ip-unsure-h">Still unsure?</p>
+      <p>Tell us what you'd use it for and we'll suggest the right panel.</p>
+      <div class="ip-unsure-actions">
+        <a class="ip-btn" href="#book-discovery">Ask about a panel</a>
+        <a class="ip-btn ip-btn-ghost" href="tel:+6588520279">Call +65 8852 0279</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="book-discovery" class="svb" aria-labelledby="svb-h">
+  <div class="svb-wrap">
+    <div class="svb-grid">
+      <div class="svb-copy">
+        <h2 id="svb-h" class="svb-h" tabindex="-1">{{ bk.h }} <span>{{ bk.accent }}</span></h2>
+        <p class="svb-lead">Share a few details and your preferred time. Our team will contact you to confirm availability and discuss the next steps.</p>
+        <div class="svb-service"><span>Your enquiry is about</span><b>{{ bk.service }}</b></div>
+        <div class="svb-info">
+          <p><b>Avantir Wellness</b><br>451 Joo Chiat Road, #02-13/14<br>Katong Point, Singapore 427664</p>
+          <p>Tuesday–Saturday, 9 AM–5 PM</p>
+          <p class="svb-links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Katong+Point%2C+451+Joo+Chiat+Rd%2C+Singapore+427664" target="_blank" rel="noopener">Get directions</a><a class="svb-wa" href="https://wa.me/6588520279" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.2c1.4.7 2.9 1.1 4.5 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>Prefer WhatsApp?</a></p>
+        </div>
+      </div>
+      <div class="svb-card">
+        <div class="bkf">
+          <sc-if value="{{ bk.showForm }}" hint-placeholder-val="{{ true }}">
+            <form novalidate onSubmit="{{ bk.submit }}" aria-label="Booking enquiry form">
+              <sc-if value="{{ bk.isError }}" hint-placeholder-val="{{ false }}">
+                <div class="bkf-alert" role="alert">We couldn’t send your enquiry. Please try again or contact us directly through <a href="{{ bk.waHref }}" target="_blank" rel="noopener">WhatsApp</a>.</div>
+              </sc-if>
+              <sc-if value="{{ bk.showSummary }}" hint-placeholder-val="{{ false }}">
+                <div class="bkf-alert" role="alert">{{ bk.summaryText }}</div>
+              </sc-if>
+              <div class="bkf-grid">
+                <div class="bkf-fld">
+                  <label for="bk-first">First name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="bk-first" class="bkf-inp" type="text" autocomplete="given-name" required placeholder="First name" value="{{ bk.f.first }}" onChange="{{ bk.on.first }}" onBlur="{{ bk.blur.first }}" aria-invalid="{{ bk.inv.first }}" aria-describedby="bk-e-first">
+                  <sc-if value="{{ bk.has.first }}" hint-placeholder-val="{{ false }}"><p id="bk-e-first" class="bkf-err">{{ bk.err.first }}</p></sc-if>
+                </div>
+                <div class="bkf-fld">
+                  <label for="bk-last">Last name <span class="opt">(optional)</span></label>
+                  <input id="bk-last" class="bkf-inp" type="text" autocomplete="family-name" placeholder="Last name" value="{{ bk.f.last }}" onChange="{{ bk.on.last }}">
+                </div>
+                <div class="bkf-fld">
+                  <label for="bk-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input id="bk-email" class="bkf-inp" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" value="{{ bk.f.email }}" onChange="{{ bk.on.email }}" onBlur="{{ bk.blur.email }}" aria-invalid="{{ bk.inv.email }}" aria-describedby="bk-e-email">
+                  <sc-if value="{{ bk.has.email }}" hint-placeholder-val="{{ false }}"><p id="bk-e-email" class="bkf-err">{{ bk.err.email }}</p></sc-if>
+                </div>
+                <div class="bkf-fld">
+                  <label for="bk-phone">WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+                  <input id="bk-phone" class="bkf-inp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+65 9123 4567" value="{{ bk.f.phone }}" onChange="{{ bk.on.phone }}" onBlur="{{ bk.blur.phone }}" aria-invalid="{{ bk.inv.phone }}" aria-describedby="bk-e-phone">
+                  <sc-if value="{{ bk.has.phone }}" hint-placeholder-val="{{ false }}"><p id="bk-e-phone" class="bkf-err">{{ bk.err.phone }}</p></sc-if>
+                </div>
+                <div class="bkf-fld full">
+                  <label for="bk-time">Preferred time <span class="opt">(optional)</span></label>
+                  <div class="bkf-sel">
+                    <select id="bk-time" class="bkf-inp" value="{{ bk.f.time }}" onChange="{{ bk.on.time }}">
+                      <option value="">Select a preferred time</option>
+                      <option value="No preference">No preference</option>
+                      <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                      <option value="Afternoon (12 PM – 5 PM)">Afternoon (12 PM – 5 PM)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bkf-fld full">
+                  <label for="bk-msg">Anything you’d like us to know? <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="bk-msg" class="bkf-inp" rows="5" required placeholder="{{ bk.placeholder }}" value="{{ bk.f.message }}" onChange="{{ bk.on.message }}" onBlur="{{ bk.blur.message }}" aria-invalid="{{ bk.inv.message }}" aria-describedby="bk-e-msg"></textarea>
+                  <sc-if value="{{ bk.has.message }}" hint-placeholder-val="{{ false }}"><p id="bk-e-msg" class="bkf-err">{{ bk.err.message }}</p></sc-if>
+                </div>
+              </div>
+              <div class="bkf-hp" aria-hidden="true"><label for="bk-company">Company</label><input id="bk-company" type="text" tabindex="-1" autocomplete="off" value="{{ bk.f.hp }}" onChange="{{ bk.on.hp }}"></div>
+              <p class="bkf-note">This is a booking request, not a confirmed appointment. For your privacy, please avoid including detailed medical information. Your details are handled in line with our <a href="https://www.avantirwellness.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+              <button type="submit" class="bkf-submit bkf-btn-book">{{ bk.submitLabel }}</button>
+            </form>
+          </sc-if>
+          <sc-if value="{{ bk.isSent }}" hint-placeholder-val="{{ false }}">
+            <div class="bkf-done" role="status">
+              <span class="bkf-tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <h4>Thank you for your enquiry!</h4>
+              <p>Your request has been received. Our Avantir Wellness team will contact you to discuss the next steps.</p>
+              <button type="button" class="bkf-link" onClick="{{ bk.reset }}">Send another enquiry</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ bk.isHandoff }}" hint-placeholder-val="{{ false }}">
+            <div class="bkf-done" role="status">
+              <h4>Almost done, {{ bk.firstName }}.</h4>
+              <p>Choose how you’d like to send your enquiry. Your details are already filled in. Nothing has been sent yet.</p>
+              <div class="bkf-actions">
+                <a class="bkf-act bkf-btn-wa" href="{{ bk.waHref }}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.2c1.4.7 2.9 1.1 4.5 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>WhatsApp</a>
+                <a class="bkf-act bkf-btn-line" href="{{ bk.mailHref }}">Send by email</a>
+              </div>
+              <button type="button" class="bkf-link" onClick="{{ bk.back }}">← Edit my details</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    <p class="svb-disc">Avantir Wellness sessions are wellness-focused and are not a substitute for medical advice, diagnosis or treatment. Consult your physician before commencing any therapy programme.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="position:relative;background:#f8f3f1;overflow:hidden">
+  <div class="foot-inner" style="position:relative;z-index:1;max-width:min(94vw,1760px);margin:0 auto;padding:72px 24px 200px">
+    <div class="foot-grid" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:48px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px"><img class="av-logo" src="images/avantir-logo-900.png" alt="Avantir Wellness" width="900" height="306" style="height:42px;width:auto;display:block;"></div>
+        <p style="margin:24px 0 0;font-family:'Nunito',sans-serif;font-size:15px;line-height:1.6;color:#3a3d47;max-width:280px;text-wrap:pretty">Evidence-led light and recovery therapy, brought together under one roof in Katong, Singapore.</p>
+        <a href="#shop" onClick="{{ goShop }}" style="display:inline-flex;align-items:center;justify-content:center;margin-top:28px;font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;line-height:1;background:#d5004f;color:#fff;border:1.5px solid #d5004f;border-radius:6px;padding:15px 30px;letter-spacing:0.01em;transition:background .6s cubic-bezier(.2,.7,.2,1),color .6s cubic-bezier(.2,.7,.2,1),border-color .6s cubic-bezier(.2,.7,.2,1)">Shop Now</a>
+      </div>
+      <div>
+        <h4 style="margin:0;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#1a1a2e;text-transform:uppercase;letter-spacing:0.14em">Main Links</h4>
+        <ul class="foot-main" style="margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-family:'Nunito',sans-serif;font-size:15px;color:#3a3d47">
+          <li><a href="#top" onClick="{{ goHomeHash }}" style="color:inherit" style-hover="color:#d5004f">Home</a></li>
+          <li><a href="#about-us" onClick="{{ goAbout }}" style="color:inherit" style-hover="color:#d5004f">About us</a></li><li><a href="#team" onClick="{{ goTeam }}" style="color:inherit" style-hover="color:#d5004f">Our Team</a></li><li><a href="#faq" onClick="{{ goFaq }}" style="color:inherit" style-hover="color:#d5004f">FAQ</a></li>
+          <li><a href="#services" onClick="{{ goServices }}" style="color:inherit" style-hover="color:#d5004f">Services</a></li>
+          <li><a href="#shop" onClick="{{ goShop }}" style="color:inherit" style-hover="color:#d5004f">Shop</a></li>
+          <li><a href="#blog" onClick="{{ goBlog }}" style="color:inherit" style-hover="color:#d5004f">Blogs</a></li>
+          <li><a href="#contact-page" onClick="{{ goContact }}" style="color:inherit" style-hover="color:#d5004f">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin:0;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#1a1a2e;text-transform:uppercase;letter-spacing:0.14em">Follow Us</h4>
+        <ul class="foot-main" style="margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-family:'Nunito',sans-serif;font-size:15px;color:#3a3d47">
+          <li><a href="https://www.facebook.com/avantirwellness" target="_blank" rel="noopener" style="color:inherit" style-hover="color:#d5004f">Facebook</a></li>
+          <li><a href="https://www.instagram.com/avantirwellness/" target="_blank" rel="noopener" style="color:inherit" style-hover="color:#d5004f">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@avantirwellness" target="_blank" rel="noopener" style="color:inherit" style-hover="color:#d5004f">TikTok</a></li>
+          <li><a href="https://www.linkedin.com/company/avantir-wellness" target="_blank" rel="noopener" style="color:inherit" style-hover="color:#d5004f">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin:0;font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:#1a1a2e;text-transform:uppercase;letter-spacing:0.14em">Get in Touch</h4>
+        <div style="margin:22px 0 0;font-family:'Nunito',sans-serif;font-size:15px;line-height:1.6;color:#3a3d47;display:flex;flex-direction:column;gap:16px">
+          <a href="mailto:team@avantirwellness.com" style="display:inline-flex;align-items:flex-start;gap:10px;color:inherit" style-hover="color:#d5004f"><svg class="ft-ic" width="16" height="16" viewBox="0 0 24 24" fill="#d5004f" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-7.47 4.67a1 1 0 0 1-1.06 0L4 8.2V6l8 5 8-5v2.2z"></path></svg><span>team@avantirwellness.com</span></a>
+          <a href="tel:+6588520279" style="display:inline-flex;align-items:flex-start;gap:10px;color:inherit" style-hover="color:#d5004f"><svg class="ft-ic" width="16" height="16" viewBox="0 0 24 24" fill="#d5004f" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"></path></svg><span>+65 8852 0279</span></a>
+          <p style="margin:0;display:flex;align-items:flex-start;gap:10px"><svg class="ft-ic" width="16" height="16" viewBox="0 0 24 24" fill="#d5004f" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>451 Joo Chiat Rd, #02-13/14<br>Katong Point, Singapore</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:1;border-top:1px solid #e6d9d9">
+    <div style="max-width:min(94vw,1760px);margin:0 auto;padding:22px 24px">
+      <p style="margin:0;font-size:11px;color:#3a3d47;text-align:center">© 2026 Avantir Wellness&emsp;<a href="https://www.avantirwellness.com/terms-conditions/" target="_blank" rel="noopener" style="color:inherit" style-hover="color:#d5004f">Terms</a>&emsp;<a href="https://www.avantirwellness.com/disclaimer/" target="_blank" rel="noopener" style="color:inherit" style-hover="color:#d5004f">Disclaimer</a>&emsp;<a href="#privacy-policy" onClick="{{ goPrivacy }}" style="color:inherit" style-hover="color:#d5004f">Privacy Policy</a></p>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- STICKY MOBILE CTA -->
+<div class="mobbar">
+  <a href="https://wa.me/6588520279" class="btnwa" style="display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Poppins',sans-serif;font-weight:600;line-height:1;background:#25D366;color:#fff;border:1.5px solid #25D366;border-radius:6px;letter-spacing:0.01em"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;vertical-align:-3px"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.5-1.2c1.4.7 2.9 1.1 4.5 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>WhatsApp</a>
+  <a href="#book-discovery" style="display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:600;line-height:1;background:#d5004f;color:#fff;border:1.5px solid #d5004f;border-radius:6px;letter-spacing:0.01em">Book Now</a>
+</div>
+
+</div></sc-if>
+
 <sc-if value="{{ isTerms }}"><div id="pg-terms">
 
 <div id="pproot" style="background:#fff;color:#1a1a2e;min-height:100vh">
@@ -11103,6 +11942,8 @@ class Component extends DCLogic {
     return {
       goServices: (e) => { stop(e); this._goPage('svc'); },
       goFaq: (e) => { stop(e); this._goPage('faq'); },
+      goPanels: (e) => { stop(e); this._goPage('panels'); },
+      goPanelsList: (e) => { stop(e); this._scrollToId('pn-panels'); },
       goShop: (e) => { stop(e); this._goPage('shop'); },
       goBlog: (e) => { stop(e); this._goPage('blog'); },
       goNovothor: (e) => { stop(e); this._goPage('novothor'); },
@@ -11154,6 +11995,7 @@ class Component extends DCLogic {
       hbWhoScroll: () => { this._rowActive('hbWhoTrack'); this._dotsSync('hbWhoTrack', 'hbWhoDots'); },
       nvRefScroll: () => this._rowActive('nvRefTrack'),
       hbRefScroll: () => this._rowActive('hbRefTrack'),
+      pnStepsScroll: () => { this._rowActive('pnStepsTrack'); this._dotsSync('pnStepsTrack', 'pnStepsDots'); },
       goHomeHash: (e) => {
         let h = '';
         try { h = (e.currentTarget.getAttribute('href') || '').replace('#', ''); } catch (err) {}
@@ -11830,6 +12672,7 @@ class Component extends DCLogic {
     if (p === 'eczema') return 'Enquiry — Red Light Therapy for Eczema-Prone Skin';
     if (p === 'novothor') return 'Enquiry — NovoTHOR Red Light Therapy';
     if (p === 'hbot') return 'Enquiry — Hyperbaric Oxygen Therapy';
+    if (p === 'panels') return 'Enquiry — Red Light Panels';
     if (p === 'svcpage') { try { const d = this._spData()[this.state.spKey]; if (d && d.bkSubject) return d.bkSubject; if (d && d.title) return 'Enquiry — ' + d.title.replace(/[®™]/g, ''); } catch (e) {} }
     return '';
   }
@@ -11839,6 +12682,7 @@ class Component extends DCLogic {
     if (p === 'eczema') return 'Eczema-Prone Skin Wellness';
     if (p === 'novothor') return 'NovoTHOR Red Light Therapy';
     if (p === 'hbot') return 'Hyperbaric Oxygen Therapy';
+    if (p === 'panels') return 'Red Light Panels (AW600 and AW1500)';
     if (p === 'article') { const a = this._artData()[this.state.artKey] || {}; return a.bkService || 'General enquiry'; }
     if (p === 'svcpage') {
       const k = this.state.spKey; const d = this._spData()[k] || {};
@@ -11860,6 +12704,7 @@ class Component extends DCLogic {
       neurvi: 'Tell us whether you’re interested in rest, relaxation, focus or the NeurVi headphones.',
       deephead: 'Tell us about your relaxation goals, preferences or anything our team should know.',
       bojin: 'Tell us what you’d like to know about Bojin Sinus Therapy or any comfort preferences you’d like to share.',
+      panels: 'Tell us which panel you’re looking at and what you’d use it for, or ask about a NovoTHOR® trial.',
       coaching: 'Tell us what you’d like to work on, such as sleep, movement or stress, and whether you’d like to start with a Discovery Session or In-Depth sessions.',
     };
     return m[key] || 'Tell us what you’d like to explore or any questions you have.';
@@ -11946,8 +12791,8 @@ class Component extends DCLogic {
     const n = tried ? Object.keys(all).length : 0;
     return {
       f, err, has, inv, on, blur, subject, service, placeholder: this._bkPlaceholder(p),
-      h: (p === 'svcpage' && (this._spData()[this.state.spKey] || {}).svbH) || 'Tell us when you’d like',
-      accent: (p === 'svcpage' && (this._spData()[this.state.spKey] || {}).svbAccent) || 'to come in.',
+      h: (p === 'svcpage' && (this._spData()[this.state.spKey] || {}).svbH) || (p === 'panels' ? 'Ask about' : 'Tell us when you’d like'),
+      accent: (p === 'svcpage' && (this._spData()[this.state.spKey] || {}).svbAccent) || (p === 'panels' ? 'a panel.' : 'to come in.'),
       showSummary: n > 0,
       summaryText: n === 1 ? 'One field needs your attention before we can send this.' : n + ' fields need your attention before we can send this.',
       showForm: st === 'idle' || st === 'sending' || st === 'error',
@@ -13192,9 +14037,9 @@ class Component extends DCLogic {
         explore: true,
         exploreLabel: "Explore coaching options",
         exploreHref: "#sp-duo",
-        img: A("images/opt/svc-coaching-hero-v2.jpg"),
-        pos: "50% 55%",
-        alt: "A small group resting in child's pose on yoga mats in a bright studio",
+        img: A("images/opt/coach-hero-stretch.jpg"),
+        pos: "22% 50%",
+        alt: "A woman stretching on a yoga mat by an outdoor pool, one arm raised overhead",
         noIntro: true,
         duo: {
           h: "What Is",
@@ -13218,7 +14063,7 @@ class Component extends DCLogic {
               desc: "Ongoing 30–40 minute sessions focused on your goals, with support and accountability as you go.",
               points: ["Set your own goals", "Work through what gets in the way", "Build habits that stick", "Review and adjust over time"],
               cta: "Book now →",
-              img: A("images/opt/svc-coaching-journey.jpg"),
+              img: A("images/opt/coach-journey-v2.jpg"),
               pos: "62% 40%",
               alt: "A wellness coach in an armchair with an open notebook, listening to a client across the room",
             },
@@ -13803,7 +14648,7 @@ class Component extends DCLogic {
       'deep-head-stimulating-therapy': 'deephead', 'bojin-sinus-therapy': 'bojin',
     };
     const slug = (href || '').replace(/^https?:\/\/[^/]+\//, '').replace(/\/$/, '');
-    const pages = { 'about-us': ['about'], team: ['team'], faq: ['faq'], 'terms-conditions': ['terms'], disclaimer: ['disclaimer'], 'team/louisa-lee': ['member', { tmKey: 'louisa-lee' }], 'team/ann-loh': ['member', { tmKey: 'ann-loh' }], 'team/charlene-tay': ['member', { tmKey: 'charlene-tay' }], 'how-often-red-light-therapy': ['article', { artKey: 'how-often-red-light-therapy' }], 'hbot-recovery-energy-singapore': ['article', { artKey: 'hbot-recovery-energy-singapore' }], 'kegel-exercises-for-women': ['article', { artKey: 'kegel-exercises-for-women' }] };
+    const pages = { 'red-light-therapy-panels-singapore': ['panels'], 'about-us': ['about'], team: ['team'], faq: ['faq'], 'terms-conditions': ['terms'], disclaimer: ['disclaimer'], 'team/louisa-lee': ['member', { tmKey: 'louisa-lee' }], 'team/ann-loh': ['member', { tmKey: 'ann-loh' }], 'team/charlene-tay': ['member', { tmKey: 'charlene-tay' }], 'how-often-red-light-therapy': ['article', { artKey: 'how-often-red-light-therapy' }], 'hbot-recovery-energy-singapore': ['article', { artKey: 'hbot-recovery-energy-singapore' }], 'kegel-exercises-for-women': ['article', { artKey: 'kegel-exercises-for-women' }] };
     if (pages[slug]) return (e) => { if (e && e.preventDefault) e.preventDefault(); this._goPage(pages[slug][0], null, pages[slug][1]); };
     const key = map[slug];
     if (!key) return undefined;
@@ -14006,7 +14851,7 @@ class Component extends DCLogic {
   componentWillUnmount() { try { window.removeEventListener('resize', this._eqResize); } catch (e) {} try { document.removeEventListener('click', this._svcLinkClick, true); } catch (e) {} try { document.removeEventListener('pointerdown', this._menuOutside, true); document.removeEventListener('keydown', this._menuEsc); } catch (e) {} try { window.removeEventListener('resize', this._nvStResize); } catch (e) {} try { document.removeEventListener('click', this._bookClick, true); } catch (e) {} try { this.homeUnmount(); } catch (e) {} document.removeEventListener('scroll', this._wwd, true); window.removeEventListener('resize', this._wwd); }
   renderVals() {
     const p = this.state.page || 'home';
-    const flags = { isHome: p === 'home', isSvc: p === 'svc', isShop: p === 'shop', isBlog: p === 'blog', isContact: p === 'contact', isEczema: p === 'eczema', isNovothor: p === 'novothor', isSvcpage: p === 'svcpage', isHbot: p === 'hbot', isPrivacy: p === 'privacy', isAbout: p === 'about', isTeam: p === 'team', isMember: p === 'member', isFaq: p === 'faq', isTerms: p === 'terms', isDisclaimer: p === 'disclaimer', isArticle: p === 'article' };
+    const flags = { isHome: p === 'home', isSvc: p === 'svc', isShop: p === 'shop', isBlog: p === 'blog', isContact: p === 'contact', isEczema: p === 'eczema', isNovothor: p === 'novothor', isSvcpage: p === 'svcpage', isHbot: p === 'hbot', isPrivacy: p === 'privacy', isAbout: p === 'about', isTeam: p === 'team', isMember: p === 'member', isFaq: p === 'faq', isTerms: p === 'terms', isDisclaimer: p === 'disclaimer', isArticle: p === 'article', isPanels: p === 'panels' };
     let vals = {};
     try {
       if (p === 'svc') vals = this.svcVals();
@@ -14020,9 +14865,10 @@ class Component extends DCLogic {
       else if (p === 'privacy') vals = {};
       else if (p === 'about' || p === 'team' || p === 'member' || p === 'faq' || p === 'terms' || p === 'disclaimer') vals = this.ipVals();
       else if (p === 'article') vals = this.artVals();
+      else if (p === 'panels') vals = {};
       else vals = this.homeVals();
     } catch (e) { vals = {}; }
-    if (p === 'eczema' || p === 'novothor' || p === 'hbot' || p === 'svcpage' || p === 'svc' || p === 'shop' || p === 'home' || p === 'about' || p === 'team' || p === 'member' || p === 'faq' || p === 'article') { try { vals = Object.assign({}, vals, { bk: this._bkVals(p) }); } catch (e) {} }
+    if (p === 'eczema' || p === 'novothor' || p === 'hbot' || p === 'svcpage' || p === 'svc' || p === 'shop' || p === 'home' || p === 'about' || p === 'team' || p === 'member' || p === 'faq' || p === 'article' || p === 'panels') { try { vals = Object.assign({}, vals, { bk: this._bkVals(p) }); } catch (e) {} }
     return Object.assign({}, vals, flags, this._navVals());
   }
 }
@@ -14038,7 +14884,8 @@ class Component extends DCLogic {
   //   #/about-us/ #/team/ #/team/<name>/ #/faq/ #/terms-conditions/ #/disclaimer/ #/<blog-post-slug>/   (6 Dec 2026)
   var PAGE = { home: '', svc: '#services', shop: '#shop', blog: '#blog', contact: '#contact-page',
     novothor: '#/red-light-therapy-singapore/', eczema: '#/red-light-therapy-for-eczema-singapore/', hbot: '#/hbot-in-singapore/',
-    privacy: '#/privacy-policy/', about: '#/about-us/', team: '#/team/', faq: '#/faq/', terms: '#/terms-conditions/', disclaimer: '#/disclaimer/' };
+    privacy: '#/privacy-policy/', about: '#/about-us/', team: '#/team/', faq: '#/faq/', terms: '#/terms-conditions/', disclaimer: '#/disclaimer/',
+    panels: '#/red-light-therapy-panels-singapore/' };   // red light panels page (13 Dec 2026)
   var SLUG = { starformer: 'starformer-singapore-muscle-pelvic-floor-strengthening', postpartum: 'postpartum-recovery-therapy-at-avantir-wellness',
     naturopathy: 'naturopathy-treatment-in-singapore', hydrogen: 'hydrogen-therapy', neurvi: 'neurvi-brain-audio-therapy',
     coaching: 'health-wellness-coaching-introductory-360-discovery-session', deephead: 'deep-head-stimulating-therapy', bojin: 'bojin-sinus-therapy' };
