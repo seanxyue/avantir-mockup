@@ -2683,6 +2683,14 @@ footer .foot-inner:not(#_f1):not(#_f2), footer > div[style*="padding:72px 24px"]
 #pg-svcpage .sp-rel-media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 #pg-svcpage .sp-rel-desc { font-size:14.5px; line-height:1.55; color:var(--sp-muted); }
 #pg-svcpage .sp-rel-card .sp-rel-more { margin-top:auto; padding-top:8px; }
+/* Blog links under the related services: shown only when a service has reading[] */
+#pg-svcpage .sp-reading { margin-top:40px; border-top:1px solid #e2d6d1; padding-top:28px; }
+#pg-svcpage .sp-reading ul { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px 18px; }
+#pg-svcpage .sp-reading li { margin:0; padding:4px 0; font-size:15px; line-height:1.7; }
+#pg-svcpage .sp-reading a { font-family:'Poppins',sans-serif; font-weight:600; color:var(--sp-navy); padding-bottom:2px; border-bottom:1px solid rgba(213,0,79,0.45); transition:color .2s, border-color .2s; }
+#pg-svcpage .sp-reading a:hover { color:var(--sp-mag); border-bottom-color:var(--sp-mag); }
+@media (max-width:1024px) { #pg-svcpage .sp-reading ul { grid-template-columns:1fr 1fr; } }
+@media (max-width:767px) { #pg-svcpage .sp-reading { text-align:center; } #pg-svcpage .sp-reading ul { grid-template-columns:1fr; } }
 @media (max-width:767px) {
   #pg-svcpage .sp-duo-head { grid-template-columns:1fr; gap:12px; }
   #pg-svcpage .sp-feat-h2 { width:300px; right:-60px; }
@@ -9145,6 +9153,14 @@ Disclaimer and blog article pages (6 Dec 2026) ===== */
         </a>
       </sc-for>
     </div>
+    <sc-if value="{{ sp.hasReading }}" hint-placeholder-val="{{ false }}">
+    <div class="sp-reading">
+      <h3 class="sp-h3">{{ sp.readingTitle }}</h3>
+      <ul>
+        <sc-for list="{{ sp.reading }}" as="rd" hint-placeholder-count="2"><li><a href="{{ rd.href }}">{{ rd.title }}</a></li></sc-for>
+      </ul>
+    </div>
+    </sc-if>
   </div>
 </section>
 </sc-if>
@@ -9985,7 +10001,7 @@ Disclaimer and blog article pages (6 Dec 2026) ===== */
     <h2 class="ip-logos-h">Part of the DP Healthverse</h2>
     <ul class="ip-logo-row">
       <li><img src="images/pages/logo-dp-healthverse.png" alt="DP Healthverse" width="225" height="160" loading="lazy"></li>
-      <li><img src="images/pages/logo-dp-dental.png" alt="DP Dental" width="336" height="120" loading="lazy"></li>
+      <li><a href="https://www.dpdental.com/" target="_blank" rel="noopener" style="display:block"><img src="images/pages/logo-dp-dental.png" alt="DP Dental" width="336" height="120" loading="lazy"></a></li>
       <li><img src="images/pages/logo-progressive-practice.png" alt="Progressive Practice" width="478" height="114" loading="lazy"></li>
       <li><img src="images/pages/logo-dp-academy.png" alt="DP Academy" width="120" height="120" loading="lazy"></li>
       <li><img src="images/pages/logo-school-of-linguadontics.png" alt="School of Linguadontics" width="218" height="72" loading="lazy"></li>
@@ -10405,7 +10421,7 @@ Disclaimer and blog article pages (6 Dec 2026) ===== */
       <h1 class="ip-h1 ip-h1-name">{{ tm.name }}</h1>
       <p class="ip-member-role">{{ tm.role }}</p>
       <sc-if value="{{ tmIs.louisa }}" hint-placeholder-val="{{ true }}">
-        <p class="ip-member-p">The world of functional medicine is not new to Louisa Lee. Together with her husband Dr Yue Weng Cheu, this parallel entrepreneur has been running <b>DP Dental since 2006</b>. They have created a holistic, fully-integrated, boutique practice, complete with some of the most progressive equipment and knowledge in dentistry. Louisa is currently also <b>Director of Progressive Practice</b>, providing cutting-edge, high quality education in the region.</p>
+        <p class="ip-member-p">The world of functional medicine is not new to Louisa Lee. Together with her husband Dr Yue Weng Cheu, this parallel entrepreneur has been running <b><a href="https://www.dpdental.com/" target="_blank" rel="noopener">DP Dental</a> since 2006</b>. They have created a holistic, fully-integrated, boutique practice, complete with some of the most progressive equipment and knowledge in dentistry. Louisa is currently also <b>Director of Progressive Practice</b>, providing cutting-edge, high quality education in the region.</p>
         <p class="ip-member-p">She currently sits on the <b>Board of Connected Women</b> and is often invited to speak at various events. She also founded <b>TEDxDuxtonHill</b> and <b>The Audacious Project.Asia</b> to focus on providing a platform for social entrepreneurs and businesses which are aligned with the UN SDGs, a platform to showcase their work that have a great impact in the world.</p>
         <p class="ip-member-p">She has also been co-opted as a <b>Council Member of the Association of Small &amp; Medium Enterprises</b> and seeks to do her part in the setting up of a chapter under ASME for dental and medical practice owners, to push through better integration in the healthcare sector, especially with the now well-known oral-systemic links. She would also like to do her part in supporting social entrepreneurs.</p>
       </sc-if>
@@ -13732,6 +13748,12 @@ class Component extends DCLogic {
         ],
         relTitle: "Related Services",
         related: ["coaching", "novothor", "hbot"],
+        readingTitle: "Read more on functional medicine and perimenopause",
+        reading: [
+          { title: "What is functional medicine, and how can it help you?", href: "https://www.avantirwellness.com/what-is-functional-medicine-and-how-can-it-help-you/" },
+          { title: "Understanding and managing perimenopause symptoms", href: "https://www.avantirwellness.com/perimenopause-symptoms-singapore/" },
+          { title: "Why perimenopause disrupts your sleep, and what may help", href: "https://www.avantirwellness.com/perimenopause-sleep-singapore/" },
+        ],
         bkSubject: "Naturopathy Consultation Enquiry",
         bookH: "Let’s start with",
         bookAccent: "your story.",
@@ -13977,6 +13999,11 @@ class Component extends DCLogic {
         closeLead: "Start with a short chat and your first hydrogen session at our Katong centre. Ask us about pairing it with NovoTHOR® or HBOT.",
         relTitle: "Related Services",
         related: ["novothor", "hbot", "naturopathy"],
+        readingTitle: "Read more on hydrogen therapy",
+        reading: [
+          { title: "What is hydrogen therapy, and how does it work?", href: "https://www.avantirwellness.com/hydrogen-therapy-explained/" },
+          { title: "How hydrogen therapy may support everyday energy", href: "https://www.avantirwellness.com/hydrogen-therapy-energy-singapore/" },
+        ],
         relDetail: {
           novothor: {
             img: A("images/opt/novothor-pod-760.jpg"),
@@ -14788,6 +14815,7 @@ class Component extends DCLogic {
       bookH: d.bookH || 'Ready to try', bookAccent: d.bookAccent || (d.shortName + '?'),
       bookLead: d.bookLead || 'Send an enquiry and our team will contact you to talk through suitability and find a time that works.',
       relTitle: d.relTitle || 'You might also explore', relN: String((d.related || []).length),
+      hasReading: !!(d.reading && d.reading.length), reading: d.reading || [], readingTitle: d.readingTitle || 'Further reading',
       closeLead: d.closeLead || 'Not sure which service is right for you? Start with a conversation.',
       exploreLabel: d.exploreLabel || 'Explore our approach', exploreHref: d.exploreHref || '#sp-approach', showSteps: !d.noSteps,
       showIntro: !d.noIntro, showBen: !d.noBenefits,
